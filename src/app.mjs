@@ -133,6 +133,19 @@ function renderEvidence(check) {
   $('withhold').onclick=()=>{overrides[check.id]={known:false,observed:'withheld'};analyze();};
 }
 $('reset').onclick=()=>{overrides=Object.create(null);analyze();};
+function downloadJson(filename,data) {
+  const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+  const anchor=document.createElement('a');anchor.href=url;anchor.download=filename;anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+$('sample-download').onclick=async event=>{
+  event.preventDefault();
+  try {
+    const response=await fetch('./data/sample.json');
+    if(!response.ok)throw Error('Could not load the sample evidence.');
+    const sample=await response.json();validateBundle(sample);
+    downloadJson('restoreset-sample.json',sample);
+  } catch(error){$('error').textContent=String(error.message);$('error').hidden=false;}
+};
 $('open').onclick=()=>$('file').click();
 $('file').onchange=async event=>{
   try {
@@ -145,8 +158,7 @@ $('file').onchange=async event=>{
 $('export').onclick=()=>{
   if(!result)return;
   const exportData={format:'restoreset-findings-v1',engine_version:result.version,evidence:bundle,original:result.original,hypothetical_observations:overrides,hypothetical:result.hypothetical,limits:'Declared schema and file-digest checks only; does not certify recoverability. Hypothetical observations are not actual repairs.'};
-  const url=URL.createObjectURL(new Blob([JSON.stringify(exportData,null,2)],{type:'application/json'}));
-  const anchor=document.createElement('a');anchor.href=url;anchor.download='restoreset-findings.json';anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  downloadJson('restoreset-findings.json',exportData);
 };
 try {
   startWorker();

@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-07",
+  "scope": "Browser preview: manifest download, file-picker import, recalculation, hypothetical observation, findings download and downloaded-byte verification",
+  "sample_sha256": "6b2e5a0aea6c642de36cee99012c3b0007757cfc5b51d2f65a1dbb821abf8864",
+  "findings_sha256": "c4a2875d9a8c72655df8117af3a1c92a7967c1ac1a2a9130be042695705c572e",
+  "sample_matches_source": true,
+  "exported_evidence_preserved": true,
+  "original_states": [
+    "contradicted",
+    "contradicted",
+    "compatible"
+  ],
+  "hypothetical_observation_count": 1,
+  "hypothetical_states": [
+    "compatible",
+    "compatible",
+    "compatible"
+  ],
+  "exclusions": [
+    "Findings-envelope re-import",
+    "Malformed and oversized file-picker tests",
+    "Real mobile-device testing"
+  ]
+}

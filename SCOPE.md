@@ -29,14 +29,14 @@ The browser engine is capped at 128 nodes, 256 edges, 16 application scopes, dep
 - A workbench with selectable Paperless and controlled service cases, import control, sample manifest, source-value inspector and JSON export.
 - A bounded read-only Paperless SQLite/original-file scanner, seven persistent scanner exports, a local demo/check script, MIT license and third-party notices. Fourteen native tests pass, including the new scanner boundaries. This closes an existing evidence-delivery gap; it does not reverse the failed differentiation gate.
 
-The main workflow was inspected at desktop size and in a 390-pixel iframe (375-pixel content width after its scrollbar). The narrow document had no horizontal overflow, and source values and controls remained readable. This is desktop Chromium responsive-layout evidence, not an Android/iOS hardware test. File import/export handlers are implemented; the file-dialog and downloaded-byte workflows have not yet been verified end-to-end.
+The main workflow was inspected at desktop size and in a 390-pixel iframe (375-pixel content width after its scrollbar). The narrow document had no horizontal overflow, and source values and controls remained readable. This is desktop Chromium responsive-layout evidence, not an Android/iOS hardware test. The sample download, file-picker import, recalculation and findings export were exercised in the browser; downloaded evidence and hypothetical state were verified. Malformed and oversized files remain UI checks. Findings-envelope re-import is not supported.
 
 ## Remaining acceptance work
 
 1. Completed within a bounded scope: seven restore combinations on an independently developed application using its real migrations, rename signal, checker and authenticated download/thumbnail routes. Data was synthetic, stored in SQLite; OCR ingestion, PostgreSQL and production crash recovery were not tested. The current original-file detector showed no advantage over the plain baseline.
 2. A bounded adapter now reads the supported Paperless SQLite metadata and original files. It is limited to 124 active unencrypted documents with explicit filenames, 64 MiB per file and 512 MiB total. No general infrastructure or production-backup discovery is implemented.
 3. Another engineer's investigation of an unfamiliar case, compared with a plain manifest report.
-4. Completed: public repository, required `relate` topic plus `relate-neo4j-hackathon`, initial remote Actions success, fresh public-clone demo setup and all lightweight tests, and the documented scan reproduced from the public raw-evidence archive. Remaining: browser file import/export verification, real mobile-device testing, final demo and submission checks. Original code is MIT; dependency notices are included. Public repository: https://github.com/EdwinJdevops/restoreset .
+4. Completed: public repository, required `relate` topic plus `relate-neo4j-hackathon`, initial remote Actions success, fresh public-clone demo setup and all lightweight tests, and the documented scan reproduced from the public raw-evidence archive. Remaining: malformed/oversized file-picker checks, real mobile-device testing, final demo and submission checks. Original code is MIT; dependency notices are included. Public repository: https://github.com/EdwinJdevops/restoreset .
 
 ## Why keep the idea
 
