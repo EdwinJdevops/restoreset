@@ -1,0 +1,450 @@
+{
+  "compatible": {
+    "apps": {
+      "invoices": {
+        "status": "compatible",
+        "scope": "declared schema and referenced file digests only",
+        "checks": [
+          {
+            "id": "database:invoices",
+            "expected": "2",
+            "observed": "2",
+            "known": true,
+            "source": "invoices.sqlite:metadata.schema_version",
+            "witness": [
+              "invoices",
+              "database:invoices"
+            ],
+            "status": "compatible"
+          },
+          {
+            "id": "object:invoice.txt:443c6f486000b50c4a72c6a6b4a27908c29e244a726cc6149011af51adcefa9a",
+            "expected": "443c6f486000b50c4a72c6a6b4a27908c29e244a726cc6149011af51adcefa9a",
+            "observed": "443c6f486000b50c4a72c6a6b4a27908c29e244a726cc6149011af51adcefa9a",
+            "known": true,
+            "source": "objects/invoice.txt; expected from database document reference",
+            "witness": [
+              "invoices",
+              "database:invoices",
+              "object:invoice.txt:443c6f486000b50c4a72c6a6b4a27908c29e244a726cc6149011af51adcefa9a"
+            ],
+            "status": "compatible"
+          }
+        ],
+        "baseline_agrees": true,
+        "application_read": true
+      },
+      "receipts": {
+        "status": "compatible",
+        "scope": "declared schema and referenced file digests only",
+        "checks": [
+          {
+            "id": "database:receipts",
+            "expected": "2",
+            "observed": "2",
+            "known": true,
+            "source": "receipts.sqlite:metadata.schema_version",
+            "witness": [
+              "receipts",
+              "database:receipts"
+            ],
+            "status": "compatible"
+          },
+          {
+            "id": "object:invoice.txt:443c6f486000b50c4a72c6a6b4a27908c29e244a726cc6149011af51adcefa9a",
+            "expected": "443c6f486000b50c4a72c6a6b4a27908c29e244a726cc6149011af51adcefa9a",
+            "observed": "443c6f486000b50c4a72c6a6b4a27908c29e244a726cc6149011af51adcefa9a",
+            "known": true,
+            "source": "objects/invoice.txt; expected from database document reference",
+            "witness": [
+              "receipts",
+              "database:receipts",
+              "object:invoice.txt:443c6f486000b50c4a72c6a6b4a27908c29e244a726cc6149011af51adcefa9a"
+            ],
+            "status": "compatible"
+          }
+        ],
+        "baseline_agrees": true,
+        "application_read": true
+      },
+      "catalog": {
+        "status": "compatible",
+        "scope": "declared schema and referenced file digests only",
+        "checks": [
+          {
+            "id": "database:catalog",
+            "expected": "2",
+            "observed": "2",
+            "known": true,
+            "source": "catalog.sqlite:metadata.schema_version",
+            "witness": [
+              "catalog",
+              "database:catalog"
+            ],
+            "status": "compatible"
+          },
+          {
+            "id": "object:product.txt:3bffb758e545b7b266184c307893b4a448893ba0c1b781bc261f5684f916013f",
+            "expected": "3bffb758e545b7b266184c307893b4a448893ba0c1b781bc261f5684f916013f",
+            "observed": "3bffb758e545b7b266184c307893b4a448893ba0c1b781bc261f5684f916013f",
+            "known": true,
+            "source": "objects/product.txt; expected from database document reference",
+            "witness": [
+              "catalog",
+              "database:catalog",
+              "object:product.txt:3bffb758e545b7b266184c307893b4a448893ba0c1b781bc261f5684f916013f"
+            ],
+            "status": "compatible"
+          }
+        ],
+        "baseline_agrees": true,
+        "application_read": true
+      }
+    },
+    "graph_sha256": "7359cf3b0bffb56d97071451bd5a7a4280c44a1736324a7b27dd8957550550a2",
+    "input_sha256": {
+      "catalog.sqlite": "879b36839da65fd7b50658bf164a69fe9d708b9b7d52bdfc2b0d4f07da32fa85",
+      "invoices.sqlite": "dfaef597f52db72ee9002742e791a9d4838395647bb505a1a090d9d035e5d3f7",
+      "objects/invoice.txt": "443c6f486000b50c4a72c6a6b4a27908c29e244a726cc6149011af51adcefa9a",
+      "objects/product.txt": "3bffb758e545b7b266184c307893b4a448893ba0c1b781bc261f5684f916013f",
+      "receipts.sqlite": "dfaef597f52db72ee9002742e791a9d4838395647bb505a1a090d9d035e5d3f7"
+    },
+    "scope": "controlled local SQLite/file read contracts, not a production restore"
+  },
+  "shared_corruption": {
+    "apps": {
+      "invoices": {
+        "status": "contradicted",
+        "scope": "declared schema and referenced file digests only",
+        "checks": [
+          {
+            "id": "database:invoices",
+            "expected": "2",
+            "observed": "2",
+            "known": true,
+            "source": "invoices.sqlite:metadata.schema_version",
+            "witness": [
+              "invoices",
+              "database:invoices"
+            ],
+            "status": "compatible"
+          },
+          {
+            "id": "object:invoice.txt:443c6f486000b50c4a72c6a6b4a27908c29e244a726cc6149011af51adcefa9a",
+            "expected": "443c6f486000b50c4a72c6a6b4a27908c29e244a726cc6149011af51adcefa9a",
+            "observed": "066594167e25ecc556e92e8fd6a7c0b6b228878bfc5e75c1d466b99389a199a3",
+            "known": true,
+            "source": "objects/invoice.txt; expected from database document reference",
+            "witness": [
+              "invoices",
+              "database:invoices",
+              "object:invoice.txt:443c6f486000b50c4a72c6a6b4a27908c29e244a726cc6149011af51adcefa9a"
+            ],
+            "status": "contradicted"
+          }
+        ],
+        "baseline_agrees": true,
+        "application_read": false
+      },
+      "receipts": {
+        "status": "contradicted",
+        "scope": "declared schema and referenced file digests only",
+        "checks": [
+          {
+            "id": "database:receipts",
+            "expected": "2",
+            "observed": "2",
+            "known": true,
+            "source": "receipts.sqlite:metadata.schema_version",
+            "witness": [
+              "receipts",
+              "database:receipts"
+            ],
+            "status": "compatible"
+          },
+          {
+            "id": "object:invoice.txt:443c6f486000b50c4a72c6a6b4a27908c29e244a726cc6149011af51adcefa9a",
+            "expected": "443c6f486000b50c4a72c6a6b4a27908c29e244a726cc6149011af51adcefa9a",
+            "observed": "066594167e25ecc556e92e8fd6a7c0b6b228878bfc5e75c1d466b99389a199a3",
+            "known": true,
+            "source": "objects/invoice.txt; expected from database document reference",
+            "witness": [
+              "receipts",
+              "database:receipts",
+              "object:invoice.txt:443c6f486000b50c4a72c6a6b4a27908c29e244a726cc6149011af51adcefa9a"
+            ],
+            "status": "contradicted"
+          }
+        ],
+        "baseline_agrees": true,
+        "application_read": false
+      },
+      "catalog": {
+        "status": "compatible",
+        "scope": "declared schema and referenced file digests only",
+        "checks": [
+          {
+            "id": "database:catalog",
+            "expected": "2",
+            "observed": "2",
+            "known": true,
+            "source": "catalog.sqlite:metadata.schema_version",
+            "witness": [
+              "catalog",
+              "database:catalog"
+            ],
+            "status": "compatible"
+          },
+          {
+            "id": "object:product.txt:3bffb758e545b7b266184c307893b4a448893ba0c1b781bc261f5684f916013f",
+            "expected": "3bffb758e545b7b266184c307893b4a448893ba0c1b781bc261f5684f916013f",
+            "observed": "3bffb758e545b7b266184c307893b4a448893ba0c1b781bc261f5684f916013f",
+            "known": true,
+            "source": "objects/product.txt; expected from database document reference",
+            "witness": [
+              "catalog",
+              "database:catalog",
+              "object:product.txt:3bffb758e545b7b266184c307893b4a448893ba0c1b781bc261f5684f916013f"
+            ],
+            "status": "compatible"
+          }
+        ],
+        "baseline_agrees": true,
+        "application_read": true
+      }
+    },
+    "graph_sha256": "a0ec7bdb121083aa7522258009c69b828b22f2e0dfd844d76ff5703b79c5338c",
+    "input_sha256": {
+      "catalog.sqlite": "879b36839da65fd7b50658bf164a69fe9d708b9b7d52bdfc2b0d4f07da32fa85",
+      "invoices.sqlite": "dfaef597f52db72ee9002742e791a9d4838395647bb505a1a090d9d035e5d3f7",
+      "objects/invoice.txt": "066594167e25ecc556e92e8fd6a7c0b6b228878bfc5e75c1d466b99389a199a3",
+      "objects/product.txt": "3bffb758e545b7b266184c307893b4a448893ba0c1b781bc261f5684f916013f",
+      "receipts.sqlite": "dfaef597f52db72ee9002742e791a9d4838395647bb505a1a090d9d035e5d3f7"
+    },
+    "scope": "controlled local SQLite/file read contracts, not a production restore"
+  },
+  "unknown_inventory": {
+    "apps": {
+      "invoices": {
+        "status": "unknown",
+        "scope": "declared schema and referenced file digests only",
+        "checks": [
+          {
+            "id": "database:invoices",
+            "expected": "2",
+            "observed": "2",
+            "known": true,
+            "source": "invoices.sqlite:metadata.schema_version",
+            "witness": [
+              "invoices",
+              "database:invoices"
+            ],
+            "status": "compatible"
+          },
+          {
+            "id": "object:invoice.txt:443c6f486000b50c4a72c6a6b4a27908c29e244a726cc6149011af51adcefa9a",
+            "expected": "443c6f486000b50c4a72c6a6b4a27908c29e244a726cc6149011af51adcefa9a",
+            "observed": "withheld",
+            "known": false,
+            "source": "objects/invoice.txt; expected from database document reference",
+            "witness": [
+              "invoices",
+              "database:invoices",
+              "object:invoice.txt:443c6f486000b50c4a72c6a6b4a27908c29e244a726cc6149011af51adcefa9a"
+            ],
+            "status": "unknown"
+          }
+        ],
+        "baseline_agrees": true,
+        "application_read": true
+      },
+      "receipts": {
+        "status": "unknown",
+        "scope": "declared schema and referenced file digests only",
+        "checks": [
+          {
+            "id": "database:receipts",
+            "expected": "2",
+            "observed": "2",
+            "known": true,
+            "source": "receipts.sqlite:metadata.schema_version",
+            "witness": [
+              "receipts",
+              "database:receipts"
+            ],
+            "status": "compatible"
+          },
+          {
+            "id": "object:invoice.txt:443c6f486000b50c4a72c6a6b4a27908c29e244a726cc6149011af51adcefa9a",
+            "expected": "443c6f486000b50c4a72c6a6b4a27908c29e244a726cc6149011af51adcefa9a",
+            "observed": "withheld",
+            "known": false,
+            "source": "objects/invoice.txt; expected from database document reference",
+            "witness": [
+              "receipts",
+              "database:receipts",
+              "object:invoice.txt:443c6f486000b50c4a72c6a6b4a27908c29e244a726cc6149011af51adcefa9a"
+            ],
+            "status": "unknown"
+          }
+        ],
+        "baseline_agrees": true,
+        "application_read": true
+      },
+      "catalog": {
+        "status": "compatible",
+        "scope": "declared schema and referenced file digests only",
+        "checks": [
+          {
+            "id": "database:catalog",
+            "expected": "2",
+            "observed": "2",
+            "known": true,
+            "source": "catalog.sqlite:metadata.schema_version",
+            "witness": [
+              "catalog",
+              "database:catalog"
+            ],
+            "status": "compatible"
+          },
+          {
+            "id": "object:product.txt:3bffb758e545b7b266184c307893b4a448893ba0c1b781bc261f5684f916013f",
+            "expected": "3bffb758e545b7b266184c307893b4a448893ba0c1b781bc261f5684f916013f",
+            "observed": "3bffb758e545b7b266184c307893b4a448893ba0c1b781bc261f5684f916013f",
+            "known": true,
+            "source": "objects/product.txt; expected from database document reference",
+            "witness": [
+              "catalog",
+              "database:catalog",
+              "object:product.txt:3bffb758e545b7b266184c307893b4a448893ba0c1b781bc261f5684f916013f"
+            ],
+            "status": "compatible"
+          }
+        ],
+        "baseline_agrees": true,
+        "application_read": true
+      }
+    },
+    "graph_sha256": "5dc6c3d0a87112cfe39ff319d604ba912092ee2d296f732ab0933538ef92dc07",
+    "input_sha256": {
+      "catalog.sqlite": "879b36839da65fd7b50658bf164a69fe9d708b9b7d52bdfc2b0d4f07da32fa85",
+      "invoices.sqlite": "dfaef597f52db72ee9002742e791a9d4838395647bb505a1a090d9d035e5d3f7",
+      "objects/invoice.txt": "443c6f486000b50c4a72c6a6b4a27908c29e244a726cc6149011af51adcefa9a",
+      "objects/product.txt": "3bffb758e545b7b266184c307893b4a448893ba0c1b781bc261f5684f916013f",
+      "receipts.sqlite": "dfaef597f52db72ee9002742e791a9d4838395647bb505a1a090d9d035e5d3f7"
+    },
+    "scope": "controlled local SQLite/file read contracts, not a production restore"
+  },
+  "changed_dependency": {
+    "apps": {
+      "invoices": {
+        "status": "contradicted",
+        "scope": "declared schema and referenced file digests only",
+        "checks": [
+          {
+            "id": "database:invoices",
+            "expected": "2",
+            "observed": "2",
+            "known": true,
+            "source": "invoices.sqlite:metadata.schema_version",
+            "witness": [
+              "invoices",
+              "database:invoices"
+            ],
+            "status": "compatible"
+          },
+          {
+            "id": "object:invoice.txt:443c6f486000b50c4a72c6a6b4a27908c29e244a726cc6149011af51adcefa9a",
+            "expected": "443c6f486000b50c4a72c6a6b4a27908c29e244a726cc6149011af51adcefa9a",
+            "observed": "066594167e25ecc556e92e8fd6a7c0b6b228878bfc5e75c1d466b99389a199a3",
+            "known": true,
+            "source": "objects/invoice.txt; expected from database document reference",
+            "witness": [
+              "invoices",
+              "database:invoices",
+              "object:invoice.txt:443c6f486000b50c4a72c6a6b4a27908c29e244a726cc6149011af51adcefa9a"
+            ],
+            "status": "contradicted"
+          }
+        ],
+        "baseline_agrees": true,
+        "application_read": false
+      },
+      "receipts": {
+        "status": "compatible",
+        "scope": "declared schema and referenced file digests only",
+        "checks": [
+          {
+            "id": "database:receipts",
+            "expected": "2",
+            "observed": "2",
+            "known": true,
+            "source": "receipts.sqlite:metadata.schema_version",
+            "witness": [
+              "receipts",
+              "database:receipts"
+            ],
+            "status": "compatible"
+          },
+          {
+            "id": "object:product.txt:3bffb758e545b7b266184c307893b4a448893ba0c1b781bc261f5684f916013f",
+            "expected": "3bffb758e545b7b266184c307893b4a448893ba0c1b781bc261f5684f916013f",
+            "observed": "3bffb758e545b7b266184c307893b4a448893ba0c1b781bc261f5684f916013f",
+            "known": true,
+            "source": "objects/product.txt; expected from database document reference",
+            "witness": [
+              "receipts",
+              "database:receipts",
+              "object:product.txt:3bffb758e545b7b266184c307893b4a448893ba0c1b781bc261f5684f916013f"
+            ],
+            "status": "compatible"
+          }
+        ],
+        "baseline_agrees": true,
+        "application_read": true
+      },
+      "catalog": {
+        "status": "compatible",
+        "scope": "declared schema and referenced file digests only",
+        "checks": [
+          {
+            "id": "database:catalog",
+            "expected": "2",
+            "observed": "2",
+            "known": true,
+            "source": "catalog.sqlite:metadata.schema_version",
+            "witness": [
+              "catalog",
+              "database:catalog"
+            ],
+            "status": "compatible"
+          },
+          {
+            "id": "object:product.txt:3bffb758e545b7b266184c307893b4a448893ba0c1b781bc261f5684f916013f",
+            "expected": "3bffb758e545b7b266184c307893b4a448893ba0c1b781bc261f5684f916013f",
+            "observed": "3bffb758e545b7b266184c307893b4a448893ba0c1b781bc261f5684f916013f",
+            "known": true,
+            "source": "objects/product.txt; expected from database document reference",
+            "witness": [
+              "catalog",
+              "database:catalog",
+              "object:product.txt:3bffb758e545b7b266184c307893b4a448893ba0c1b781bc261f5684f916013f"
+            ],
+            "status": "compatible"
+          }
+        ],
+        "baseline_agrees": true,
+        "application_read": true
+      }
+    },
+    "graph_sha256": "aa544227204f904d4601efb5226bdc4b43f5c94197a8e03812c0ec4d4df2c4b1",
+    "input_sha256": {
+      "catalog.sqlite": "879b36839da65fd7b50658bf164a69fe9d708b9b7d52bdfc2b0d4f07da32fa85",
+      "invoices.sqlite": "dfaef597f52db72ee9002742e791a9d4838395647bb505a1a090d9d035e5d3f7",
+      "objects/invoice.txt": "066594167e25ecc556e92e8fd6a7c0b6b228878bfc5e75c1d466b99389a199a3",
+      "objects/product.txt": "3bffb758e545b7b266184c307893b4a448893ba0c1b781bc261f5684f916013f",
+      "receipts.sqlite": "879b36839da65fd7b50658bf164a69fe9d708b9b7d52bdfc2b0d4f07da32fa85"
+    },
+    "scope": "controlled local SQLite/file read contracts, not a production restore"
+  }
+}

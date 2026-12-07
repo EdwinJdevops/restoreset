@@ -1,0 +1,7 @@
+Verification summary (not a raw unittest log)
+Command: python -m unittest -v
+Executed using Python 3.12 and relate-db 1.5.0.
+Result observed: 9 tests passed; 0 failures; 0 errors.
+Controlled cases: 5 single-application fixtures and 4 three-application fixtures.
+Additional tests cover dependency mutation, deleted graph edges, empty/disconnected contracts, cycles/depth limits, invalid paths, missing evidence flags and unknown scope.
+No production restore, customer evaluation, scale benchmark or performance improvement is established.

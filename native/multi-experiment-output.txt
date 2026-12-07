@@ -1,0 +1,4 @@
+compatible: invoices=compatible, receipts=compatible, catalog=compatible
+shared_corruption: invoices=contradicted, receipts=contradicted, catalog=compatible
+unknown_inventory: invoices=unknown, receipts=unknown, catalog=compatible
+changed_dependency: invoices=contradicted, receipts=compatible, catalog=compatible

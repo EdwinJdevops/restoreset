@@ -1,0 +1,197 @@
+{
+  "compatible": {
+    "status": "compatible",
+    "scope": "declared schema and referenced file digests only",
+    "checks": [
+      {
+        "id": "database",
+        "expected": "2",
+        "observed": "2",
+        "known": true,
+        "source": "snapshot.sqlite:metadata.schema_version",
+        "witness": [
+          "bundle",
+          "database"
+        ],
+        "status": "compatible"
+      },
+      {
+        "id": "document:1:invoice.txt",
+        "expected": "92743dac2532bb7390e148e8f2a55772e470d5cf176c8500464fd0fa30fb8a3e",
+        "observed": "92743dac2532bb7390e148e8f2a55772e470d5cf176c8500464fd0fa30fb8a3e",
+        "known": true,
+        "source": "snapshot.sqlite:documents:1 -> objects/invoice.txt",
+        "witness": [
+          "bundle",
+          "database",
+          "document:1:invoice.txt"
+        ],
+        "status": "compatible"
+      }
+    ],
+    "baseline_agrees": true,
+    "application_read": {
+      "works": true,
+      "reason": "application read contract satisfied"
+    },
+    "database_sha256": "1801df1ac6818b1a90197fa13a17fad8ee1c684b91a9a27bba2385fb34ce6983",
+    "graph_sha256": "ccc112bf20b1b10430bf8b797bbc0505474d1e4e03b9469dafcf1fd4c7dd4c50",
+    "fixture": "controlled local SQLite and file artifacts; no production or vendor-backup integration"
+  },
+  "wrong_blob": {
+    "status": "contradicted",
+    "scope": "declared schema and referenced file digests only",
+    "checks": [
+      {
+        "id": "database",
+        "expected": "2",
+        "observed": "2",
+        "known": true,
+        "source": "snapshot.sqlite:metadata.schema_version",
+        "witness": [
+          "bundle",
+          "database"
+        ],
+        "status": "compatible"
+      },
+      {
+        "id": "document:1:invoice.txt",
+        "expected": "92743dac2532bb7390e148e8f2a55772e470d5cf176c8500464fd0fa30fb8a3e",
+        "observed": "adb00d3255618079f0a2a6a1c263203863b31f57fc9f4b9f09d3bf5c49d3f29b",
+        "known": true,
+        "source": "snapshot.sqlite:documents:1 -> objects/invoice.txt",
+        "witness": [
+          "bundle",
+          "database",
+          "document:1:invoice.txt"
+        ],
+        "status": "contradicted"
+      }
+    ],
+    "baseline_agrees": true,
+    "application_read": {
+      "works": false,
+      "reason": "application rejects referenced content"
+    },
+    "database_sha256": "1801df1ac6818b1a90197fa13a17fad8ee1c684b91a9a27bba2385fb34ce6983",
+    "graph_sha256": "9ce3e8b6c7ec849c1f51543b956f777b16378dc1c20a776f7dc477bced995706",
+    "fixture": "controlled local SQLite and file artifacts; no production or vendor-backup integration"
+  },
+  "missing_blob": {
+    "status": "contradicted",
+    "scope": "declared schema and referenced file digests only",
+    "checks": [
+      {
+        "id": "database",
+        "expected": "2",
+        "observed": "2",
+        "known": true,
+        "source": "snapshot.sqlite:metadata.schema_version",
+        "witness": [
+          "bundle",
+          "database"
+        ],
+        "status": "compatible"
+      },
+      {
+        "id": "document:1:invoice.txt",
+        "expected": "92743dac2532bb7390e148e8f2a55772e470d5cf176c8500464fd0fa30fb8a3e",
+        "observed": "absent",
+        "known": true,
+        "source": "snapshot.sqlite:documents:1 -> objects/invoice.txt",
+        "witness": [
+          "bundle",
+          "database",
+          "document:1:invoice.txt"
+        ],
+        "status": "contradicted"
+      }
+    ],
+    "baseline_agrees": true,
+    "application_read": {
+      "works": false,
+      "reason": "application cannot read referenced file"
+    },
+    "database_sha256": "1801df1ac6818b1a90197fa13a17fad8ee1c684b91a9a27bba2385fb34ce6983",
+    "graph_sha256": "e9330880134118c82556381310b7a25bb02cef239eedaaf21c85f40c802838f9",
+    "fixture": "controlled local SQLite and file artifacts; no production or vendor-backup integration"
+  },
+  "unknown_inventory": {
+    "status": "unknown",
+    "scope": "declared schema and referenced file digests only",
+    "checks": [
+      {
+        "id": "database",
+        "expected": "2",
+        "observed": "2",
+        "known": true,
+        "source": "snapshot.sqlite:metadata.schema_version",
+        "witness": [
+          "bundle",
+          "database"
+        ],
+        "status": "compatible"
+      },
+      {
+        "id": "document:1:invoice.txt",
+        "expected": "92743dac2532bb7390e148e8f2a55772e470d5cf176c8500464fd0fa30fb8a3e",
+        "observed": "withheld",
+        "known": false,
+        "source": "snapshot.sqlite:documents:1 -> objects/invoice.txt",
+        "witness": [
+          "bundle",
+          "database",
+          "document:1:invoice.txt"
+        ],
+        "status": "unknown"
+      }
+    ],
+    "baseline_agrees": true,
+    "application_read": {
+      "works": true,
+      "reason": "application read contract satisfied"
+    },
+    "database_sha256": "1801df1ac6818b1a90197fa13a17fad8ee1c684b91a9a27bba2385fb34ce6983",
+    "graph_sha256": "c3415352c25ccf7e7d8e4375e781b1e0073d94b988170f8ba3db43f310f445b9",
+    "fixture": "controlled local SQLite and file artifacts; no production or vendor-backup integration"
+  },
+  "wrong_schema": {
+    "status": "contradicted",
+    "scope": "declared schema and referenced file digests only",
+    "checks": [
+      {
+        "id": "database",
+        "expected": "2",
+        "observed": "1",
+        "known": true,
+        "source": "snapshot.sqlite:metadata.schema_version",
+        "witness": [
+          "bundle",
+          "database"
+        ],
+        "status": "contradicted"
+      },
+      {
+        "id": "document:1:invoice.txt",
+        "expected": "92743dac2532bb7390e148e8f2a55772e470d5cf176c8500464fd0fa30fb8a3e",
+        "observed": "92743dac2532bb7390e148e8f2a55772e470d5cf176c8500464fd0fa30fb8a3e",
+        "known": true,
+        "source": "snapshot.sqlite:documents:1 -> objects/invoice.txt",
+        "witness": [
+          "bundle",
+          "database",
+          "document:1:invoice.txt"
+        ],
+        "status": "compatible"
+      }
+    ],
+    "baseline_agrees": true,
+    "application_read": {
+      "works": false,
+      "reason": "application rejects schema"
+    },
+    "database_sha256": "bcfc21b7410f7a1032e13e335d964e392379b1fb35788b8a55af7be48f91f471",
+    "graph_sha256": "821dbc7146b294655ecbf298d85e3ec02b9364077e138f5ab712036e99522460",
+    "fixture": "controlled local SQLite and file artifacts; no production or vendor-backup integration"
+  }
+}

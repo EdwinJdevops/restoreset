@@ -1,0 +1,59 @@
+# RestoreSet: final first-release scope
+
+## Verdict
+
+7 December 2026: the scoped technical gate passed on unpatched Paperless-ngx v2.20.15 with synthetic SQLite/file state. The differentiation gate failed: Relate and the plain checker agreed in all seven cases, and Paperless's built-in checker covered additional thumbnail and orphan-file problems. **Do not expand features on the current advantage claim.** Customer demand and an operator benefit remain unverified. See `experiments/paperless_gate/REPORT.md` and its raw results.
+
+RestoreSet currently identifies which declared application scopes conflict with supplied artifacts, which observations are unknown, and the dependency paths supporting those findings. This is an engineering checkpoint, not a submission-ready product.
+
+The project began on 5 December 2026 for the Relate by Neo4j Hackathon. The official challenge is Context, connected; infrastructure recovery is our application area, not a named contest track. Solo entrant: Edwin Jonathan Chibuike.
+
+## Product size
+
+One browser workbench and one native evidence toolchain, organized into five deliverables:
+
+1. Evidence import: bounded JSON contracts in the browser and an exporter from the controlled native SQLite/file fixture format.
+2. Graph checks: actual Relate execution, application-scoped traversals, conflict/unknown propagation and inspectable witness paths.
+3. Interactive investigation: select an application or artifact and inspect required/observed values and their sources.
+4. What-if comparison: simulate an observation while preserving original evidence and results.
+5. Evidence delivery: export findings, native persistent graphs, reproduction instructions and a two-minute demonstration.
+
+The browser engine is capped at 128 nodes, 256 edges, 16 application scopes, depth 16 and 2048 traversal visits. These are explicit prototype budgets; production scale has not been measured. Imported evidence is capped at 1 MiB. Browser analysis has a 15-second termination budget.
+
+## What is working
+
+- Native Relate 1.5.0 and persistent `.rl` evidence for five simple and four multi-application controlled cases.
+- Browser Relate 1.5.0 recalculating results with actual WebAssembly, including hypothetical changes.
+- Six Node tests verify native/browser agreement on classifications and witness paths across six captured examples (including two Paperless exports), original-evidence preservation, missing evidence, malformed input, cycles/disconnected contracts and invalid hypothetical changes.
+- Browser UI inspection verified shared conflicts, what-if comparison/reset, evidence withholding and changed-dependency behavior.
+- A workbench with selectable Paperless and controlled service cases, import control, sample manifest, source-value inspector and JSON export.
+- A bounded read-only Paperless SQLite/original-file scanner, seven persistent scanner exports, a local demo/check script, MIT license and third-party notices. Fourteen native tests pass, including the new scanner boundaries. This closes an existing evidence-delivery gap; it does not reverse the failed differentiation gate.
+
+The main workflow was inspected at desktop viewport size. Mobile layout uses responsive CSS but has not been separately visually verified. File import/export handlers are implemented; the browser file-dialog and downloaded-byte workflows have not yet been verified end-to-end.
+
+## Remaining acceptance work
+
+1. Completed within a bounded scope: seven restore combinations on an independently developed application using its real migrations, rename signal, checker and authenticated download/thumbnail routes. Data was synthetic, stored in SQLite; OCR ingestion, PostgreSQL and production crash recovery were not tested. The current original-file detector showed no advantage over the plain baseline.
+2. A bounded adapter now reads the supported Paperless SQLite metadata and original files. It is limited to 124 active unencrypted documents with explicit filenames, 64 MiB per file and 512 MiB total. No general infrastructure or production-backup discovery is implemented.
+3. Another engineer's investigation of an unfamiliar case, compared with a plain manifest report.
+4. Browser import/export round-trip, mobile verification, clean public-clone reproduction, required GitHub topic, live remote CI verification and final video/submission. Public repository created: https://github.com/EdwinJdevops/restoreset . Original code is MIT; dependency notices are included. Update this record only after verifying the remaining actions.
+
+## Why keep the idea
+
+The observed experiments support correct dependency-scoped explanations within the implemented checks. Relate's connected-context rubric fits the intended workflow. The independent application experiment establishes a concrete recovery failure class, but does not justify a superior-detection claim or further feature expansion.
+
+However, the plain traversal baseline produces the same results. No performance or accuracy advantage, customer demand, incident-frequency estimate, global originality or winning probability is established. Further product investment depends on whether the explanation is useful during an actual recovery task.
+
+## User contract
+
+Compatible means that the declared implemented checks pass. It is not a recovery guarantee. Missing observations remain unknown. Hypothetical changes do not repair source files. Source hashes detect differences under the stated trust assumptions; they do not authenticate the evidence supplier or discover omitted dependencies.
+
+The browser has no evidence upload endpoint and evaluates supplied manifests locally. The examples and engine are static Site assets. The native toolchain works locally after dependency installation. No paid model API or cloud infrastructure account is required to execute the project.
+
+## Submission plan
+
+The current rubric allocates 30 points to connected context, 25 to functionality, 20 to usefulness, 15 to reproducibility and 10 to creativity. Evidence targets follow those requirements. Source: https://relate.devpost.com/ . Full conditions: https://relate.devpost.com/rules .
+
+The deadline is 11 December 2026 at 18:00 PST, equivalent to 12 December at 03:00 WAT. Internal submission target: 11 December at 18:00 WAT. This is a delivery target, not an automated schedule.
+
+The private workbench is an engineering checkpoint. A judge-accessible demo and public GitHub repository remain submission work.

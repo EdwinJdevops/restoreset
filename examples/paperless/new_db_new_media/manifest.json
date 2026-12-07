@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "title": "Paperless original-file evidence",
+  "evidence_kind": "paperless-sqlite",
+  "roots": [
+    "paperless"
+  ],
+  "nodes": [
+    {
+      "id": "bundle",
+      "expected": "",
+      "observed": "",
+      "known": true,
+      "source": "supplied frozen recovery artifacts"
+    },
+    {
+      "id": "paperless",
+      "expected": "",
+      "observed": "",
+      "known": true,
+      "source": "Paperless original-file scope"
+    },
+    {
+      "id": "database",
+      "expected": "",
+      "observed": "",
+      "known": true,
+      "source": "documents_document metadata; schema compatibility is not checked"
+    },
+    {
+      "id": "document:1",
+      "expected": "78283c33375388ff12ec47691efeee4a",
+      "observed": "78283c33375388ff12ec47691efeee4a",
+      "known": true,
+      "source": "documents_document:id=1 -> originals/Invoice A renamed.txt; MD5 from supplied DB"
+    },
+    {
+      "id": "document:2",
+      "expected": "27ff4c56dfc77846c79b05e3d6af8362",
+      "observed": "27ff4c56dfc77846c79b05e3d6af8362",
+      "known": true,
+      "source": "documents_document:id=2 -> originals/invoice-b.txt; MD5 from supplied DB"
+    }
+  ],
+  "edges": [
+    [
+      "bundle",
+      "paperless"
+    ],
+    [
+      "paperless",
+      "database"
+    ],
+    [
+      "database",
+      "document:1"
+    ],
+    [
+      "database",
+      "document:2"
+    ]
+  ],
+  "captured_artifacts": {
+    "database.sqlite3": "482449151ff9a00c9812fc34072844fdfef817b87f0c9345ef2d80ef72a77ac2",
+    "originals/Invoice A renamed.txt": "70d39186886bcb941c16bfb5475c4b7172d67407b2f59d57c59eae93c5ec3f83",
+    "originals/invoice-b.txt": "e3a73f1ed433b252db52caab180215f37d1f10ee77bce25886fb8f3cf2836242"
+  },
+  "limits": "Active unencrypted documents with explicit filenames only; original-file MD5 agreement with supplied database rows. No schema compatibility, thumbnails, archives, orphan inventory, omitted-document discovery, recovery certification or authenticated attestation. Use trusted frozen local copies.",
+  "native_reference": {
+    "paperless": {
+      "status": "compatible",
+      "scope": "declared schema and referenced file digests only",
+      "checks": [
+        {
+          "id": "database",
+          "expected": "",
+          "observed": "",
+          "known": true,
+          "source": "documents_document metadata; schema compatibility is not checked",
+          "witness": [
+            "paperless",
+            "database"
+          ],
+          "status": "compatible"
+        },
+        {
+          "id": "document:1",
+          "expected": "78283c33375388ff12ec47691efeee4a",
+          "observed": "78283c33375388ff12ec47691efeee4a",
+          "known": true,
+          "source": "documents_document:id=1 -> originals/Invoice A renamed.txt; MD5 from supplied DB",
+          "witness": [
+            "paperless",
+            "database",
+            "document:1"
+          ],
+          "status": "compatible"
+        },
+        {
+          "id": "document:2",
+          "expected": "27ff4c56dfc77846c79b05e3d6af8362",
+          "observed": "27ff4c56dfc77846c79b05e3d6af8362",
+          "known": true,
+          "source": "documents_document:id=2 -> originals/invoice-b.txt; MD5 from supplied DB",
+          "witness": [
+            "paperless",
+            "database",
+            "document:2"
+          ],
+          "status": "compatible"
+        }
+      ]
+    }
+  },
+  "native_graph_sha256": "d279b14d72ff649a95fd56ebcd221f074dbc95626ff88b89872a5377ca500b8b"
+}

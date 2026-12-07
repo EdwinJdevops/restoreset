@@ -1,0 +1,837 @@
+{
+  "metadata": {
+    "upstream_commit": "05e48b23166df7c7afe6f329b460b0511a89496c",
+    "tag": "v2.20.15",
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "source_sha256": {
+      "uv.lock": "54adf86bee768f5d5aa412e890cb591b47aa324a3149bd0db6636bacc5dc4e2f",
+      "pyproject.toml": "e950edd6011ee516e17858fa7ee465e2a7d4d67414fb2dcc94706f77ef9daed2",
+      "src/documents/models.py": "285aa4476d51b9264b321e63fe2f36e6fa1418643eda96607b8b62ef3be771f0",
+      "src/documents/sanity_checker.py": "609000db1efcf38ba74b5123f711e1ed5078ac68ffa3926b230fad7d95e10361",
+      "src/documents/views.py": "75045715eb1039f44dccf9799d48666ca04b2ab1ebb7c6bb82995bbb51921069"
+    },
+    "upstream_diff": "",
+    "runner_sha256": "e59010a0e9dc5df6e11c172308bcee20d411c1911297f9445aad31bf9110979c",
+    "dependencies": "amqp==5.3.1\nanyio==4.11.0\nasgiref==3.9.2\nattrs==25.3.0\nbabel==2.17.0\nbilliard==4.2.2\nbleach==6.3.0\nbrotli==1.1.0\ncached-property==2.0.1\ncelery==5.5.3\ncertifi==2025.8.3\ncffi==2.0.0\nchannels==4.3.1\nchannels-redis==4.3.0\ncharset-normalizer==3.4.3\nclick==8.2.1\nclick-didyoumean==0.3.1\nclick-plugins==1.1.1.2\nclick-repl==0.3.0\nconcurrent-log-handler==0.9.28\ncryptography==44.0.3\ndateparser==1.2.2\ndeprecated==1.2.18\ndeprecation==2.1.0\ndjango==5.2.7\ndjango-allauth==65.12.1\ndjango-auditlog==3.3.0\ndjango-cachalot==2.8.0\ndjango-celery-results==2.6.0\ndjango-compression-middleware==0.5.0\ndjango-cors-headers==4.9.0\ndjango-extensions==4.1\ndjango-filter==25.2\ndjango-guardian==3.2.0\ndjango-multiselectfield==1.0.1\ndjango-soft-delete==1.0.21\ndjango-treenode==0.23.2\ndjangorestframework==3.16.1\ndjangorestframework-guardian==0.4.0\ndrf-spectacular==0.28.0\ndrf-spectacular-sidecar==2025.10.1\ndrf-writable-nested==0.7.2\nfido2==1.2.0\nfilelock==3.20.0\nflower==2.0.1\ngotenberg-client==0.12.0\nh11==0.16.0\nh2==4.3.0\nhiredis==3.2.1\nhpack==4.1.0\nhttpcore==1.0.9\nhttpx==0.28.1\nhttpx-oauth==0.16.1\nhumanize==4.13.0\nhyperframe==6.1.0\nidna==3.10\nimap-tools==1.11.0\nimg2pdf==0.6.1\ninflection==0.5.1\ninotify-simple==2.0.1\ninotifyrecursive==0.3.5\njinja2==3.1.6\njoblib==1.5.2\njsonschema==4.25.1\njsonschema-specifications==2025.9.1\nkombu==5.5.4\nlangdetect==1.0.9\nlxml==6.0.2\nmarkdown-it-py==4.0.0\nmarkupsafe==3.0.3\nmdurl==0.1.2\nmsgpack==1.1.1\nnltk==3.9.2\nnumpy==2.3.3\noauthlib==3.3.1\nocrmypdf==16.12.0\npackaging==25.0\npathvalidate==3.3.1\npdf2image==1.17.0\npdfminer-six==20250506\npi-heif==1.1.0\npikepdf==10.0.2\npillow==11.3.0\npluggy==1.6.0\nportalocker==3.2.0\nprometheus-client==0.23.1\nprompt-toolkit==3.0.52\npycparser==2.23\npygments==2.20.0\npyjwt==2.10.1\npython-dateutil==2.9.0.post0\npython-dotenv==1.2.1\npython-gnupg==0.5.5\npython-ipware==3.0.0\npython-magic==0.4.27\npytz==2025.2\npyyaml==6.0.3\npyzbar==0.1.9\nqrcode==8.2\nrapidfuzz==3.14.3\nredis==5.2.1\nreferencing==0.36.2\nregex==2025.9.18\nrelate-db==1.5.0\nrequests==2.32.5\nrich==14.1.0\nrpds-py==0.27.1\nscikit-learn==1.7.2\nscipy==1.16.2\nsetproctitle==1.3.7\nsix==1.17.0\nsniffio==1.3.1\nsqlparse==0.5.3\nthreadpoolctl==3.6.0\ntika-client==0.10.0\ntornado==6.5.2\ntqdm==4.67.1\ntyping-extensions==4.15.0\ntzdata==2025.2\ntzlocal==5.3.1\nuritemplate==4.2.0\nurllib3==2.5.0\nvine==5.1.0\nwatchdog==6.0.0\nwcwidth==0.2.14\nwebencodings==0.5.1\nwhitenoise==6.11.0\nwhoosh-reloaded==2.7.5\nwrapt==1.17.3\nzstandard==0.25.0\nzxing-cpp @ https://github.com/paperless-ngx/builder/releases/download/zxing-2.3.0/zxing_cpp-2.3.0-cp312-cp312-linux_x86_64.whl\n",
+    "scope": "unpatched application; synthetic ORM-seeded data; SQLite; no OCR, PostgreSQL or production deployment"
+  },
+  "old_state": {
+    "documents": [
+      {
+        "id": 1,
+        "filename": "invoice-a.txt",
+        "checksum": "78283c33375388ff12ec47691efeee4a",
+        "thumbnail": "documents/thumbnails/0000001.webp"
+      }
+    ]
+  },
+  "new_state": {
+    "documents": [
+      {
+        "id": 1,
+        "filename": "Invoice A renamed.txt",
+        "checksum": "78283c33375388ff12ec47691efeee4a",
+        "thumbnail": "documents/thumbnails/0000001.webp"
+      },
+      {
+        "id": 2,
+        "filename": "invoice-b.txt",
+        "checksum": "27ff4c56dfc77846c79b05e3d6af8362",
+        "thumbnail": "documents/thumbnails/0000002.webp"
+      }
+    ]
+  },
+  "cases": {
+    "old_db_old_media": {
+      "builtin": {
+        "has_error": false,
+        "has_warning": false,
+        "messages": [
+          {
+            "level": "INFO",
+            "message": "Sanity checker detected no issues."
+          }
+        ]
+      },
+      "downloads": {
+        "1": {
+          "download": {
+            "status": 200,
+            "md5": "78283c33375388ff12ec47691efeee4a",
+            "sha256": "70d39186886bcb941c16bfb5475c4b7172d67407b2f59d57c59eae93c5ec3f83",
+            "bytes": 21
+          },
+          "thumb": {
+            "status": 200,
+            "md5": "a1763a40ccd5abf57c03d6d8935e1f1b",
+            "sha256": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+            "bytes": 44
+          }
+        },
+        "2": {
+          "download": {
+            "status": 404,
+            "md5": "1747e9c5814bf6229ecf7be49fe7d4dc",
+            "sha256": "cacf8a32e69eabea7d57711f4ccbeed4d284e1bbd0789137936d388da707b9de",
+            "bytes": 23
+          },
+          "thumb": {
+            "status": 404,
+            "md5": "1747e9c5814bf6229ecf7be49fe7d4dc",
+            "sha256": "cacf8a32e69eabea7d57711f4ccbeed4d284e1bbd0789137936d388da707b9de",
+            "bytes": 23
+          }
+        }
+      },
+      "graph": {
+        "status": "compatible",
+        "scope": "declared schema and referenced file digests only",
+        "checks": [
+          {
+            "id": "database",
+            "expected": "bd122da1e72c91a487bb3f1f220c9e9bb64d6d71914ae5f036c0afd1e40d4adc",
+            "observed": "bd122da1e72c91a487bb3f1f220c9e9bb64d6d71914ae5f036c0afd1e40d4adc",
+            "known": true,
+            "source": "db.sqlite3:django_migrations",
+            "witness": [
+              "paperless",
+              "database"
+            ],
+            "status": "compatible"
+          },
+          {
+            "id": "document:1:invoice-a.txt",
+            "expected": "78283c33375388ff12ec47691efeee4a",
+            "observed": "78283c33375388ff12ec47691efeee4a",
+            "known": true,
+            "source": "db.sqlite3:documents_document:id=1 -> originals/invoice-a.txt",
+            "witness": [
+              "paperless",
+              "database",
+              "document:1:invoice-a.txt"
+            ],
+            "status": "compatible"
+          }
+        ]
+      },
+      "plain": {
+        "status": "compatible",
+        "failed_document_ids": []
+      },
+      "stored_document_integrity": true,
+      "newer_target": {
+        "recovered_ids": [
+          "1"
+        ],
+        "required_ids": [
+          "1",
+          "2"
+        ],
+        "complete": false
+      },
+      "input_sha256": {
+        "data/db.sqlite3": "de502c8ef13a7da44c2655e1e527611dd745ea9d5a8ccfc50b8e76e12d4aa514",
+        "media/documents/originals/invoice-a.txt": "70d39186886bcb941c16bfb5475c4b7172d67407b2f59d57c59eae93c5ec3f83",
+        "media/documents/thumbnails/0000001.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+        "media/media.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "graph_sha256": "ba2f9927a580af605dae9aaa0209675c6e3add4b87e9f5775371927f5fc093cd"
+    },
+    "old_db_new_media": {
+      "builtin": {
+        "has_error": true,
+        "has_warning": true,
+        "messages": [
+          {
+            "level": "INFO",
+            "message": "Detected following issue(s) with document #1, titled Invoice A"
+          },
+          {
+            "level": "ERROR",
+            "message": "Original of document does not exist."
+          },
+          {
+            "level": "WARNING",
+            "message": "Orphaned file in media dir: /workspace/sites/restoreset-workbench/experiments/paperless_gate/runs/2026-12-07/cases/old_db_new_media/media/documents/originals/invoice-b.txt"
+          },
+          {
+            "level": "WARNING",
+            "message": "Orphaned file in media dir: /workspace/sites/restoreset-workbench/experiments/paperless_gate/runs/2026-12-07/cases/old_db_new_media/media/documents/thumbnails/0000002.webp"
+          },
+          {
+            "level": "WARNING",
+            "message": "Orphaned file in media dir: /workspace/sites/restoreset-workbench/experiments/paperless_gate/runs/2026-12-07/cases/old_db_new_media/media/documents/originals/Invoice A renamed.txt"
+          }
+        ]
+      },
+      "downloads": {
+        "1": {
+          "download": {
+            "status": 404,
+            "md5": "1747e9c5814bf6229ecf7be49fe7d4dc",
+            "sha256": "cacf8a32e69eabea7d57711f4ccbeed4d284e1bbd0789137936d388da707b9de",
+            "bytes": 23
+          },
+          "thumb": {
+            "status": 200,
+            "md5": "a1763a40ccd5abf57c03d6d8935e1f1b",
+            "sha256": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+            "bytes": 44
+          }
+        },
+        "2": {
+          "download": {
+            "status": 404,
+            "md5": "1747e9c5814bf6229ecf7be49fe7d4dc",
+            "sha256": "cacf8a32e69eabea7d57711f4ccbeed4d284e1bbd0789137936d388da707b9de",
+            "bytes": 23
+          },
+          "thumb": {
+            "status": 404,
+            "md5": "1747e9c5814bf6229ecf7be49fe7d4dc",
+            "sha256": "cacf8a32e69eabea7d57711f4ccbeed4d284e1bbd0789137936d388da707b9de",
+            "bytes": 23
+          }
+        }
+      },
+      "graph": {
+        "status": "contradicted",
+        "scope": "declared schema and referenced file digests only",
+        "checks": [
+          {
+            "id": "database",
+            "expected": "bd122da1e72c91a487bb3f1f220c9e9bb64d6d71914ae5f036c0afd1e40d4adc",
+            "observed": "bd122da1e72c91a487bb3f1f220c9e9bb64d6d71914ae5f036c0afd1e40d4adc",
+            "known": true,
+            "source": "db.sqlite3:django_migrations",
+            "witness": [
+              "paperless",
+              "database"
+            ],
+            "status": "compatible"
+          },
+          {
+            "id": "document:1:invoice-a.txt",
+            "expected": "78283c33375388ff12ec47691efeee4a",
+            "observed": "absent",
+            "known": true,
+            "source": "db.sqlite3:documents_document:id=1 -> originals/invoice-a.txt",
+            "witness": [
+              "paperless",
+              "database",
+              "document:1:invoice-a.txt"
+            ],
+            "status": "contradicted"
+          }
+        ]
+      },
+      "plain": {
+        "status": "contradicted",
+        "failed_document_ids": [
+          1
+        ]
+      },
+      "stored_document_integrity": false,
+      "newer_target": {
+        "recovered_ids": [],
+        "required_ids": [
+          "1",
+          "2"
+        ],
+        "complete": false
+      },
+      "input_sha256": {
+        "data/db.sqlite3": "de502c8ef13a7da44c2655e1e527611dd745ea9d5a8ccfc50b8e76e12d4aa514",
+        "media/documents/originals/Invoice A renamed.txt": "70d39186886bcb941c16bfb5475c4b7172d67407b2f59d57c59eae93c5ec3f83",
+        "media/documents/originals/invoice-b.txt": "e3a73f1ed433b252db52caab180215f37d1f10ee77bce25886fb8f3cf2836242",
+        "media/documents/thumbnails/0000001.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+        "media/documents/thumbnails/0000002.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+        "media/media.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "graph_sha256": "f4e704e31e2d85e7edcb994e8d918f4ae59f8551c02063e47aad7b14caf43304"
+    },
+    "new_db_old_media": {
+      "builtin": {
+        "has_error": true,
+        "has_warning": true,
+        "messages": [
+          {
+            "level": "INFO",
+            "message": "Detected following issue(s) with document #2, titled Invoice B"
+          },
+          {
+            "level": "ERROR",
+            "message": "Thumbnail of document does not exist."
+          },
+          {
+            "level": "ERROR",
+            "message": "Original of document does not exist."
+          },
+          {
+            "level": "INFO",
+            "message": "Detected following issue(s) with document #1, titled Invoice A renamed"
+          },
+          {
+            "level": "ERROR",
+            "message": "Original of document does not exist."
+          },
+          {
+            "level": "WARNING",
+            "message": "Orphaned file in media dir: /workspace/sites/restoreset-workbench/experiments/paperless_gate/runs/2026-12-07/cases/new_db_old_media/media/documents/originals/invoice-a.txt"
+          }
+        ]
+      },
+      "downloads": {
+        "1": {
+          "download": {
+            "status": 404,
+            "md5": "1747e9c5814bf6229ecf7be49fe7d4dc",
+            "sha256": "cacf8a32e69eabea7d57711f4ccbeed4d284e1bbd0789137936d388da707b9de",
+            "bytes": 23
+          },
+          "thumb": {
+            "status": 200,
+            "md5": "a1763a40ccd5abf57c03d6d8935e1f1b",
+            "sha256": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+            "bytes": 44
+          }
+        },
+        "2": {
+          "download": {
+            "status": 404,
+            "md5": "1747e9c5814bf6229ecf7be49fe7d4dc",
+            "sha256": "cacf8a32e69eabea7d57711f4ccbeed4d284e1bbd0789137936d388da707b9de",
+            "bytes": 23
+          },
+          "thumb": {
+            "status": 404,
+            "md5": "1747e9c5814bf6229ecf7be49fe7d4dc",
+            "sha256": "cacf8a32e69eabea7d57711f4ccbeed4d284e1bbd0789137936d388da707b9de",
+            "bytes": 23
+          }
+        }
+      },
+      "graph": {
+        "status": "contradicted",
+        "scope": "declared schema and referenced file digests only",
+        "checks": [
+          {
+            "id": "database",
+            "expected": "bd122da1e72c91a487bb3f1f220c9e9bb64d6d71914ae5f036c0afd1e40d4adc",
+            "observed": "bd122da1e72c91a487bb3f1f220c9e9bb64d6d71914ae5f036c0afd1e40d4adc",
+            "known": true,
+            "source": "db.sqlite3:django_migrations",
+            "witness": [
+              "paperless",
+              "database"
+            ],
+            "status": "compatible"
+          },
+          {
+            "id": "document:1:Invoice A renamed.txt",
+            "expected": "78283c33375388ff12ec47691efeee4a",
+            "observed": "absent",
+            "known": true,
+            "source": "db.sqlite3:documents_document:id=1 -> originals/Invoice A renamed.txt",
+            "witness": [
+              "paperless",
+              "database",
+              "document:1:Invoice A renamed.txt"
+            ],
+            "status": "contradicted"
+          },
+          {
+            "id": "document:2:invoice-b.txt",
+            "expected": "27ff4c56dfc77846c79b05e3d6af8362",
+            "observed": "absent",
+            "known": true,
+            "source": "db.sqlite3:documents_document:id=2 -> originals/invoice-b.txt",
+            "witness": [
+              "paperless",
+              "database",
+              "document:2:invoice-b.txt"
+            ],
+            "status": "contradicted"
+          }
+        ]
+      },
+      "plain": {
+        "status": "contradicted",
+        "failed_document_ids": [
+          1,
+          2
+        ]
+      },
+      "stored_document_integrity": false,
+      "newer_target": {
+        "recovered_ids": [],
+        "required_ids": [
+          "1",
+          "2"
+        ],
+        "complete": false
+      },
+      "input_sha256": {
+        "data/db.sqlite3": "3e293cbc2e93309b9ac945011ff2f136607eda748485ab348a93062232feb546",
+        "media/documents/originals/invoice-a.txt": "70d39186886bcb941c16bfb5475c4b7172d67407b2f59d57c59eae93c5ec3f83",
+        "media/documents/thumbnails/0000001.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+        "media/media.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "graph_sha256": "e646268ebfb6f61fc0fce8c3d249e48c9497d32dc9475c4a09861ebdb2f66c13"
+    },
+    "new_db_new_media": {
+      "builtin": {
+        "has_error": false,
+        "has_warning": false,
+        "messages": [
+          {
+            "level": "INFO",
+            "message": "Sanity checker detected no issues."
+          }
+        ]
+      },
+      "downloads": {
+        "1": {
+          "download": {
+            "status": 200,
+            "md5": "78283c33375388ff12ec47691efeee4a",
+            "sha256": "70d39186886bcb941c16bfb5475c4b7172d67407b2f59d57c59eae93c5ec3f83",
+            "bytes": 21
+          },
+          "thumb": {
+            "status": 200,
+            "md5": "a1763a40ccd5abf57c03d6d8935e1f1b",
+            "sha256": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+            "bytes": 44
+          }
+        },
+        "2": {
+          "download": {
+            "status": 200,
+            "md5": "27ff4c56dfc77846c79b05e3d6af8362",
+            "sha256": "e3a73f1ed433b252db52caab180215f37d1f10ee77bce25886fb8f3cf2836242",
+            "bytes": 21
+          },
+          "thumb": {
+            "status": 200,
+            "md5": "a1763a40ccd5abf57c03d6d8935e1f1b",
+            "sha256": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+            "bytes": 44
+          }
+        }
+      },
+      "graph": {
+        "status": "compatible",
+        "scope": "declared schema and referenced file digests only",
+        "checks": [
+          {
+            "id": "database",
+            "expected": "bd122da1e72c91a487bb3f1f220c9e9bb64d6d71914ae5f036c0afd1e40d4adc",
+            "observed": "bd122da1e72c91a487bb3f1f220c9e9bb64d6d71914ae5f036c0afd1e40d4adc",
+            "known": true,
+            "source": "db.sqlite3:django_migrations",
+            "witness": [
+              "paperless",
+              "database"
+            ],
+            "status": "compatible"
+          },
+          {
+            "id": "document:1:Invoice A renamed.txt",
+            "expected": "78283c33375388ff12ec47691efeee4a",
+            "observed": "78283c33375388ff12ec47691efeee4a",
+            "known": true,
+            "source": "db.sqlite3:documents_document:id=1 -> originals/Invoice A renamed.txt",
+            "witness": [
+              "paperless",
+              "database",
+              "document:1:Invoice A renamed.txt"
+            ],
+            "status": "compatible"
+          },
+          {
+            "id": "document:2:invoice-b.txt",
+            "expected": "27ff4c56dfc77846c79b05e3d6af8362",
+            "observed": "27ff4c56dfc77846c79b05e3d6af8362",
+            "known": true,
+            "source": "db.sqlite3:documents_document:id=2 -> originals/invoice-b.txt",
+            "witness": [
+              "paperless",
+              "database",
+              "document:2:invoice-b.txt"
+            ],
+            "status": "compatible"
+          }
+        ]
+      },
+      "plain": {
+        "status": "compatible",
+        "failed_document_ids": []
+      },
+      "stored_document_integrity": true,
+      "newer_target": {
+        "recovered_ids": [
+          "1",
+          "2"
+        ],
+        "required_ids": [
+          "1",
+          "2"
+        ],
+        "complete": true
+      },
+      "input_sha256": {
+        "data/db.sqlite3": "3e293cbc2e93309b9ac945011ff2f136607eda748485ab348a93062232feb546",
+        "media/documents/originals/Invoice A renamed.txt": "70d39186886bcb941c16bfb5475c4b7172d67407b2f59d57c59eae93c5ec3f83",
+        "media/documents/originals/invoice-b.txt": "e3a73f1ed433b252db52caab180215f37d1f10ee77bce25886fb8f3cf2836242",
+        "media/documents/thumbnails/0000001.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+        "media/documents/thumbnails/0000002.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+        "media/media.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "graph_sha256": "8208c77781dedd6cd48240651fcf29c7e901d70948805ed65e798a54cb4f9966"
+    },
+    "old_db_retained_old_paths": {
+      "builtin": {
+        "has_error": false,
+        "has_warning": true,
+        "messages": [
+          {
+            "level": "WARNING",
+            "message": "Orphaned file in media dir: /workspace/sites/restoreset-workbench/experiments/paperless_gate/runs/2026-12-07/cases/old_db_retained_old_paths/media/documents/thumbnails/0000002.webp"
+          },
+          {
+            "level": "WARNING",
+            "message": "Orphaned file in media dir: /workspace/sites/restoreset-workbench/experiments/paperless_gate/runs/2026-12-07/cases/old_db_retained_old_paths/media/documents/originals/invoice-b.txt"
+          },
+          {
+            "level": "WARNING",
+            "message": "Orphaned file in media dir: /workspace/sites/restoreset-workbench/experiments/paperless_gate/runs/2026-12-07/cases/old_db_retained_old_paths/media/documents/originals/Invoice A renamed.txt"
+          }
+        ]
+      },
+      "downloads": {
+        "1": {
+          "download": {
+            "status": 200,
+            "md5": "78283c33375388ff12ec47691efeee4a",
+            "sha256": "70d39186886bcb941c16bfb5475c4b7172d67407b2f59d57c59eae93c5ec3f83",
+            "bytes": 21
+          },
+          "thumb": {
+            "status": 200,
+            "md5": "a1763a40ccd5abf57c03d6d8935e1f1b",
+            "sha256": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+            "bytes": 44
+          }
+        },
+        "2": {
+          "download": {
+            "status": 404,
+            "md5": "1747e9c5814bf6229ecf7be49fe7d4dc",
+            "sha256": "cacf8a32e69eabea7d57711f4ccbeed4d284e1bbd0789137936d388da707b9de",
+            "bytes": 23
+          },
+          "thumb": {
+            "status": 404,
+            "md5": "1747e9c5814bf6229ecf7be49fe7d4dc",
+            "sha256": "cacf8a32e69eabea7d57711f4ccbeed4d284e1bbd0789137936d388da707b9de",
+            "bytes": 23
+          }
+        }
+      },
+      "graph": {
+        "status": "compatible",
+        "scope": "declared schema and referenced file digests only",
+        "checks": [
+          {
+            "id": "database",
+            "expected": "bd122da1e72c91a487bb3f1f220c9e9bb64d6d71914ae5f036c0afd1e40d4adc",
+            "observed": "bd122da1e72c91a487bb3f1f220c9e9bb64d6d71914ae5f036c0afd1e40d4adc",
+            "known": true,
+            "source": "db.sqlite3:django_migrations",
+            "witness": [
+              "paperless",
+              "database"
+            ],
+            "status": "compatible"
+          },
+          {
+            "id": "document:1:invoice-a.txt",
+            "expected": "78283c33375388ff12ec47691efeee4a",
+            "observed": "78283c33375388ff12ec47691efeee4a",
+            "known": true,
+            "source": "db.sqlite3:documents_document:id=1 -> originals/invoice-a.txt",
+            "witness": [
+              "paperless",
+              "database",
+              "document:1:invoice-a.txt"
+            ],
+            "status": "compatible"
+          }
+        ]
+      },
+      "plain": {
+        "status": "compatible",
+        "failed_document_ids": []
+      },
+      "stored_document_integrity": true,
+      "newer_target": {
+        "recovered_ids": [
+          "1"
+        ],
+        "required_ids": [
+          "1",
+          "2"
+        ],
+        "complete": false
+      },
+      "input_sha256": {
+        "data/db.sqlite3": "de502c8ef13a7da44c2655e1e527611dd745ea9d5a8ccfc50b8e76e12d4aa514",
+        "media/documents/originals/Invoice A renamed.txt": "70d39186886bcb941c16bfb5475c4b7172d67407b2f59d57c59eae93c5ec3f83",
+        "media/documents/originals/invoice-a.txt": "70d39186886bcb941c16bfb5475c4b7172d67407b2f59d57c59eae93c5ec3f83",
+        "media/documents/originals/invoice-b.txt": "e3a73f1ed433b252db52caab180215f37d1f10ee77bce25886fb8f3cf2836242",
+        "media/documents/thumbnails/0000001.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+        "media/documents/thumbnails/0000002.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+        "media/media.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "graph_sha256": "f26d755d555607bae4273118139be8ac23f05a693e388879a490c60f1f71754a"
+    },
+    "corrupt_original": {
+      "builtin": {
+        "has_error": true,
+        "has_warning": false,
+        "messages": [
+          {
+            "level": "INFO",
+            "message": "Detected following issue(s) with document #1, titled Invoice A renamed"
+          },
+          {
+            "level": "ERROR",
+            "message": "Checksum mismatch. Stored: 78283c33375388ff12ec47691efeee4a, actual: ef301e921a43f6910c5c037240f58cc7."
+          }
+        ]
+      },
+      "downloads": {
+        "1": {
+          "download": {
+            "status": 200,
+            "md5": "ef301e921a43f6910c5c037240f58cc7",
+            "sha256": "77e26883050e6e4fe827c1a77539e28e923f89bd2ec33cd539ed9317c8c4bb78",
+            "bytes": 30
+          },
+          "thumb": {
+            "status": 200,
+            "md5": "a1763a40ccd5abf57c03d6d8935e1f1b",
+            "sha256": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+            "bytes": 44
+          }
+        },
+        "2": {
+          "download": {
+            "status": 200,
+            "md5": "27ff4c56dfc77846c79b05e3d6af8362",
+            "sha256": "e3a73f1ed433b252db52caab180215f37d1f10ee77bce25886fb8f3cf2836242",
+            "bytes": 21
+          },
+          "thumb": {
+            "status": 200,
+            "md5": "a1763a40ccd5abf57c03d6d8935e1f1b",
+            "sha256": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+            "bytes": 44
+          }
+        }
+      },
+      "graph": {
+        "status": "contradicted",
+        "scope": "declared schema and referenced file digests only",
+        "checks": [
+          {
+            "id": "database",
+            "expected": "bd122da1e72c91a487bb3f1f220c9e9bb64d6d71914ae5f036c0afd1e40d4adc",
+            "observed": "bd122da1e72c91a487bb3f1f220c9e9bb64d6d71914ae5f036c0afd1e40d4adc",
+            "known": true,
+            "source": "db.sqlite3:django_migrations",
+            "witness": [
+              "paperless",
+              "database"
+            ],
+            "status": "compatible"
+          },
+          {
+            "id": "document:1:Invoice A renamed.txt",
+            "expected": "78283c33375388ff12ec47691efeee4a",
+            "observed": "ef301e921a43f6910c5c037240f58cc7",
+            "known": true,
+            "source": "db.sqlite3:documents_document:id=1 -> originals/Invoice A renamed.txt",
+            "witness": [
+              "paperless",
+              "database",
+              "document:1:Invoice A renamed.txt"
+            ],
+            "status": "contradicted"
+          },
+          {
+            "id": "document:2:invoice-b.txt",
+            "expected": "27ff4c56dfc77846c79b05e3d6af8362",
+            "observed": "27ff4c56dfc77846c79b05e3d6af8362",
+            "known": true,
+            "source": "db.sqlite3:documents_document:id=2 -> originals/invoice-b.txt",
+            "witness": [
+              "paperless",
+              "database",
+              "document:2:invoice-b.txt"
+            ],
+            "status": "compatible"
+          }
+        ]
+      },
+      "plain": {
+        "status": "contradicted",
+        "failed_document_ids": [
+          1
+        ]
+      },
+      "stored_document_integrity": false,
+      "newer_target": {
+        "recovered_ids": [
+          "2"
+        ],
+        "required_ids": [
+          "1",
+          "2"
+        ],
+        "complete": false
+      },
+      "input_sha256": {
+        "data/db.sqlite3": "3e293cbc2e93309b9ac945011ff2f136607eda748485ab348a93062232feb546",
+        "media/documents/originals/Invoice A renamed.txt": "77e26883050e6e4fe827c1a77539e28e923f89bd2ec33cd539ed9317c8c4bb78",
+        "media/documents/originals/invoice-b.txt": "e3a73f1ed433b252db52caab180215f37d1f10ee77bce25886fb8f3cf2836242",
+        "media/documents/thumbnails/0000001.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+        "media/documents/thumbnails/0000002.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+        "media/media.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "graph_sha256": "af529373bed33348031a0c8d9e40d6057174e0d5e28ffbf75ca4f687f51384bd"
+    },
+    "missing_thumbnail": {
+      "builtin": {
+        "has_error": true,
+        "has_warning": false,
+        "messages": [
+          {
+            "level": "INFO",
+            "message": "Detected following issue(s) with document #1, titled Invoice A renamed"
+          },
+          {
+            "level": "ERROR",
+            "message": "Thumbnail of document does not exist."
+          }
+        ]
+      },
+      "downloads": {
+        "1": {
+          "download": {
+            "status": 200,
+            "md5": "78283c33375388ff12ec47691efeee4a",
+            "sha256": "70d39186886bcb941c16bfb5475c4b7172d67407b2f59d57c59eae93c5ec3f83",
+            "bytes": 21
+          },
+          "thumb": {
+            "status": 404,
+            "md5": "1747e9c5814bf6229ecf7be49fe7d4dc",
+            "sha256": "cacf8a32e69eabea7d57711f4ccbeed4d284e1bbd0789137936d388da707b9de",
+            "bytes": 23
+          }
+        },
+        "2": {
+          "download": {
+            "status": 200,
+            "md5": "27ff4c56dfc77846c79b05e3d6af8362",
+            "sha256": "e3a73f1ed433b252db52caab180215f37d1f10ee77bce25886fb8f3cf2836242",
+            "bytes": 21
+          },
+          "thumb": {
+            "status": 200,
+            "md5": "a1763a40ccd5abf57c03d6d8935e1f1b",
+            "sha256": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+            "bytes": 44
+          }
+        }
+      },
+      "graph": {
+        "status": "compatible",
+        "scope": "declared schema and referenced file digests only",
+        "checks": [
+          {
+            "id": "database",
+            "expected": "bd122da1e72c91a487bb3f1f220c9e9bb64d6d71914ae5f036c0afd1e40d4adc",
+            "observed": "bd122da1e72c91a487bb3f1f220c9e9bb64d6d71914ae5f036c0afd1e40d4adc",
+            "known": true,
+            "source": "db.sqlite3:django_migrations",
+            "witness": [
+              "paperless",
+              "database"
+            ],
+            "status": "compatible"
+          },
+          {
+            "id": "document:1:Invoice A renamed.txt",
+            "expected": "78283c33375388ff12ec47691efeee4a",
+            "observed": "78283c33375388ff12ec47691efeee4a",
+            "known": true,
+            "source": "db.sqlite3:documents_document:id=1 -> originals/Invoice A renamed.txt",
+            "witness": [
+              "paperless",
+              "database",
+              "document:1:Invoice A renamed.txt"
+            ],
+            "status": "compatible"
+          },
+          {
+            "id": "document:2:invoice-b.txt",
+            "expected": "27ff4c56dfc77846c79b05e3d6af8362",
+            "observed": "27ff4c56dfc77846c79b05e3d6af8362",
+            "known": true,
+            "source": "db.sqlite3:documents_document:id=2 -> originals/invoice-b.txt",
+            "witness": [
+              "paperless",
+              "database",
+              "document:2:invoice-b.txt"
+            ],
+            "status": "compatible"
+          }
+        ]
+      },
+      "plain": {
+        "status": "compatible",
+        "failed_document_ids": []
+      },
+      "stored_document_integrity": true,
+      "newer_target": {
+        "recovered_ids": [
+          "1",
+          "2"
+        ],
+        "required_ids": [
+          "1",
+          "2"
+        ],
+        "complete": true
+      },
+      "input_sha256": {
+        "data/db.sqlite3": "3e293cbc2e93309b9ac945011ff2f136607eda748485ab348a93062232feb546",
+        "media/documents/originals/Invoice A renamed.txt": "70d39186886bcb941c16bfb5475c4b7172d67407b2f59d57c59eae93c5ec3f83",
+        "media/documents/originals/invoice-b.txt": "e3a73f1ed433b252db52caab180215f37d1f10ee77bce25886fb8f3cf2836242",
+        "media/documents/thumbnails/0000002.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+        "media/media.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "graph_sha256": "46f9b036259a90397d2497f267e2e6d33b723d8760fbe31616f4dd0053183e22"
+    }
+  },
+  "verdict": {
+    "scoped_technical_gate": "passed",
+    "detection_advantage_over_plain": false,
+    "customer_demand_established": false,
+    "originality_established": false,
+    "decision": "NO-GO for feature expansion on the current differentiation claim"
+  }
+}

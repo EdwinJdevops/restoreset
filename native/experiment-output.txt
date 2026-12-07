@@ -1,0 +1,6 @@
+compatible: compatible; baseline_agrees=True; application_read=True
+wrong_blob: contradicted; baseline_agrees=True; application_read=False
+missing_blob: contradicted; baseline_agrees=True; application_read=False
+unknown_inventory: unknown; baseline_agrees=True; application_read=True
+wrong_schema: contradicted; baseline_agrees=True; application_read=False
+Evidence: /workspace/scratch/1e6ae47c5616/restoreset/evidence/first-run
