@@ -134,6 +134,8 @@ def main() -> int:
     args = parser.parse_args()
     try:
         report = scan(args.database, args.originals, args.output) if args.command == "scan" else graph_report(args.store, args.root)
+        if args.command == "inspect":
+            report["scope"] = "declared graph comparisons only; no independent recovery guarantee"
         print(json.dumps(report, indent=2))
         return 0 if report["status"] == "compatible" else 1
     except (OSError, ValueError, sqlite3.Error) as error:

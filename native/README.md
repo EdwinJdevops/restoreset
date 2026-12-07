@@ -1,5 +1,7 @@
 # RestoreSet: first feasibility experiment
 
+Historical feasibility record. The current Paperless scanner, public reproduction commands and validation status are documented in the top-level README, `SCOPE.md` and `docs/VALIDATION.md`. The original experiments below retain their narrower fixture scope.
+
 Started 5 December 2026 for the Relate by Neo4j Hackathon. Solo entrant: Edwin Jonathan Chibuike. AI assistance: ChatGPT/Codex designed, implemented and executed this checkpoint. No earlier project source was reused.
 
 This is a narrow local experiment, not a completed hackathon entry or production recovery tool. It asks whether a supplied application contract, SQLite snapshot and referenced files agree. It does not perform production restores, integrate with vendor backup products, prove backup consistency, or certify recoverability.

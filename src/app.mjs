@@ -104,11 +104,12 @@ function drawGraph(visible,witness) {
   for(const [id,pos] of positions) {
     const node=nodes.get(id),appReport=visible.reports.find(r=>r.root===id);
     const status=appReport?.status??allChecks.find(r=>r.id===id)?.status??'compatible';
-    const color=status==='contradicted'?'#ff9d9e':status==='unknown'?'#f3ce86':'#9cd8c0';
-    const focused=id===selectedNode||id===activeApp,group=svgElement('g',{role:'button',tabindex:0,'aria-label':`${pretty(id)}: ${label[status]}`,style:'cursor:pointer'});
+    const interactive=Boolean(appReport||node.expected!=='');
+    const color=!interactive?'#a6b5c8':status==='contradicted'?'#ff9d9e':status==='unknown'?'#f3ce86':'#9cd8c0';
+    const focused=id===selectedNode||id===activeApp,group=svgElement('g',{role:interactive?'button':'group',...(interactive?{tabindex:0}:{}),'aria-label':`${pretty(id)}: ${interactive?label[status]:'Declared dependency'}`,style:interactive?'cursor:pointer':'cursor:default'});
     group.append(svgElement('rect',{x:pos.x,y:pos.y,width:220,height:62,rx:7,fill:focused?'#23374b':'#132033',stroke:focused?'#88e4d4':'#3a4c65','stroke-width':focused?2:1}));
     group.append(svgElement('text',{x:pos.x+13,y:pos.y+25,fill:'#eef5fc','font-size':15,'font-family':'system-ui','font-weight':600},pretty(id).slice(0,25)));
-    const localLabel=appReport?label[status]:status==='compatible'?(id.startsWith('database:')?'Schema matches':id.startsWith('object:')?'Digest matches':'Value matches'):label[status];
+    const localLabel=appReport?label[status]:node.expected===''?'Declared dependency':status==='compatible'?(id.startsWith('database:')?'Schema matches':id.startsWith('object:')||id.startsWith('document:')?'Digest matches':'Value matches'):label[status];
     group.append(svgElement('text',{x:pos.x+13,y:pos.y+46,fill:color,'font-size':13,'font-family':'system-ui'},localLabel));
     const activate=()=>{
       if(bundle.roots.includes(id)){activeApp=id;selectedNode=null;render();return;}

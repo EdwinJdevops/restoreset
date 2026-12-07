@@ -29,14 +29,14 @@ The browser engine is capped at 128 nodes, 256 edges, 16 application scopes, dep
 - A workbench with selectable Paperless and controlled service cases, import control, sample manifest, source-value inspector and JSON export.
 - A bounded read-only Paperless SQLite/original-file scanner, seven persistent scanner exports, a local demo/check script, MIT license and third-party notices. Fourteen native tests pass, including the new scanner boundaries. This closes an existing evidence-delivery gap; it does not reverse the failed differentiation gate.
 
-The main workflow was inspected at desktop viewport size. Mobile layout uses responsive CSS but has not been separately visually verified. File import/export handlers are implemented; the browser file-dialog and downloaded-byte workflows have not yet been verified end-to-end.
+The main workflow was inspected at desktop size and in a 390-pixel iframe (375-pixel content width after its scrollbar). The narrow document had no horizontal overflow, and source values and controls remained readable. This is desktop Chromium responsive-layout evidence, not an Android/iOS hardware test. File import/export handlers are implemented; the file-dialog and downloaded-byte workflows have not yet been verified end-to-end.
 
 ## Remaining acceptance work
 
 1. Completed within a bounded scope: seven restore combinations on an independently developed application using its real migrations, rename signal, checker and authenticated download/thumbnail routes. Data was synthetic, stored in SQLite; OCR ingestion, PostgreSQL and production crash recovery were not tested. The current original-file detector showed no advantage over the plain baseline.
 2. A bounded adapter now reads the supported Paperless SQLite metadata and original files. It is limited to 124 active unencrypted documents with explicit filenames, 64 MiB per file and 512 MiB total. No general infrastructure or production-backup discovery is implemented.
 3. Another engineer's investigation of an unfamiliar case, compared with a plain manifest report.
-4. Browser import/export round-trip, mobile verification, clean public-clone reproduction, required GitHub topic, live remote CI verification and final video/submission. Public repository created: https://github.com/EdwinJdevops/restoreset . Original code is MIT; dependency notices are included. Update this record only after verifying the remaining actions.
+4. Completed: public repository, required `relate` topic plus `relate-neo4j-hackathon`, initial remote Actions success, fresh public-clone demo setup and all lightweight tests, and the documented scan reproduced from the public raw-evidence archive. Remaining: browser file import/export verification, real mobile-device testing, final demo and submission checks. Original code is MIT; dependency notices are included. Public repository: https://github.com/EdwinJdevops/restoreset .
 
 ## Why keep the idea
 
@@ -56,4 +56,4 @@ The current rubric allocates 30 points to connected context, 25 to functionality
 
 The deadline is 11 December 2026 at 18:00 PST, equivalent to 12 December at 03:00 WAT. Internal submission target: 11 December at 18:00 WAT. This is a delivery target, not an automated schedule.
 
-The private workbench is an engineering checkpoint. A judge-accessible demo and public GitHub repository remain submission work.
+The workbench is an engineering checkpoint. Site metadata reports public access, rechecked 7 December. Verify access to the final deployed version before claiming judge readiness. The public repository exists; final demonstration, eligibility confirmation and contest submission remain work. See `docs/VALIDATION.md` for the evidence and open gates.
