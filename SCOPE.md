@@ -4,7 +4,7 @@
 
 7 December 2026: the scoped technical gate passed on unpatched Paperless-ngx v2.20.15 with synthetic SQLite/file state. The differentiation gate failed: Relate and the plain checker agreed in all seven cases, and Paperless's built-in checker covered additional thumbnail and orphan-file problems. **Do not expand features on the current advantage claim.** Customer demand and an operator benefit remain unverified. See `experiments/paperless_gate/REPORT.md` and its raw results.
 
-RestoreSet currently identifies which declared application scopes conflict with supplied artifacts, which observations are unknown, and the dependency paths supporting those findings. This is an engineering checkpoint, not a submission-ready product.
+RestoreSet currently identifies which declared application scopes conflict with supplied artifacts, which observations are unknown, and the dependency paths supporting those findings. This is a developer preview; production readiness and operator usefulness remain unproven.
 
 The project began on 5 December 2026 for the Relate by Neo4j Hackathon. The official challenge is Context, connected; infrastructure recovery is our application area, not a named contest track. Solo entrant: Edwin Jonathan Chibuike.
 
@@ -27,7 +27,7 @@ The browser engine is capped at 128 nodes, 256 edges, 16 application scopes, dep
 - Ten browser-side tests include six Relate tests that verify native/browser agreement on classifications and witness paths across six captured examples (including two Paperless exports), original-evidence preservation, missing evidence, malformed input, cycles/disconnected contracts and invalid hypothetical changes.
 - Browser UI inspection verified shared conflicts, what-if comparison/reset, evidence withholding and changed-dependency behavior.
 - A workbench with selectable Paperless and controlled service cases, import control, sample manifest, source-value inspector and JSON export.
-- A bounded read-only Paperless SQLite/original-file scanner, seven persistent scanner exports, a local demo/check script, MIT license and third-party notices. Fourteen native tests pass, including the new scanner boundaries. This closes an existing evidence-delivery gap; it does not reverse the failed differentiation gate.
+- A bounded read-only Paperless SQLite/original-file scanner, seven persistent scanner exports, a local demo/check script, MIT license and third-party notices. Eighteen native tests pass, including the new scanner boundaries. This closes an existing evidence-delivery gap; it does not reverse the failed differentiation gate.
 
 The main workflow was inspected at desktop size and in a 390-pixel iframe (375-pixel content width after its scrollbar). The narrow document had no horizontal overflow, and source values and controls remained readable. This is desktop Chromium responsive-layout evidence, not an Android/iOS hardware test. The sample download, file-picker import, recalculation and findings export were exercised in the browser; downloaded evidence and hypothetical state were verified. Malformed and oversized files were rejected through the browser picker on 10 December; previous valid evidence was preserved and clearly labelled. Findings-envelope re-import is not supported.
 
@@ -57,3 +57,9 @@ The current rubric allocates 30 points to connected context, 25 to functionality
 The deadline is 11 December 2026 at 18:00 PST, equivalent to 12 December at 03:00 WAT. Internal submission target: 11 December at 18:00 WAT. This is a delivery target, not an automated schedule.
 
 The workbench is an engineering checkpoint. Site metadata reports public access, rechecked 7 December. Verify access to the final deployed version before claiming judge readiness. The public repository exists; final demonstration, eligibility confirmation and contest submission remain work. See `docs/VALIDATION.md` for the evidence and open gates.
+
+## 10 December terminal and investigation release
+
+The native implementation now ships as the installable `restoreset-evidence` Python package, version `0.2.0.dev0`, with the `restoreset` console command. `demo`, `scan-paperless` and `inspect` operate locally. An installed wheel is exercised outside the source checkout, including scanner pass/conflict behavior and unchanged database bytes. Text, JSON and self-contained script-free HTML are available; the scanner and demo also write persistent Relate stores, manifests and output digests. Historical `native/` commands remain compatibility wrappers around the packaged implementation.
+
+The workbench puts the dependency graph next to a source inspector on wide screens and provides a labelled requirement selector. Narrow layouts stack these panels. These are workflow and distribution improvements, not new detection capabilities or evidence that the failed advantage gate passed. See `docs/RUBRIC_AUDIT.md` and the current release record in `docs/VALIDATION.md`.

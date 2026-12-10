@@ -15,6 +15,7 @@ function setStatus(el,status) { el.textContent=label[status]??status; el.classNa
 function clearAnalysis(title,summary,loading=false) {
   $('workbench').setAttribute('aria-busy',String(loading));$('evidence-panel').setAttribute('aria-busy',String(loading));
   $('export').disabled=true;$('match').disabled=true;$('withhold').disabled=true;
+  $('requirement-choice').disabled=true;$('requirement-choice').replaceChildren();
   $('apps').replaceChildren();$('graph').replaceChildren();$('witness').replaceChildren();
   $('scope-title').textContent=title;setStatus($('scope-status'),loading?'Analyzing':'No result');
   $('scope-summary').textContent=summary;
@@ -85,6 +86,12 @@ function render() {
   let selected=checks.find(r=>r.id===selectedNode);
   if(!selected) selected=checks.find(r=>r.status==='contradicted')??checks.find(r=>r.status==='unknown')??checks.at(-1);
   selectedNode=selected?.id;
+  const choices=[...new Map(checks.map(check=>[check.id,check])).values()];
+  $('requirement-choice').replaceChildren(...choices.map(check=>{
+    const option=document.createElement('option');option.value=check.id;option.textContent=`${pretty(check.id)} · ${label[check.status]}`;return option;
+  }));
+  $('requirement-choice').disabled=!selected;
+  if(selected)$('requirement-choice').value=selected.id;
   drawGraph(visible,selected?.witness??[]);
   if(selected) renderEvidence(selected);
   $('query').textContent=visible.query;
@@ -148,6 +155,7 @@ function renderEvidence(check) {
   $('withhold').onclick=()=>{overrides[check.id]={known:false,observed:'withheld'};analyze();};
 }
 $('reset').onclick=()=>{overrides=Object.create(null);analyze();};
+$('requirement-choice').onchange=event=>{if(result){selectedNode=event.target.value;render();}};
 function downloadJson(filename,data) {
   const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
   const anchor=document.createElement('a');anchor.href=url;anchor.download=filename;anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1000);

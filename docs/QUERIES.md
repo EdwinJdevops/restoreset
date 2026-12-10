@@ -1,6 +1,6 @@
 # Queries and result semantics
 
-`native/restoreset.py:REACHABLE` and `src/engine.mjs:QUERY` contain the executable parameterized traversal:
+`python/restoreset_cli/core.py:REACHABLE` and `src/engine.mjs:QUERY` contain the executable parameterized traversal:
 
 ```cypher
 MATCH p=(root:Artifact {id:$root})-[:REQUIRES*1..16]->(a:Artifact)

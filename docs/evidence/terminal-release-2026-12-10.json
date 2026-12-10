@@ -1,0 +1,49 @@
+{
+  "release": "0.2.0.dev0",
+  "date": "2026-12-10",
+  "automated": {
+    "native_tests": 18,
+    "browser_engine_and_file_tests": 10,
+    "result": "passed locally",
+    "command": "RESTORESET_PYTHON=.venv/bin/python bash scripts/check.sh"
+  },
+  "wheel": {
+    "filename": "restoreset_evidence-0.2.0.dev0-py3-none-any.whl",
+    "isolated_install": "passed in fresh Python 3.12 virtual environment",
+    "smoke": "scripts/cli_smoke.py",
+    "checks": [
+      "installed console entry point outside checkout",
+      "persistent Relate store",
+      "scanner pass and missing-original conflict",
+      "unchanged SQLite database bytes",
+      "JSON and offline HTML",
+      "output digests",
+      "refusal to overwrite",
+      "exit codes 0/1/2"
+    ]
+  },
+  "desktop_browser": {
+    "engine": "Relate 1.5.0",
+    "document_width_css_px": 1348,
+    "viewport_width_css_px": 1348,
+    "checks": [
+      "mixed Paperless conflict and source inspector rendered",
+      "what-if result retained Original: Conflict",
+      "reset restored original conflict",
+      "shared fixture preserved application scope statuses",
+      "requirement picker selected invoices.sqlite and updated source values"
+    ]
+  },
+  "not_verified": [
+    "real mobile hardware",
+    "new narrow layout",
+    "WSL runtime",
+    "macOS runtime",
+    "customer demand",
+    "operator advantage",
+    "production readiness",
+    "patentability",
+    "CNCF acceptance",
+    "final hackathon submission"
+  ]
+}

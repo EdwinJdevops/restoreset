@@ -8,7 +8,7 @@ RestoreSet
 
 ## Tagline
 
-Inspect recovery artifacts and trace conflicts through portable Relate evidence.
+Offline recovery evidence: inspect the requirement behind a missing original.
 
 ## Problem and intended user
 
@@ -18,7 +18,7 @@ Our reproducible example uses unmodified Paperless-ngx v2.20.15 with synthetic d
 
 ## What we built
 
-RestoreSet reads a frozen Paperless SQLite copy and its original files. It exports a persistent Relate graph, a browser manifest, findings and input digests. The workbench runs actual Relate WebAssembly, lets an engineer inspect expected/observed values and dependency witnesses, and compares hypothetical observations while preserving original evidence. Import validation rejects malformed and oversized files without discarding the current valid analysis.
+RestoreSet reads a frozen Paperless SQLite copy and its original files. The installable `restoreset` terminal command exports a persistent Relate graph, a browser manifest, findings, offline HTML and input digests. It supports Linux/WSL with Python 3.12 or later; setup and bounded tests are documented. The workbench runs actual Relate WebAssembly, lets an engineer inspect expected/observed values and dependency witnesses, and compares hypothetical observations while preserving original evidence. Import validation rejects malformed and oversized files without discarding the current valid analysis.
 
 ## Meaningful use of Relate
 
@@ -34,14 +34,14 @@ The plain checker agreed with our original-file classifications in all seven cas
 
 - Working demo: https://restoreset-workbench-edwin.shadyloom6.chatgpt.site/
 - Public source: https://github.com/EdwinJdevops/restoreset
-- Setup: clone the repository and run `bash demo.sh` with the documented Node.js/npm/Python prerequisites.
+- Terminal setup: clone the repository, create a Python 3.12+ virtual environment and install `.` with pip. Run `restoreset demo --output ./evidence`, then inspect the store. Node.js is optional for the separate browser workbench.
 - Persisted examples: `examples/paperless/`.
 - Queries, security boundaries, measured results and reproduction are linked from the README.
 
 ## Judge walkthrough
 
 1. Start with Paperless: mixed backup. Inspect the missing original filename and its metadata requirement.
-2. Select a dependency and inspect its source and witness path.
+2. Use the requirement selector or a graph node to inspect its source and witness path.
 3. Simulate a matching observation. Observe Original: Conflict alongside the hypothetical result, then reset.
 4. Open Paperless: matching backup or Shared conflict to inspect another case.
 5. Export findings. The file carries original evidence and separately labelled hypothetical changes.

@@ -1,5 +1,8 @@
 node_modules/
 dist/
+dist-python/
+build/
+*.egg-info/
 *.tar.gz
 __pycache__/
 .venv/

@@ -1,3 +1,17 @@
+# Current release validation — 10 December 2026
+
+Version `0.2.0.dev0` adds an installed terminal command and reorganizes the investigation workbench. Local validation passed: 18 native tests and 10 browser engine/import tests. The wheel was installed and its console command exercised outside the checkout. This checks packaging, persistent-store reopening, text/JSON/HTML, scan pass/conflict, unchanged database bytes, output digests, no-clobber behavior and exit codes. These are bounded engineering checks, not a production-readiness certification.
+
+The exact release commit's CI and final Site deployment are recorded through their provider results; no green result for an earlier commit proves the current one. The CLI wheel is produced as a GitHub Actions artifact after successful checks; it is not published to PyPI.
+
+The new workbench places source inspection beside the graph and offers a labelled requirement selector. The previous narrow layout was checked in desktop Chromium, not real mobile hardware. The latest desktop layout was checked in Chromium: the mixed-backup conflict rendered, what-if preserved Original: Conflict, reset restored the finding, and the shared-case requirement picker updated the source inspector. Document and viewport widths both measured 1348 CSS pixels. No new narrow-layout or mobile-hardware test was completed.
+
+Open gates: independent operator usefulness versus an equally informative plain report; real mobile and macOS coverage; the contestant's personal eligibility exclusions; final entry review and submission. Seven-case original-file detection parity with a plain checker is unchanged. Production deployment, automatic remediation, customer demand, global originality, CNCF acceptance and patentability remain unproven.
+
+The chronological records below describe earlier revisions and their limits.
+
+---
+
 # Validation record — 7 December 2026
 
 This record distinguishes bounded functional evidence from product value and submission readiness. It does not promise a score, adoption or a defect-free tool.
@@ -16,7 +30,7 @@ This record distinguishes bounded functional evidence from product value and sub
 - Browser file verification after correcting the sample link: the downloaded sample matched `data/sample.json`; browser import recalculated all three application scopes. A downloaded findings file preserved the complete evidence manifest, original states (conflict, conflict, pass), one hypothetical observation and hypothetical states (pass, pass, pass). See `docs/evidence/browser-file-check.json` for the captured file hashes. This verifies the supported manifest-in/findings-out workflow, not re-import of a findings envelope.
 - Release version 3 was published successfully. An HTTP request with no authentication headers returned the workbench and fixtures with status 200; a browser loaded Relate 1.5.0, the Paperless conflict and corrected structural label. The subsequent sample-download fix must be included in the final deployed version.
 
-## Remaining gates and acceptance evidence
+## Gates at the earlier checkpoint
 
 | Gate | Current state | Required evidence to close |
 | --- | --- | --- |
