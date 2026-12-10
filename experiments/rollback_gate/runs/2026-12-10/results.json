@@ -1,0 +1,118 @@
+{
+  "date": "2026-12-10",
+  "scope": "Synthetic SQLite values and actual Relate observations; no live agent or production rollback",
+  "checks": [
+    {
+      "case": "unconditional_inverse",
+      "history": [
+        "initial 100",
+        "agent writes 0",
+        "human writes 25"
+      ],
+      "before_inverse": {
+        "amount": 25,
+        "revision": 2
+      },
+      "after_inverse": {
+        "amount": 100,
+        "revision": 3
+      },
+      "finding": "inverse overwrote a later human edit"
+    },
+    {
+      "case": "same_value_guard_ABA",
+      "history": [
+        "initial 100",
+        "agent writes 0",
+        "human writes 25",
+        "human writes 0"
+      ],
+      "before_inverse": {
+        "amount": 0,
+        "revision": 3
+      },
+      "after_inverse": {
+        "amount": 100,
+        "revision": 4
+      },
+      "finding": "equal current value did not establish absence of later edits"
+    },
+    {
+      "case": "revision_guard_refuses_intervening_edits",
+      "changed_rows": 0,
+      "remaining": {
+        "amount": 0,
+        "revision": 3
+      },
+      "finding": "refusal preserved current state; it did not compute a safe compensation"
+    },
+    {
+      "case": "single_write_positive_control",
+      "changed_rows": 1,
+      "remaining": {
+        "amount": 100,
+        "revision": 2
+      },
+      "finding": "revision guard permits this isolated known inverse; no general rollback guarantee"
+    },
+    {
+      "case": "indistinguishable_snapshot_histories",
+      "histories": [
+        {
+          "events": [
+            {
+              "actor": "agent",
+              "value": 50
+            }
+          ],
+          "required_decision_under_test": "undo agent write"
+        },
+        {
+          "events": [
+            {
+              "actor": "agent",
+              "value": 0
+            },
+            {
+              "actor": "human",
+              "value": 50
+            }
+          ],
+          "required_decision_under_test": "preserve later human assignment"
+        }
+      ],
+      "identical_observations": [
+        {
+          "before_amount": 100,
+          "after_amount": 50
+        },
+        {
+          "before_amount": 100,
+          "after_amount": 50
+        }
+      ],
+      "same_supplied_graph_report": {
+        "status": "contradicted",
+        "scope": "declared schema and referenced file digests only",
+        "checks": [
+          {
+            "id": "amount",
+            "expected": "100",
+            "observed": "50",
+            "known": true,
+            "source": "before/after amount only; actor and revision absent",
+            "witness": [
+              "account",
+              "amount"
+            ],
+            "status": "contradicted"
+          }
+        ]
+      },
+      "finding": "identical supplied graph observations cannot distinguish the two required decisions"
+    }
+  ],
+  "assertions": "passed",
+  "verdict": "The current observation graph is insufficient for general selective undo. Do not ship automatic rollback from this evidence.",
+  "limits": "Five constructed checks are counterexamples and a control, not workload coverage, latency measurements or an evaluation of any vendor's implementation."
+}

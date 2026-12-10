@@ -58,6 +58,15 @@ function analyze() {
 function load(next,fixtureId=null) {
   validateBundle(next); bundle=structuredClone(next); overrides=Object.create(null);
   $('error').hidden=true;
+  const story=fixtureId==='paperless_old_db_new_media'
+    ? ['CAPTURED CASE / PAPERLESS-NGX','One rename. Two snapshots. A broken reference.','The older database names invoice-a.txt. The newer media stores Invoice A renamed.txt. Inspect the reference that no longer resolves.']
+    : fixtureId==='paperless_new_db_new_media'
+    ? ['CAPTURED CASE / PAPERLESS-NGX','Matching metadata. Matching originals.','The newer metadata and media agree on both document originals. This does not verify thumbnails, omitted documents or a production restore.']
+    : fixtureId==='shared_corruption'
+    ? ['CONTROLLED SERVICE FIXTURE','One shared file. Two affected services.','The invoice and receipt services depend on the same conflicting file. Follow either declared path; the catalog has a different dependency.']
+    : ['SUPPLIED REQUIREMENTS / LOCAL ANALYSIS',String(bundle.title??'Inspect supplied evidence').slice(0,160),'Choose an application scope, then inspect its required value, observation and source. A graph witness explains the declared comparison; it does not establish incident causality.'];
+  $('story-label').textContent=story[0];$('story-title').textContent=story[1];$('story-summary').textContent=story[2];
+  $('story-scope').textContent=fixtureId?'Synthetic application data or controlled fixture · Developer preview':'Supplied evidence · Declared comparisons · Developer preview';
   activeApp=bundle.roots[0]; selectedNode=null;
   for(const button of $('scenarios').children) button.setAttribute('aria-pressed',String(button.dataset.id===fixtureId));
   $('bundle-title').textContent=String(bundle.title??'Imported evidence').slice(0,160);

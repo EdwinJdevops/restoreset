@@ -1,6 +1,6 @@
 # Review of the Gemini recommendations
 
-Reviewed 7 December 2026. Treat the supplied model critique as proposals, not verified engineering evidence.
+Reviewed 7 December 2026. For the newer nine-screenshot critique, competition findings and selective-undo counterexamples, see [the 10 December audit](GEMINI_REVIEW_2026-12-10.md). Treat the supplied model critique as proposals, not verified engineering evidence.
 
 | Recommendation or claim | Decision and reason |
 | --- | --- |

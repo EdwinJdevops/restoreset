@@ -94,6 +94,7 @@ CI builds a wheel, installs it, retains it as an Actions artifact for 14 days af
 ## Evidence and limits
 
 - [Contest scope and rubric audit](docs/RUBRIC_AUDIT.md)
+- [External critique: every claim, sources and new experiments](docs/GEMINI_REVIEW_2026-12-10.md)
 - [Exact queries and semantics](docs/QUERIES.md)
 - [Seven-case protocol](experiments/paperless_gate/PROTOCOL.md) and [measured results](experiments/paperless_gate/runs/2026-12-07/results.json)
 - [Directly inspectable scanner exports](examples/paperless/)

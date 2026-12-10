@@ -31,6 +31,10 @@ jobs:
         run: bash scripts/check.sh
       - name: Verify installed CLI outside checkout
         run: python scripts/cli_smoke.py
+      - name: Check selective-undo counterexamples
+        run: python experiments/rollback_gate/run_gate.py --output /tmp/restoreset-rollback-gate
+      - name: Replay offline reference-reconciliation probe
+        run: python experiments/reference_resolution/run_probe.py --archive experiments/paperless_gate/runs/2026-12-07/raw-evidence.zip --output /tmp/restoreset-reference-probe.json
       - name: Downloadable preview wheel
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:

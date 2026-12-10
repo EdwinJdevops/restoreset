@@ -1,14 +1,17 @@
-# Working-demo outline — maximum 1 minute 50 seconds
+# Case-first demonstration — target 1 minute 45 seconds
 
-This is a recording outline, not a completed video. Use your own narration. Record actual interactions and keep the limitations on screen. No untested integration should appear in the pitch.
+This is a recording script, not a completed video. Show real interactions, use your own narration, and keep the synthetic-data/developer-preview labels readable. Do not narrate an agent, production outage or restore that was never run.
 
-| Time | Show | Point |
+| Time | Screen | Narration and claim |
 | --- | --- | --- |
-| 0:00–0:15 | Paperless mixed-backup case | An older DB references a filename that a later application rename moved. A backup's existence does not establish original-file agreement. Data is synthetic; application code was unpatched. |
-| 0:15–0:40 | Installed `restoreset scan-paperless` and `inspect` | Show the real DB/media input paths, conflict, source row and reopened `.rl` store. Display the scanner's original-file scope. |
-| 0:40–1:05 | Browser dependency path and source values | Inspect the conflicting document and its metadata reference. Show exactly which observed file is absent. |
-| 1:05–1:20 | What-if simulation and reset | Show that the original finding remains preserved. Say this changes an observation in the model and performs no repair. |
-| 1:20–1:40 | Seven-case report | The plain checker agreed. The built-in checker caught thumbnails and orphans beyond our scope. Explain that independent operator value remains unmeasured. |
-| 1:40–1:50 | Public source, reproduction and CI | Show the actual CI result, not a fabricated green badge. Point to requirements, queries and persisted samples. |
+| 0:00–0:10 | Working mixed-backup case and missing reference | “This database backup expects invoice-a.txt. The captured media holds the renamed original. Combining these snapshots breaks the reference.” |
+| 0:10–0:30 | Installed CLI scan/inspect, actual output directory | “RestoreSet reads frozen metadata and bytes locally, then writes a portable Relate evidence store and offline report. Inputs are not repaired or overwritten.” |
+| 0:30–0:50 | Selected source, expected/observed value and witness | “This is the exact database row and required path behind the conflict. Another engineer can inspect the evidence without starting Paperless.” |
+| 0:50–1:05 | Matching captured pair, then return to conflict | “The matching pair passes the declared original-file checks. That is narrower than proving recovery.” |
+| 1:05–1:20 | What-if, Original: Conflict, reset | “A simulated matching observation changes the graph result. Original evidence remains visible; no file is repaired.” |
+| 1:20–1:35 | Seven-case comparison | “Paperless already checks missing/corrupt files, and covers more faults. Our proposed value is portable offline investigation alongside it. Independent operator benefit remains unmeasured.” |
+| 1:35–1:45 | Source, exact passing CI and reproduction | “The terminal command, persistent stores, queries, measured results and limits are public and reproducible.” |
 
-The official rules permit a video up to two minutes or a working demo link. The current demo is public; verify the final deployed version before submitting. Do not claim a finished submission until repository, topic, eligibility, disclosure and access checks are complete.
+The separate reference-reconciliation probe is research, not a supported collector feature. Do not demonstrate its candidate output as if the current scan command produced it. Automatic selective undo is rejected by the recorded counterexamples.
+
+Devpost guidance recommends working functionality within the first ten seconds, a clear user/problem, readable realistic content and coverage of the rubric: https://info.devpost.com/blog/6-tips-for-making-a-hackathon-demo-video . Official rules permit a working-demo link or video up to two minutes: https://relate.devpost.com/rules . No finished recording or submitted entry is claimed.

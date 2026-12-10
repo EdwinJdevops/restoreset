@@ -1,3 +1,13 @@
+# Case-first presentation and critique gate — 10 December 2026
+
+The latest pass reduces the introductory space, begins with the actual captured rename/reference mismatch, collapses the additional case library and keeps source inspection beside the graph. A visible measured-result note distinguishes reference consistency from an independently known recovery goal. Desktop Chromium verification passed for the mixed-backup result, what-if/original separation, reset, collapsed case switcher, matching-case story and requirement selection. The final collapsed layout measured 1348 CSS pixels for both viewport and document width, with graph top at document coordinate 655. No real mobile or preference/time-saving result is inferred.
+
+Five constructed selective-undo checks passed against in-memory SQLite and a persisted Relate graph. They reject general inverse/recovery claims from the current observation data. A separate research probe replayed the existing seven-case archive and found the renamed-file candidate; the missing-document control remained unresolved. This probe does not expand the supported CLI or close duplicate/collision/path/inventory validation gates. See `docs/GEMINI_REVIEW_2026-12-10.md` for every critique decision and sources.
+
+Production readiness and differentiated operator usefulness remain open. Tests cannot substitute for representative operational validation or a real operator comparison.
+
+---
+
 # Current release validation — 10 December 2026
 
 Version `0.2.0.dev0` adds an installed terminal command and reorganizes the investigation workbench. Local validation passed: 18 native tests and 10 browser engine/import tests. The wheel was installed and its console command exercised outside the checkout. This checks packaging, persistent-store reopening, text/JSON/HTML, scan pass/conflict, unchanged database bytes, output digests, no-clobber behavior and exit codes. These are bounded engineering checks, not a production-readiness certification.

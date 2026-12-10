@@ -1,0 +1,149 @@
+{
+  "date": "2026-12-10",
+  "scope": "research-only replay of trusted synthetic archive; current CLI unchanged",
+  "cases": {
+    "corrupt_original": [
+      {
+        "document_id": 1,
+        "expected_path": "Invoice A renamed.txt",
+        "reference_status": "wrong_bytes_at_reference",
+        "same_md5_candidates": [],
+        "resolution": "no_candidate_in_scanned_originals"
+      },
+      {
+        "document_id": 2,
+        "expected_path": "invoice-b.txt",
+        "reference_status": "matches_at_reference",
+        "same_md5_candidates": [
+          {
+            "path": "invoice-b.txt",
+            "sha256": "e3a73f1ed433b252db52caab180215f37d1f10ee77bce25886fb8f3cf2836242"
+          }
+        ],
+        "resolution": "already_matches"
+      }
+    ],
+    "missing_thumbnail": [
+      {
+        "document_id": 1,
+        "expected_path": "Invoice A renamed.txt",
+        "reference_status": "matches_at_reference",
+        "same_md5_candidates": [
+          {
+            "path": "Invoice A renamed.txt",
+            "sha256": "70d39186886bcb941c16bfb5475c4b7172d67407b2f59d57c59eae93c5ec3f83"
+          }
+        ],
+        "resolution": "already_matches"
+      },
+      {
+        "document_id": 2,
+        "expected_path": "invoice-b.txt",
+        "reference_status": "matches_at_reference",
+        "same_md5_candidates": [
+          {
+            "path": "invoice-b.txt",
+            "sha256": "e3a73f1ed433b252db52caab180215f37d1f10ee77bce25886fb8f3cf2836242"
+          }
+        ],
+        "resolution": "already_matches"
+      }
+    ],
+    "new_db_new_media": [
+      {
+        "document_id": 1,
+        "expected_path": "Invoice A renamed.txt",
+        "reference_status": "matches_at_reference",
+        "same_md5_candidates": [
+          {
+            "path": "Invoice A renamed.txt",
+            "sha256": "70d39186886bcb941c16bfb5475c4b7172d67407b2f59d57c59eae93c5ec3f83"
+          }
+        ],
+        "resolution": "already_matches"
+      },
+      {
+        "document_id": 2,
+        "expected_path": "invoice-b.txt",
+        "reference_status": "matches_at_reference",
+        "same_md5_candidates": [
+          {
+            "path": "invoice-b.txt",
+            "sha256": "e3a73f1ed433b252db52caab180215f37d1f10ee77bce25886fb8f3cf2836242"
+          }
+        ],
+        "resolution": "already_matches"
+      }
+    ],
+    "new_db_old_media": [
+      {
+        "document_id": 1,
+        "expected_path": "Invoice A renamed.txt",
+        "reference_status": "absent_at_reference",
+        "same_md5_candidates": [
+          {
+            "path": "invoice-a.txt",
+            "sha256": "70d39186886bcb941c16bfb5475c4b7172d67407b2f59d57c59eae93c5ec3f83"
+          }
+        ],
+        "resolution": "one_candidate"
+      },
+      {
+        "document_id": 2,
+        "expected_path": "invoice-b.txt",
+        "reference_status": "absent_at_reference",
+        "same_md5_candidates": [],
+        "resolution": "no_candidate_in_scanned_originals"
+      }
+    ],
+    "old_db_new_media": [
+      {
+        "document_id": 1,
+        "expected_path": "invoice-a.txt",
+        "reference_status": "absent_at_reference",
+        "same_md5_candidates": [
+          {
+            "path": "Invoice A renamed.txt",
+            "sha256": "70d39186886bcb941c16bfb5475c4b7172d67407b2f59d57c59eae93c5ec3f83"
+          }
+        ],
+        "resolution": "one_candidate"
+      }
+    ],
+    "old_db_old_media": [
+      {
+        "document_id": 1,
+        "expected_path": "invoice-a.txt",
+        "reference_status": "matches_at_reference",
+        "same_md5_candidates": [
+          {
+            "path": "invoice-a.txt",
+            "sha256": "70d39186886bcb941c16bfb5475c4b7172d67407b2f59d57c59eae93c5ec3f83"
+          }
+        ],
+        "resolution": "already_matches"
+      }
+    ],
+    "old_db_retained_old_paths": [
+      {
+        "document_id": 1,
+        "expected_path": "invoice-a.txt",
+        "reference_status": "matches_at_reference",
+        "same_md5_candidates": [
+          {
+            "path": "Invoice A renamed.txt",
+            "sha256": "70d39186886bcb941c16bfb5475c4b7172d67407b2f59d57c59eae93c5ec3f83"
+          },
+          {
+            "path": "invoice-a.txt",
+            "sha256": "70d39186886bcb941c16bfb5475c4b7172d67407b2f59d57c59eae93c5ec3f83"
+          }
+        ],
+        "resolution": "already_matches"
+      }
+    ]
+  },
+  "assertions": "passed",
+  "inference": "A bounded offline reference-to-content reconciliation prototype is technically plausible. A candidate is not an approved repair.",
+  "limits": "MD5 follows supplied Paperless metadata and is not an authenticity proof. No restore, duplicate/collision coverage, new application run, operator study or market/novelty claim. A missing candidate means absent in the scanned originals, not irretrievably lost."
+}

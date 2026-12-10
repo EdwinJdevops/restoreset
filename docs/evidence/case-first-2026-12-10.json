@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-10",
+  "scope": "case-first desktop UI; research proposal gates",
+  "browser": {
+    "viewport_width_css_px": 1348,
+    "document_width_css_px": 1348,
+    "collapsed_graph_top_css_px": 655,
+    "checks": [
+      "mixed-backup story and conflict",
+      "what-if preserves Original: Conflict",
+      "reset restores original",
+      "collapsed case library opens",
+      "matching case changes story and computed status",
+      "requirement selector changes source",
+      "compact scope disclosure retains detailed limits"
+    ]
+  },
+  "new_experiments": {
+    "selective_undo": {
+      "constructed_checks": 5,
+      "assertions": "passed",
+      "result": "current observation graph cannot support general selective undo"
+    },
+    "reference_resolution": {
+      "archived_cases_replayed": 7,
+      "assertions": "passed",
+      "result": "mixed-backup same-MD5 renamed candidate found; unlocated-document control unresolved",
+      "supported_cli_feature": false
+    }
+  },
+  "not_verified": [
+    "operator benefit",
+    "candidate duplicates/collisions and inventory boundaries",
+    "representative real backups",
+    "production readiness",
+    "new narrow layout",
+    "real mobile hardware",
+    "WSL/macOS",
+    "final submission"
+  ]
+}
