@@ -42,6 +42,9 @@ export function validateBundle(bundle) {
   if(new Set(bundle.roots).size!==bundle.roots.length) throw Error('Duplicate application scope.');
   for(const root of bundle.roots) {
     if(root==='bundle' || !nodes.has(root) || !adjacency.get(root).length) throw Error('An application scope has no dependencies.');
+    const pending=[...adjacency.get(root)],seen=new Set();let comparable=false;
+    while(pending.length){const id=pending.pop();if(seen.has(id))continue;seen.add(id);if(nodes.get(id).expected!=='')comparable=true;pending.push(...adjacency.get(id));}
+    if(!comparable)throw Error('An application scope has no comparable requirement.');
   }
   return {nodes,adjacency};
 }

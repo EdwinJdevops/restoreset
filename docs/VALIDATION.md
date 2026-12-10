@@ -21,7 +21,7 @@ This record distinguishes bounded functional evidence from product value and sub
 | Gate | Current state | Required evidence to close |
 | --- | --- | --- |
 | G1: useful advantage | Not passed. Plain checker agrees in all seven cases; built-in Paperless checker covers extra faults. | An unfamiliar engineer compares recovery investigation with the workbench versus an equally informative plain report. Record correct decisions, missed scope, mistaken conclusions and task time. A small pilot is a usability signal, not market validation. |
-| G2: browser files | Supported manifest import and findings export passed with verified bytes. The direct sample link was corrected to a Blob download after failed attempts; the precise original cause is not established. | Malformed and oversized inputs still need testing through the file picker; their validation guards are implemented. Findings-envelope re-import is not implemented or promised. |
+| G2: browser files | Closed for the tested desktop workflow. Valid import/export bytes verified on 7 December; malformed and oversized picker inputs rejected on 10 December while preserving the explicitly identified previous analysis. | Findings-envelope re-import is not implemented or promised; real mobile verification remains in G4. |
 | G3: release consistency | GitHub CI and public access passed for the named revisions; version 3 synchronized the workbench. | Publish the final sample-download correction, verify its exact commit's CI and final deployed assets. Verify latest results in Actions and the deployment response. |
 | G4: device coverage | Desktop and narrow CSS layout inspected. | Verify the core workflow on a real mobile browser. macOS setup remains unverified. These checks must be reported with their actual scope. |
 | G5: submission package | Public source, topic, setup and disclosures exist; video outline exists. No final submission is claimed. | Confirm personal eligibility exclusions, provide a judge-accessible working demo or video of at most two minutes, check setup/disclosures, complete the Devpost entry and verify its submitted state. |
@@ -34,3 +34,21 @@ The original-file detector does not validate schema compatibility, thumbnails, a
 Close release consistency and browser-file verification first; prepare the final demonstration from tested behavior. Independent user-value work can run alongside delivery if an operator is available. A negative operator result must change the product decision, not be hidden by visual polish.
 
 Deadline: 11 December 2026 at 18:00 PST, equivalent to 12 December at 03:00 WAT. Internal target: 11 December at 18:00 WAT. Official rules: https://relate.devpost.com/rules .
+
+
+## 10 December release validation
+
+Ten browser-side tests pass: six existing Relate checks plus four file-import boundary tests. The four new checks exercise a valid file without losing fields, oversized input rejection before reading, malformed JSON rejection and incomplete/unsupported evidence rejection. Native code and scope are unchanged; check the exact release commit's Actions result for the full 14-native/10-browser suite.
+
+Actual browser picker checks completed against the updated preview: `malformed.json` was rejected as invalid JSON; a file of 1,048,577 bytes was rejected by the 1 MiB limit. In both cases, the current Paperless originals conflict remained displayed and findings export stayed enabled for that explicitly identified previous evidence. Selecting Paperless: matching backup cleared the rejection and produced checks pass. The first analysis showed a neutral loading state with cleared graph/source values and disabled findings controls.
+
+The G2 malformed/oversized picker gate is closed within desktop Chromium. This is not hostile-filesystem testing or real mobile-device validation. Invalid files are never analyzed and the UI explicitly identifies the retained previous evidence.
+
+UX changes: clear previous analysis during recalculation; reject file input without discarding the current analyzed workspace; larger labels and controls; expandable detailed scope with a persistent visible scope warning; stale messages from replaced workers ignored. The worker budget remains 15 seconds and the manifest budget remains 1 MiB. No new recovery checks, infrastructure integrations or product-value claims are introduced.
+
+Remaining: independent operator usefulness comparison; real-device and macOS checks; eligibility confirmation; final entry review and Devpost submission. Prepared entry text is in `docs/SUBMISSION_DRAFT.md`; it is not an actual submitted entry. Deadline rechecked 10 December: 11 December at 18:00 PST / 12 December at 03:00 WAT.
+
+
+The browser URL policy subsequently blocked reloading the narrow review page. The proposed new vertical graph and requirement selector were held rather than published without visual validation. The retained graph layout is the previously inspected scrollable desktop/narrow layout. Changes shipped in this revision are the verified file handling, neutral loading state, readable labels and expandable scope controls. No new mobile-hardware validation is claimed.
+
+Import validation also rejects a structurally connected scope with no actual comparable requirement. This prevents an all-structural manifest from being presented as checks pass; the import test includes this case. Unreadable file contents are distinguished from malformed JSON.

@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-10",
+  "surface": "desktop Chromium browser picker against managed preview",
+  "cases": [
+    {
+      "name": "malformed.json",
+      "bytes": 18,
+      "expected": "reject invalid JSON",
+      "previous_scope": "Paperless originals",
+      "previous_status": "Conflict",
+      "findings_export_enabled": true,
+      "message_contains": "This file is not valid JSON"
+    },
+    {
+      "name": "oversized.json",
+      "bytes": 1048577,
+      "expected": "reject before reading above 1 MiB",
+      "previous_scope": "Paperless originals",
+      "previous_status": "Conflict",
+      "findings_export_enabled": true,
+      "message_contains": "Evidence manifests must be at most 1 MiB"
+    }
+  ],
+  "recovery": "Selecting Paperless: matching backup cleared the rejection and produced checks pass",
+  "exclusions": [
+    "Real Android/iOS",
+    "macOS setup",
+    "Findings-envelope re-import",
+    "Product differentiation"
+  ]
+}

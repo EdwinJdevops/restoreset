@@ -1,4 +1,5 @@
 import {validateBundle} from './engine.mjs';
+import {readManifestFile} from './files.mjs';
 
 const $=id=>document.getElementById(id);
 const label={contradicted:'Conflict',unknown:'Unknown',compatible:'Checks pass'};
@@ -11,37 +12,51 @@ function textElement(tag,text,className) {
   return el;
 }
 function setStatus(el,status) { el.textContent=label[status]??status; el.className=`status ${status}`; }
+function clearAnalysis(title,summary,loading=false) {
+  $('workbench').setAttribute('aria-busy',String(loading));$('evidence-panel').setAttribute('aria-busy',String(loading));
+  $('export').disabled=true;$('match').disabled=true;$('withhold').disabled=true;
+  $('apps').replaceChildren();$('graph').replaceChildren();$('witness').replaceChildren();
+  $('scope-title').textContent=title;setStatus($('scope-status'),loading?'Analyzing':'No result');
+  $('scope-summary').textContent=summary;
+  $('graph').append(textElement('p',loading?'Reading declared dependencies in Relate…':'No analysis is displayed.','graph-placeholder'));
+  $('evidence-title').textContent=loading?'Waiting for analysis':'No verified result';setStatus($('evidence-status'),loading?'Analyzing':'No result');
+  $('source').textContent='';$('required').textContent='—';$('observed').textContent='—';$('observed-label').textContent='OBSERVED VALUE';
+  $('query').textContent='';$('captured').textContent='';$('hypothesis').hidden=true;
+}
+function showFileError(error) {
+  $('error').textContent=`File rejected: ${String(error).replace(/[.!?]+$/,'')}. ${result?'The previous analyzed evidence remains displayed.':'Choose a valid evidence manifest.'}`;
+  $('error').hidden=false;
+}
 function showError(error) {
   result=null;
   clearTimeout(pendingTimer); $('error').hidden=false; $('error').textContent=String(error);
-  $('engine').textContent='Analysis stopped'; $('export').disabled=true;
-  $('match').disabled=true; $('withhold').disabled=true;
-  $('apps').replaceChildren();$('graph').replaceChildren();$('witness').replaceChildren();
-  $('scope-title').textContent='Analysis stopped';$('scope-status').textContent='No result';
-  $('scope-summary').textContent='No recovery conclusion was produced. Choose an example or open a valid evidence file.';
-  $('evidence-title').textContent='No verified result';$('evidence-status').textContent='No result';
-  $('source').textContent='';$('required').textContent='—';$('observed').textContent='—';
+  $('engine').textContent='Analysis stopped';
+  clearAnalysis('Analysis stopped','No recovery conclusion was produced. Choose an example or open a valid evidence file.');
 }
 function startWorker() {
   worker?.terminate(); worker=new Worker(new URL('./worker.mjs',import.meta.url),{type:'module'});
+  const currentWorker=worker;
   worker.onmessage=event=>{
-    if(event.data.id!==request) return;
+    if(currentWorker!==worker || event.data.id!==request) return;
     clearTimeout(pendingTimer);
     if(event.data.error) { showError(event.data.error); return; }
     result=event.data; $('error').hidden=true; $('engine').textContent=`Relate ${result.version} · in browser`;
+    $('workbench').setAttribute('aria-busy','false');$('evidence-panel').setAttribute('aria-busy','false');
     $('export').disabled=false; render();
   };
-  worker.onerror=event=>showError(event.message||'The analysis worker could not start.');
+  worker.onerror=event=>{if(currentWorker===worker)showError(event.message||'The analysis worker could not start.');};
 }
 function analyze() {
-  request++; result=null; $('export').disabled=true; $('match').disabled=true; $('withhold').disabled=true;
-  $('engine').textContent='Relate · analyzing…'; $('scope-status').textContent='Analyzing';
+  request++; result=null;
+  clearAnalysis('Analyzing evidence','The previous result is cleared while this evidence is evaluated.',true);
+  $('engine').textContent='Relate · analyzing…';
   clearTimeout(pendingTimer);
   pendingTimer=setTimeout(()=>{worker.terminate();showError('Analysis exceeded the 15-second workbench budget. Choose another example or reload to retry.');startWorker();},15000);
   worker.postMessage({id:request,bundle,overrides});
 }
 function load(next,fixtureId=null) {
   validateBundle(next); bundle=structuredClone(next); overrides=Object.create(null);
+  $('error').hidden=true;
   activeApp=bundle.roots[0]; selectedNode=null;
   for(const button of $('scenarios').children) button.setAttribute('aria-pressed',String(button.dataset.id===fixtureId));
   $('bundle-title').textContent=String(bundle.title??'Imported evidence').slice(0,160);
@@ -148,12 +163,12 @@ $('sample-download').onclick=async event=>{
 };
 $('open').onclick=()=>$('file').click();
 $('file').onchange=async event=>{
+  $('open').disabled=true;
   try {
     const file=event.target.files[0];if(!file)return;
-    if(file.size>1024*1024)throw Error('Evidence manifests must be at most 1 MiB.');
-    load(JSON.parse(await file.text()));
-  } catch(error){showError(error.message);}
-  finally{event.target.value='';}
+    load(await readManifestFile(file));
+  } catch(error){showFileError(error.message);}
+  finally{event.target.value='';$('open').disabled=false;}
 };
 $('export').onclick=()=>{
   if(!result)return;
