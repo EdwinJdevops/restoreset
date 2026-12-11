@@ -33,6 +33,7 @@ def run(output, expected_commit):
         inspection=command('inspect',[cli,'inspect',evidence/'evidence.rl'],1)
         for text in ['12 documents | 9 match | 3 fail','missing, byte-flipped, truncated']:
             if text not in inspection.stdout:raise RuntimeError('twelve-document result differs')
+        command('scan',[cli,'scan-paperless','--database',evidence/'database.sqlite3','--originals',evidence/'originals','--output',root/'scanned'],1)
         command('locate',[cli,'locate','--evidence',evidence,'--backups',evidence/'backups/2026-12-11'])
         key=root/'key';allowed=root/'allowed_signers'
         command('keygen',['ssh-keygen','-q','-t','ed25519','-N','','-f',key])
