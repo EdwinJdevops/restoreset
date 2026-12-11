@@ -1,0 +1,40 @@
+{
+  "status": "contradicted",
+  "scope": "active original-file digests; orphan originals reported separately",
+  "checks": [
+    {
+      "id": "database",
+      "expected": "",
+      "observed": "",
+      "known": true,
+      "source": "documents_document metadata; schema compatibility is not checked",
+      "witness": [
+        "paperless",
+        "database"
+      ],
+      "status": "compatible"
+    },
+    {
+      "id": "document:1",
+      "expected": "626322354dddea60689a1f87a79bbe24",
+      "observed": "absent",
+      "known": true,
+      "source": "documents_document:id=1 -> originals/missing.txt; MD5 from supplied DB",
+      "witness": [
+        "paperless",
+        "database",
+        "document:1"
+      ],
+      "status": "contradicted"
+    }
+  ],
+  "orphan_inventory": [
+    {
+      "path": "unreferenced.txt",
+      "md5": "6daac912e733db6df2b996611c3e7f06",
+      "sha256": "7c09f8f21b47382f92c6c1260f0e6f04f8ea992692fa4eaa29afa8221b268abd",
+      "size_bytes": 15
+    }
+  ],
+  "limits": "Active unencrypted documents with explicit filenames only; original-file MD5 agreement with supplied database rows. No schema compatibility, thumbnails, archives, omitted-document discovery, recovery certification or authenticated attestation. Use trusted frozen local copies."
+}

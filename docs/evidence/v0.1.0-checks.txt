@@ -1,0 +1,73 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+added 1 package in 5s
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> restoreset-workbench@0.1.0 build
+> node scripts/build.mjs
+
+Built static workbench with the pinned Relate engine.
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> restoreset-workbench@0.1.0 test
+> node --test tests/*.test.mjs
+
+✔ WASM matches native Relate results and witness paths in every captured case (154.116698ms)
+✔ hypothetical matching observation repairs only its dependents and preserves original evidence (10.531838ms)
+✔ withholding evidence propagates unknown only to dependent applications (4.956524ms)
+✔ missing boolean evidence is rejected before it can produce a pass (0.650377ms)
+✔ disconnected dependencies and cycles are rejected (0.381303ms)
+✔ what-if cannot change a requirement or an unknown artifact (0.364177ms)
+✔ a supported file preserves its complete evidence contract (4.424245ms)
+✔ oversized files are rejected before their contents are read (0.594854ms)
+✔ malformed JSON never enters the graph analyzer (1.27862ms)
+✔ valid JSON with incomplete or unsupported evidence is rejected (1.267985ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 490.375165
+test_demo_is_persistent_and_inspect_json_has_pipeline_status (test_cli.TerminalContractTests.test_demo_is_persistent_and_inspect_json_has_pipeline_status) ... ok
+test_existing_reports_and_example_directories_are_not_overwritten (test_cli.TerminalContractTests.test_existing_reports_and_example_directories_are_not_overwritten) ... ok
+test_missing_and_all_structural_stores_do_not_pass (test_cli.TerminalContractTests.test_missing_and_all_structural_stores_do_not_pass) ... ok
+test_offline_html_escapes_supplied_source_text (test_cli.TerminalContractTests.test_offline_html_escapes_supplied_source_text) ... ok
+test_inconsistent_raw_finding_is_not_rendered_as_a_new_claim (test_comparison.ComparisonTests.test_inconsistent_raw_finding_is_not_rendered_as_a_new_claim) ... ok
+test_matrix_and_readme_match_raw_commands (test_comparison.ComparisonTests.test_matrix_and_readme_match_raw_commands) ... ok
+test_missing_known_flag_is_rejected_in_persisted_graph (test_multi_bundle.SharedDependencyExperiment.test_missing_known_flag_is_rejected_in_persisted_graph) ... ok
+test_shared_failure_and_counterfactual_against_application_reads (test_multi_bundle.SharedDependencyExperiment.test_shared_failure_and_counterfactual_against_application_reads) ... ok
+test_unknown_scope_is_rejected (test_multi_bundle.SharedDependencyExperiment.test_unknown_scope_is_rejected) ... ok
+test_absent_everywhere_prints_no_good_copy (test_release.ReleaseTests.test_absent_everywhere_prints_no_good_copy) ... ok
+test_dates_without_timezone_and_backup_symlink_are_rejected (test_release.ReleaseTests.test_dates_without_timezone_and_backup_symlink_are_rejected) ... ok
+test_flipped_original_skips_newer_bad_copy (test_release.ReleaseTests.test_flipped_original_skips_newer_bad_copy) ... ok
+test_locate_rejects_tied_distinct_md5_content_and_stale_manifest (test_release.ReleaseTests.test_locate_rejects_tied_distinct_md5_content_and_stale_manifest) ... ok
+test_missing_original_selects_newest_matching_backup_without_writes (test_release.ReleaseTests.test_missing_original_selects_newest_matching_backup_without_writes) ... ok
+test_orphan_inventory_and_soft_deleted_reference (test_release.ReleaseTests.test_orphan_inventory_and_soft_deleted_reference) ... ok
+test_payload_signature_and_artifact_tampering_are_rejected (test_release.ReleaseTests.test_payload_signature_and_artifact_tampering_are_rejected) ... ok
+test_predecessor_tamper_and_no_clobber (test_release.ReleaseTests.test_predecessor_tamper_and_no_clobber) ... ok
+test_reordered_truncated_and_wrong_key_ledgers_fail (test_release.ReleaseTests.test_reordered_truncated_and_wrong_key_ledgers_fail) ... ok
+test_signature_bytes_and_missing_intermediate_are_rejected (test_release.ReleaseTests.test_signature_bytes_and_missing_intermediate_are_rejected) ... ok
+test_signed_cert_and_ledger_verify (test_release.ReleaseTests.test_signed_cert_and_ledger_verify) ... ok
+test_change_dependency_changes_which_conflict_is_reachable (test_restoreset.RecoveryExperiment.test_change_dependency_changes_which_conflict_is_reachable) ... ok
+test_cycles_and_depth_overflow_are_rejected (test_restoreset.RecoveryExperiment.test_cycles_and_depth_overflow_are_rejected) ... ok
+test_no_empty_or_disconnected_success (test_restoreset.RecoveryExperiment.test_no_empty_or_disconnected_success) ... ok
+test_persisted_graph_matches_application_failures_and_baseline (test_restoreset.RecoveryExperiment.test_persisted_graph_matches_application_failures_and_baseline) ... ok
+test_persisted_missing_edge_does_not_become_compatible (test_restoreset.RecoveryExperiment.test_persisted_missing_edge_does_not_become_compatible) ... ok
+test_traversal_and_symlinks_are_rejected (test_restoreset.RecoveryExperiment.test_traversal_and_symlinks_are_rejected) ... ok
+test_empty_scope_and_oversized_scope_are_rejected (test_scan_paperless.PaperlessScannerTests.test_empty_scope_and_oversized_scope_are_rejected) ... ok
+test_live_sidecars_and_unsupported_storage_do_not_produce_pass (test_scan_paperless.PaperlessScannerTests.test_live_sidecars_and_unsupported_storage_do_not_produce_pass) ... ok
+test_missing_and_corrupted_originals_are_conflicts (test_scan_paperless.PaperlessScannerTests.test_missing_and_corrupted_originals_are_conflicts) ... ok
+test_persisted_report_matches_bytes_and_does_not_modify_inputs (test_scan_paperless.PaperlessScannerTests.test_persisted_report_matches_bytes_and_does_not_modify_inputs) ... ok
+test_traversal_and_symlink_are_rejected (test_scan_paperless.PaperlessScannerTests.test_traversal_and_symlink_are_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 0.696s
+
+OK

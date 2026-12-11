@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "/workspace/scratch/1e6ae47c5616/restoreset-release/.venv/bin/restoreset",
+    "--version"
+  ],
+  "cwd": null,
+  "exit_code": 0,
+  "stdout": "restoreset_version.stdout.txt",
+  "stderr": "restoreset_version.stderr.txt"
+}

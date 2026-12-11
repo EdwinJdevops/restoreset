@@ -1,0 +1,8 @@
+no parent snapshot found, will read all files
+
+Files:           6 new,     0 changed,     0 unmodified
+Dirs:            8 new,     0 changed,     0 unmodified
+Added to the repository: 1.259 MiB (44.299 KiB stored)
+
+processed 6 files, 1.254 MiB in 0:00
+snapshot 26df0ee8 saved

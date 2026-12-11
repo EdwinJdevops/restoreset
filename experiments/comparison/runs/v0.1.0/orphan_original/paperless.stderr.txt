@@ -1,0 +1,9 @@
+System check identified some issues:
+
+WARNINGS:
+?: Filename format {title} is using the old style, please update to use double curly brackets
+	HINT: {{ title }}
+
+  0%|          | 0/2 [00:00<?, ?it/s]
+100%|██████████| 2/2 [00:00<00:00, 1702.92it/s]
+[2026-12-11 12:14:02,982] [WARNING] [paperless.sanity_checker] Orphaned file in media dir: /tmp/restoreset-comparison-9bge9bs3/orphan_original-paperless/media/documents/originals/unreferenced.txt

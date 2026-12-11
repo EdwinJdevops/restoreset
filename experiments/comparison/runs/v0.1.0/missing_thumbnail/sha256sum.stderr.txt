@@ -1,0 +1,2 @@
+sha256sum: media/documents/thumbnails/0000001.webp: No such file or directory
+sha256sum: WARNING: 1 listed file could not be read

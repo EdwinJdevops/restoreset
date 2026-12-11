@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "/workspace/scratch/1e6ae47c5616/restoreset-release/.venv/bin/restoreset",
+    "scan-paperless",
+    "--database",
+    "/tmp/restoreset-comparison-9bge9bs3/new_db_old_media/data/db.sqlite3",
+    "--originals",
+    "/tmp/restoreset-comparison-9bge9bs3/new_db_old_media/media/documents/originals",
+    "--output",
+    "/tmp/restoreset-comparison-9bge9bs3/new_db_old_media-evidence"
+  ],
+  "cwd": null,
+  "exit_code": 1,
+  "stdout": "restoreset.stdout.txt",
+  "stderr": "restoreset.stderr.txt"
+}

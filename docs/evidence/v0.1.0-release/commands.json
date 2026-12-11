@@ -1,0 +1,189 @@
+{
+  "synthetic_only": true,
+  "private_keys_retained": false,
+  "commands": [
+    {
+      "name": "version",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset-release/.venv/bin/restoreset",
+        "--version"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "version.stdout.txt",
+      "stderr": "version.stderr.txt"
+    },
+    {
+      "name": "scan",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset-release/.venv/bin/restoreset",
+        "scan-paperless",
+        "--database",
+        "/tmp/restoreset-release-7pq3bf3s/db.sqlite3",
+        "--originals",
+        "/tmp/restoreset-release-7pq3bf3s/originals",
+        "--output",
+        "/tmp/restoreset-release-7pq3bf3s/evidence"
+      ],
+      "expected_exit": 1,
+      "exit_code": 1,
+      "stdout": "scan.stdout.txt",
+      "stderr": "scan.stderr.txt"
+    },
+    {
+      "name": "inspect",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset-release/.venv/bin/restoreset",
+        "inspect",
+        "/tmp/restoreset-release-7pq3bf3s/evidence/evidence.rl",
+        "--format",
+        "json"
+      ],
+      "expected_exit": 1,
+      "exit_code": 1,
+      "stdout": "inspect.stdout.txt",
+      "stderr": "inspect.stderr.txt"
+    },
+    {
+      "name": "locate",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset-release/.venv/bin/restoreset",
+        "locate",
+        "--evidence",
+        "/tmp/restoreset-release-7pq3bf3s/evidence",
+        "--backups",
+        "/tmp/restoreset-release-7pq3bf3s/backup"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "locate.stdout.txt",
+      "stderr": "locate.stderr.txt"
+    },
+    {
+      "name": "locate-absent",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset-release/.venv/bin/restoreset",
+        "locate",
+        "--evidence",
+        "/tmp/restoreset-release-7pq3bf3s/evidence",
+        "--backups",
+        "/tmp/restoreset-release-7pq3bf3s/backup"
+      ],
+      "expected_exit": 1,
+      "exit_code": 1,
+      "stdout": "locate-absent.stdout.txt",
+      "stderr": "locate-absent.stderr.txt"
+    },
+    {
+      "name": "keygen",
+      "argv": [
+        "ssh-keygen",
+        "-q",
+        "-t",
+        "ed25519",
+        "-N",
+        "",
+        "-f",
+        "/tmp/restoreset-release-7pq3bf3s/test-key"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "keygen.stdout.txt",
+      "stderr": "keygen.stderr.txt"
+    },
+    {
+      "name": "certify-1",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset-release/.venv/bin/restoreset",
+        "certify",
+        "--evidence",
+        "/tmp/restoreset-release-7pq3bf3s/evidence",
+        "--key",
+        "/tmp/restoreset-release-7pq3bf3s/test-key",
+        "--identity",
+        "test-operator",
+        "--allowed-signers",
+        "/tmp/restoreset-release-7pq3bf3s/allowed_signers",
+        "--output",
+        "/tmp/restoreset-release-7pq3bf3s/cert-1.json"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "certify-1.stdout.txt",
+      "stderr": "certify-1.stderr.txt"
+    },
+    {
+      "name": "certify-2",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset-release/.venv/bin/restoreset",
+        "certify",
+        "--evidence",
+        "/tmp/restoreset-release-7pq3bf3s/evidence",
+        "--key",
+        "/tmp/restoreset-release-7pq3bf3s/test-key",
+        "--identity",
+        "test-operator",
+        "--allowed-signers",
+        "/tmp/restoreset-release-7pq3bf3s/allowed_signers",
+        "--output",
+        "/tmp/restoreset-release-7pq3bf3s/cert-2.json",
+        "--previous",
+        "/tmp/restoreset-release-7pq3bf3s/cert-1.json"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "certify-2.stdout.txt",
+      "stderr": "certify-2.stderr.txt"
+    },
+    {
+      "name": "verify-cert",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset-release/.venv/bin/restoreset",
+        "verify-cert",
+        "/tmp/restoreset-release-7pq3bf3s/cert-2.json",
+        "--evidence",
+        "/tmp/restoreset-release-7pq3bf3s/evidence",
+        "--allowed-signers",
+        "/tmp/restoreset-release-7pq3bf3s/allowed_signers"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "verify-cert.stdout.txt",
+      "stderr": "verify-cert.stderr.txt"
+    },
+    {
+      "name": "verify-ledger",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset-release/.venv/bin/restoreset",
+        "verify-ledger",
+        "/tmp/restoreset-release-7pq3bf3s/cert-1.json",
+        "/tmp/restoreset-release-7pq3bf3s/cert-2.json",
+        "--allowed-signers",
+        "/tmp/restoreset-release-7pq3bf3s/allowed_signers",
+        "--expected-head",
+        "764cf838d5789073b67db0d82bcdcf9be58a1d8e4974c2d882c25bb0b29fd1f5"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "verify-ledger.stdout.txt",
+      "stderr": "verify-ledger.stderr.txt"
+    },
+    {
+      "name": "verify-tampered-ledger",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset-release/.venv/bin/restoreset",
+        "verify-ledger",
+        "/tmp/restoreset-release-7pq3bf3s/cert-1.json",
+        "/tmp/restoreset-release-7pq3bf3s/cert-2.json",
+        "--allowed-signers",
+        "/tmp/restoreset-release-7pq3bf3s/allowed_signers",
+        "--expected-head",
+        "764cf838d5789073b67db0d82bcdcf9be58a1d8e4974c2d882c25bb0b29fd1f5"
+      ],
+      "expected_exit": 2,
+      "exit_code": 2,
+      "stdout": "verify-tampered-ledger.stdout.txt",
+      "stderr": "verify-tampered-ledger.stderr.txt"
+    }
+  ]
+}

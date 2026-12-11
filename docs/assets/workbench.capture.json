@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-11",
+  "source": "https://restoreset-workbench-edwin.shadyloom6.chatgpt.site/",
+  "method": "CUA tab.screenshot, viewport after scrolling to dependency/source panels",
+  "file": "workbench.jpg",
+  "sha256": "135cd28e45e9680d6ff4fba90482e9ed402118ff9530910fe376a1251973c7ab",
+  "observed": [
+    "Relate 1.5.0",
+    "Paperless originals: Conflict",
+    "documents_document:id=1 -> originals/invoice-a.txt",
+    "observed: absent"
+  ],
+  "scope": "published workbench; no locate or certificate UI is represented"
+}

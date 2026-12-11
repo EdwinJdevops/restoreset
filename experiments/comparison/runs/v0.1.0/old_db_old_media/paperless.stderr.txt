@@ -1,0 +1,9 @@
+System check identified some issues:
+
+WARNINGS:
+?: Filename format {title} is using the old style, please update to use double curly brackets
+	HINT: {{ title }}
+
+  0%|          | 0/1 [00:00<?, ?it/s]
+100%|██████████| 1/1 [00:00<00:00, 3401.71it/s]
+[2026-12-11 12:13:25,797] [INFO] [paperless.sanity_checker] Sanity checker detected no issues.

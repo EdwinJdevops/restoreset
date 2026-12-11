@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "title": "Paperless original-file evidence",
+  "evidence_kind": "paperless-sqlite",
+  "roots": [
+    "paperless"
+  ],
+  "nodes": [
+    {
+      "id": "bundle",
+      "expected": "",
+      "observed": "",
+      "known": true,
+      "source": "supplied frozen recovery artifacts"
+    },
+    {
+      "id": "paperless",
+      "expected": "",
+      "observed": "",
+      "known": true,
+      "source": "Paperless original-file scope"
+    },
+    {
+      "id": "database",
+      "expected": "",
+      "observed": "",
+      "known": true,
+      "source": "documents_document metadata; schema compatibility is not checked"
+    },
+    {
+      "id": "document:1",
+      "expected": "626322354dddea60689a1f87a79bbe24",
+      "observed": "absent",
+      "known": true,
+      "source": "documents_document:id=1 -> originals/missing.txt; MD5 from supplied DB"
+    }
+  ],
+  "edges": [
+    [
+      "bundle",
+      "paperless"
+    ],
+    [
+      "paperless",
+      "database"
+    ],
+    [
+      "database",
+      "document:1"
+    ]
+  ],
+  "captured_artifacts": {
+    "database.sqlite3": "50cbb4db937588d433894d620524793d362dc89dc154c8fe6edfaa984707822c",
+    "originals/unreferenced.txt": "7c09f8f21b47382f92c6c1260f0e6f04f8ea992692fa4eaa29afa8221b268abd"
+  },
+  "limits": "Active unencrypted documents with explicit filenames only; original-file MD5 agreement with supplied database rows. No schema compatibility, thumbnails, archives, omitted-document discovery, recovery certification or authenticated attestation. Use trusted frozen local copies.",
+  "orphan_inventory": [
+    {
+      "path": "unreferenced.txt",
+      "md5": "6daac912e733db6df2b996611c3e7f06",
+      "sha256": "7c09f8f21b47382f92c6c1260f0e6f04f8ea992692fa4eaa29afa8221b268abd",
+      "size_bytes": 15
+    }
+  ],
+  "inventory_limits": {
+    "max_file": 67108864,
+    "max_total": 536870912,
+    "max_files": 256,
+    "max_entries": 512,
+    "max_depth": 16,
+    "max_documents": 124,
+    "max_reference_rows": 4096
+  },
+  "native_reference": {
+    "paperless": {
+      "status": "contradicted",
+      "scope": "declared schema and referenced file digests only",
+      "checks": [
+        {
+          "id": "database",
+          "expected": "",
+          "observed": "",
+          "known": true,
+          "source": "documents_document metadata; schema compatibility is not checked",
+          "witness": [
+            "paperless",
+            "database"
+          ],
+          "status": "compatible"
+        },
+        {
+          "id": "document:1",
+          "expected": "626322354dddea60689a1f87a79bbe24",
+          "observed": "absent",
+          "known": true,
+          "source": "documents_document:id=1 -> originals/missing.txt; MD5 from supplied DB",
+          "witness": [
+            "paperless",
+            "database",
+            "document:1"
+          ],
+          "status": "contradicted"
+        }
+      ]
+    }
+  },
+  "native_graph_sha256": "31b1e174af85f7af952b582b53f0d62dca581d9b776ce23723bf0d5fba5cca1e"
+}

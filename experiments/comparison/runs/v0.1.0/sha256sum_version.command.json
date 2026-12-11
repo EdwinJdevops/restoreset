@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "sha256sum",
+    "--version"
+  ],
+  "cwd": null,
+  "exit_code": 0,
+  "stdout": "sha256sum_version.stdout.txt",
+  "stderr": "sha256sum_version.stderr.txt"
+}

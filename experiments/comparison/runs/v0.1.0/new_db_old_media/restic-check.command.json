@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "/workspace/scratch/1e6ae47c5616/restoreset-release/.tools/restic",
+    "-r",
+    "/tmp/restoreset-comparison-9bge9bs3/new_db_old_media-restic",
+    "check",
+    "--read-data"
+  ],
+  "cwd": null,
+  "exit_code": 0,
+  "stdout": "restic-check.stdout.txt",
+  "stderr": "restic-check.stderr.txt"
+}

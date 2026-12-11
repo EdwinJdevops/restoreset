@@ -1,0 +1,9 @@
+using temporary cache in /tmp/restoreset-comparison-9bge9bs3/cache/restic-check-cache-73096547
+create exclusive lock for repository
+load indexes
+check all packs
+check snapshots, trees and blobs
+[0:00] 100.00%  1 / 1 snapshots
+read all data
+[0:00] 100.00%  2 / 2 packs
+no errors were found

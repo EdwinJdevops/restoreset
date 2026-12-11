@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "/workspace/scratch/1e6ae47c5616/restoreset-release/.tools/restic",
+    "-r",
+    "/tmp/restoreset-comparison-9bge9bs3/new_db_new_media-restic",
+    "init"
+  ],
+  "cwd": null,
+  "exit_code": 0,
+  "stdout": "restic-init.stdout.txt",
+  "stderr": "restic-init.stderr.txt"
+}

@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "/workspace/scratch/1e6ae47c5616/paperless-comparison/src/manage.py",
+    "document_sanity_checker"
+  ],
+  "cwd": "/workspace/scratch/1e6ae47c5616/paperless-comparison",
+  "exit_code": 1,
+  "stdout": "paperless.stdout.txt",
+  "stderr": "paperless.stderr.txt"
+}

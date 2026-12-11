@@ -1,0 +1,10 @@
+System check identified some issues:
+
+WARNINGS:
+?: Filename format {title} is using the old style, please update to use double curly brackets
+	HINT: {{ title }}
+
+  0%|          | 0/2 [00:00<?, ?it/s]
+100%|██████████| 2/2 [00:00<00:00, 5555.37it/s]
+[2026-12-11 12:13:51,972] [INFO] [paperless.sanity_checker] Detected following issue(s) with document #1, titled Invoice A renamed
+[2026-12-11 12:13:51,973] [ERROR] [paperless.sanity_checker] Checksum mismatch. Stored: 78283c33375388ff12ec47691efeee4a, actual: ef301e921a43f6910c5c037240f58cc7.

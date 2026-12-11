@@ -10,3 +10,5 @@ __pycache__/
 /operator-kit/
 /operator-results*.json
 /reference-research.json
+
+.tools/

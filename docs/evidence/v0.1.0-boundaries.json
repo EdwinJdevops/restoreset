@@ -1,0 +1,217 @@
+{
+  "date": "2026-12-11",
+  "constructed_boundary_tests": 19,
+  "skipped": 0,
+  "assertions": "passed",
+  "archived_cases_replayed": 7,
+  "cases": {
+    "corrupt_original": {
+      "findings": [
+        {
+          "document_id": 1,
+          "expected_path": "Invoice A renamed.txt",
+          "expected_md5": "78283c33375388ff12ec47691efeee4a",
+          "reference_status": "wrong_bytes_at_reference",
+          "resolution": "no_candidate_in_scanned_originals",
+          "candidates": [],
+          "repair_authorized": false
+        },
+        {
+          "document_id": 2,
+          "expected_path": "invoice-b.txt",
+          "expected_md5": "27ff4c56dfc77846c79b05e3d6af8362",
+          "reference_status": "matches_supplied_md5_at_reference",
+          "resolution": "single_unverified_candidate",
+          "candidates": [
+            {
+              "path": "invoice-b.txt",
+              "sha256": "e3a73f1ed433b252db52caab180215f37d1f10ee77bce25886fb8f3cf2836242",
+              "size_bytes": 21
+            }
+          ],
+          "repair_authorized": false
+        }
+      ],
+      "input_bytes": 1314867,
+      "repair_authorized": false,
+      "authenticity": "not_established"
+    },
+    "missing_thumbnail": {
+      "findings": [
+        {
+          "document_id": 1,
+          "expected_path": "Invoice A renamed.txt",
+          "expected_md5": "78283c33375388ff12ec47691efeee4a",
+          "reference_status": "matches_supplied_md5_at_reference",
+          "resolution": "single_unverified_candidate",
+          "candidates": [
+            {
+              "path": "Invoice A renamed.txt",
+              "sha256": "70d39186886bcb941c16bfb5475c4b7172d67407b2f59d57c59eae93c5ec3f83",
+              "size_bytes": 21
+            }
+          ],
+          "repair_authorized": false
+        },
+        {
+          "document_id": 2,
+          "expected_path": "invoice-b.txt",
+          "expected_md5": "27ff4c56dfc77846c79b05e3d6af8362",
+          "reference_status": "matches_supplied_md5_at_reference",
+          "resolution": "single_unverified_candidate",
+          "candidates": [
+            {
+              "path": "invoice-b.txt",
+              "sha256": "e3a73f1ed433b252db52caab180215f37d1f10ee77bce25886fb8f3cf2836242",
+              "size_bytes": 21
+            }
+          ],
+          "repair_authorized": false
+        }
+      ],
+      "input_bytes": 1314858,
+      "repair_authorized": false,
+      "authenticity": "not_established"
+    },
+    "new_db_new_media": {
+      "findings": [
+        {
+          "document_id": 1,
+          "expected_path": "Invoice A renamed.txt",
+          "expected_md5": "78283c33375388ff12ec47691efeee4a",
+          "reference_status": "matches_supplied_md5_at_reference",
+          "resolution": "single_unverified_candidate",
+          "candidates": [
+            {
+              "path": "Invoice A renamed.txt",
+              "sha256": "70d39186886bcb941c16bfb5475c4b7172d67407b2f59d57c59eae93c5ec3f83",
+              "size_bytes": 21
+            }
+          ],
+          "repair_authorized": false
+        },
+        {
+          "document_id": 2,
+          "expected_path": "invoice-b.txt",
+          "expected_md5": "27ff4c56dfc77846c79b05e3d6af8362",
+          "reference_status": "matches_supplied_md5_at_reference",
+          "resolution": "single_unverified_candidate",
+          "candidates": [
+            {
+              "path": "invoice-b.txt",
+              "sha256": "e3a73f1ed433b252db52caab180215f37d1f10ee77bce25886fb8f3cf2836242",
+              "size_bytes": 21
+            }
+          ],
+          "repair_authorized": false
+        }
+      ],
+      "input_bytes": 1314858,
+      "repair_authorized": false,
+      "authenticity": "not_established"
+    },
+    "new_db_old_media": {
+      "findings": [
+        {
+          "document_id": 1,
+          "expected_path": "Invoice A renamed.txt",
+          "expected_md5": "78283c33375388ff12ec47691efeee4a",
+          "reference_status": "absent_at_reference",
+          "resolution": "single_unverified_candidate",
+          "candidates": [
+            {
+              "path": "invoice-a.txt",
+              "sha256": "70d39186886bcb941c16bfb5475c4b7172d67407b2f59d57c59eae93c5ec3f83",
+              "size_bytes": 21
+            }
+          ],
+          "repair_authorized": false
+        },
+        {
+          "document_id": 2,
+          "expected_path": "invoice-b.txt",
+          "expected_md5": "27ff4c56dfc77846c79b05e3d6af8362",
+          "reference_status": "absent_at_reference",
+          "resolution": "no_candidate_in_scanned_originals",
+          "candidates": [],
+          "repair_authorized": false
+        }
+      ],
+      "input_bytes": 1314837,
+      "repair_authorized": false,
+      "authenticity": "not_established"
+    },
+    "old_db_new_media": {
+      "findings": [
+        {
+          "document_id": 1,
+          "expected_path": "invoice-a.txt",
+          "expected_md5": "78283c33375388ff12ec47691efeee4a",
+          "reference_status": "absent_at_reference",
+          "resolution": "single_unverified_candidate",
+          "candidates": [
+            {
+              "path": "Invoice A renamed.txt",
+              "sha256": "70d39186886bcb941c16bfb5475c4b7172d67407b2f59d57c59eae93c5ec3f83",
+              "size_bytes": 21
+            }
+          ],
+          "repair_authorized": false
+        }
+      ],
+      "input_bytes": 1314858,
+      "repair_authorized": false,
+      "authenticity": "not_established"
+    },
+    "old_db_old_media": {
+      "findings": [
+        {
+          "document_id": 1,
+          "expected_path": "invoice-a.txt",
+          "expected_md5": "78283c33375388ff12ec47691efeee4a",
+          "reference_status": "matches_supplied_md5_at_reference",
+          "resolution": "single_unverified_candidate",
+          "candidates": [
+            {
+              "path": "invoice-a.txt",
+              "sha256": "70d39186886bcb941c16bfb5475c4b7172d67407b2f59d57c59eae93c5ec3f83",
+              "size_bytes": 21
+            }
+          ],
+          "repair_authorized": false
+        }
+      ],
+      "input_bytes": 1314837,
+      "repair_authorized": false,
+      "authenticity": "not_established"
+    },
+    "old_db_retained_old_paths": {
+      "findings": [
+        {
+          "document_id": 1,
+          "expected_path": "invoice-a.txt",
+          "expected_md5": "78283c33375388ff12ec47691efeee4a",
+          "reference_status": "matches_supplied_md5_at_reference",
+          "resolution": "ambiguous_paths",
+          "candidates": [
+            {
+              "path": "Invoice A renamed.txt",
+              "sha256": "70d39186886bcb941c16bfb5475c4b7172d67407b2f59d57c59eae93c5ec3f83",
+              "size_bytes": 21
+            },
+            {
+              "path": "invoice-a.txt",
+              "sha256": "70d39186886bcb941c16bfb5475c4b7172d67407b2f59d57c59eae93c5ec3f83",
+              "size_bytes": 21
+            }
+          ],
+          "repair_authorized": false
+        }
+      ],
+      "input_bytes": 1314879,
+      "repair_authorized": false,
+      "authenticity": "not_established"
+    }
+  },
+  "limits": "Research-only replay, not a new application recovery or independent operator trial. MD5-only identity remains unverified. Frozen trusted inputs only; no atomic snapshot or hostile-filesystem guarantee."
+}

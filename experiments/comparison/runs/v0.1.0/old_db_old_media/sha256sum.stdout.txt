@@ -1,0 +1,4 @@
+data/db.sqlite3: OK
+media/documents/originals/invoice-a.txt: OK
+media/documents/thumbnails/0000001.webp: OK
+media/media.lock: OK

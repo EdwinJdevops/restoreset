@@ -1,0 +1,5 @@
+created restic repository 52d8873507 at /tmp/restoreset-comparison-9bge9bs3/old_db_old_media-restic
+
+Please note that knowledge of your password is required to access
+the repository. Losing your password means that your data is
+irrecoverably lost.

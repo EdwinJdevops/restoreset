@@ -1,0 +1,20 @@
+RestoreSet | offline recovery evidence
+Scope: paperless
+Result: CONFLICT
+Declared comparisons only. No recovery guarantee, authenticated attestation or automatic repair.
+
+CONFLICT  document:1
+  required: 78283c33375388ff12ec47691efeee4a
+  observed: absent
+  source:   documents_document:id=1 -> originals/Invoice A renamed.txt; MD5 from supplied DB
+  witness:  paperless / database / document:1
+
+CONFLICT  document:2
+  required: 27ff4c56dfc77846c79b05e3d6af8362
+  observed: absent
+  source:   documents_document:id=2 -> originals/invoice-b.txt; MD5 from supplied DB
+  witness:  paperless / database / document:2
+
+Unreferenced originals: 1
+  invoice-a.txt  sha256=70d39186886bcb941c16bfb5475c4b7172d67407b2f59d57c59eae93c5ec3f83
+Evidence written: /tmp/restoreset-comparison-9bge9bs3/new_db_old_media-evidence

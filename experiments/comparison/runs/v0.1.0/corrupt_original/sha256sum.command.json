@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "sha256sum",
+    "-c",
+    "/workspace/scratch/1e6ae47c5616/restoreset-release/experiments/comparison/runs/v0.1.0/corrupt_original/component-SHA256SUMS"
+  ],
+  "cwd": "/tmp/restoreset-comparison-9bge9bs3/corrupt_original",
+  "exit_code": 1,
+  "stdout": "sha256sum.stdout.txt",
+  "stderr": "sha256sum.stderr.txt"
+}

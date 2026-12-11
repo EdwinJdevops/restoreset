@@ -1,0 +1,46 @@
+{
+  "status": "compatible",
+  "scope": "active original-file digests; orphan originals reported separately",
+  "checks": [
+    {
+      "id": "database",
+      "expected": "",
+      "observed": "",
+      "known": true,
+      "source": "documents_document metadata; schema compatibility is not checked",
+      "witness": [
+        "paperless",
+        "database"
+      ],
+      "status": "compatible"
+    },
+    {
+      "id": "document:1",
+      "expected": "78283c33375388ff12ec47691efeee4a",
+      "observed": "78283c33375388ff12ec47691efeee4a",
+      "known": true,
+      "source": "documents_document:id=1 -> originals/invoice-a.txt; MD5 from supplied DB",
+      "witness": [
+        "paperless",
+        "database",
+        "document:1"
+      ],
+      "status": "compatible"
+    }
+  ],
+  "orphan_inventory": [
+    {
+      "path": "Invoice A renamed.txt",
+      "md5": "78283c33375388ff12ec47691efeee4a",
+      "sha256": "70d39186886bcb941c16bfb5475c4b7172d67407b2f59d57c59eae93c5ec3f83",
+      "size_bytes": 21
+    },
+    {
+      "path": "invoice-b.txt",
+      "md5": "27ff4c56dfc77846c79b05e3d6af8362",
+      "sha256": "e3a73f1ed433b252db52caab180215f37d1f10ee77bce25886fb8f3cf2836242",
+      "size_bytes": 21
+    }
+  ],
+  "limits": "Active unencrypted documents with explicit filenames only; original-file MD5 agreement with supplied database rows. No schema compatibility, thumbnails, archives, omitted-document discovery, recovery certification or authenticated attestation. Use trusted frozen local copies."
+}

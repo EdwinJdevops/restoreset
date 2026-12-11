@@ -1,0 +1,14 @@
+System check identified some issues:
+
+WARNINGS:
+?: Filename format {title} is using the old style, please update to use double curly brackets
+	HINT: {{ title }}
+
+  0%|          | 0/2 [00:00<?, ?it/s]
+100%|██████████| 2/2 [00:00<00:00, 6118.61it/s]
+[2026-12-11 12:13:35,482] [INFO] [paperless.sanity_checker] Detected following issue(s) with document #2, titled Invoice B
+[2026-12-11 12:13:35,482] [ERROR] [paperless.sanity_checker] Thumbnail of document does not exist.
+[2026-12-11 12:13:35,482] [ERROR] [paperless.sanity_checker] Original of document does not exist.
+[2026-12-11 12:13:35,483] [INFO] [paperless.sanity_checker] Detected following issue(s) with document #1, titled Invoice A renamed
+[2026-12-11 12:13:35,483] [ERROR] [paperless.sanity_checker] Original of document does not exist.
+[2026-12-11 12:13:35,483] [WARNING] [paperless.sanity_checker] Orphaned file in media dir: /tmp/restoreset-comparison-9bge9bs3/new_db_old_media-paperless/media/documents/originals/invoice-a.txt

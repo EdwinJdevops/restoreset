@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "paperless_commit": "05e48b23166df7c7afe6f329b460b0511a89496c",
+  "fixture_archive_sha256": "f9ebcce2f13f6af302e8e162041659f8a4c55ae73d087a3a0e475c58b43fedf4",
+  "cases": {
+    "old_db_old_media": {
+      "restoreset": {
+        "exit_code": 0,
+        "status": "compatible",
+        "orphans": 0
+      },
+      "paperless": {
+        "exit_code": 0,
+        "error_lines": [],
+        "warning_lines": []
+      },
+      "sha256sum": {
+        "exit_code": 0
+      },
+      "restic_check": {
+        "exit_code": 0
+      },
+      "inputs_unchanged": true
+    },
+    "old_db_new_media": {
+      "restoreset": {
+        "exit_code": 1,
+        "status": "contradicted",
+        "orphans": 2
+      },
+      "paperless": {
+        "exit_code": 0,
+        "error_lines": [
+          "[2026-12-11 12:13:30,762] [ERROR] [paperless.sanity_checker] Original of document does not exist."
+        ],
+        "warning_lines": [
+          "[2026-12-11 12:13:30,762] [WARNING] [paperless.sanity_checker] Orphaned file in media dir: /tmp/restoreset-comparison-9bge9bs3/old_db_new_media-paperless/media/documents/originals/invoice-b.txt",
+          "[2026-12-11 12:13:30,762] [WARNING] [paperless.sanity_checker] Orphaned file in media dir: /tmp/restoreset-comparison-9bge9bs3/old_db_new_media-paperless/media/documents/originals/Invoice A renamed.txt",
+          "[2026-12-11 12:13:30,762] [WARNING] [paperless.sanity_checker] Orphaned file in media dir: /tmp/restoreset-comparison-9bge9bs3/old_db_new_media-paperless/media/documents/thumbnails/0000002.webp"
+        ]
+      },
+      "sha256sum": {
+        "exit_code": 0
+      },
+      "restic_check": {
+        "exit_code": 0
+      },
+      "inputs_unchanged": true
+    },
+    "new_db_old_media": {
+      "restoreset": {
+        "exit_code": 1,
+        "status": "contradicted",
+        "orphans": 1
+      },
+      "paperless": {
+        "exit_code": 0,
+        "error_lines": [
+          "[2026-12-11 12:13:35,482] [ERROR] [paperless.sanity_checker] Thumbnail of document does not exist.",
+          "[2026-12-11 12:13:35,482] [ERROR] [paperless.sanity_checker] Original of document does not exist.",
+          "[2026-12-11 12:13:35,483] [ERROR] [paperless.sanity_checker] Original of document does not exist."
+        ],
+        "warning_lines": [
+          "[2026-12-11 12:13:35,483] [WARNING] [paperless.sanity_checker] Orphaned file in media dir: /tmp/restoreset-comparison-9bge9bs3/new_db_old_media-paperless/media/documents/originals/invoice-a.txt"
+        ]
+      },
+      "sha256sum": {
+        "exit_code": 0
+      },
+      "restic_check": {
+        "exit_code": 0
+      },
+      "inputs_unchanged": true
+    },
+    "new_db_new_media": {
+      "restoreset": {
+        "exit_code": 0,
+        "status": "compatible",
+        "orphans": 0
+      },
+      "paperless": {
+        "exit_code": 0,
+        "error_lines": [],
+        "warning_lines": []
+      },
+      "sha256sum": {
+        "exit_code": 0
+      },
+      "restic_check": {
+        "exit_code": 0
+      },
+      "inputs_unchanged": true
+    },
+    "old_db_retained_old_paths": {
+      "restoreset": {
+        "exit_code": 0,
+        "status": "compatible",
+        "orphans": 2
+      },
+      "paperless": {
+        "exit_code": 0,
+        "error_lines": [],
+        "warning_lines": [
+          "[2026-12-11 12:13:46,159] [WARNING] [paperless.sanity_checker] Orphaned file in media dir: /tmp/restoreset-comparison-9bge9bs3/old_db_retained_old_paths-paperless/media/documents/thumbnails/0000002.webp",
+          "[2026-12-11 12:13:46,159] [WARNING] [paperless.sanity_checker] Orphaned file in media dir: /tmp/restoreset-comparison-9bge9bs3/old_db_retained_old_paths-paperless/media/documents/originals/invoice-b.txt",
+          "[2026-12-11 12:13:46,159] [WARNING] [paperless.sanity_checker] Orphaned file in media dir: /tmp/restoreset-comparison-9bge9bs3/old_db_retained_old_paths-paperless/media/documents/originals/Invoice A renamed.txt"
+        ]
+      },
+      "sha256sum": {
+        "exit_code": 0
+      },
+      "restic_check": {
+        "exit_code": 0
+      },
+      "inputs_unchanged": true
+    },
+    "corrupt_original": {
+      "restoreset": {
+        "exit_code": 1,
+        "status": "contradicted",
+        "orphans": 0
+      },
+      "paperless": {
+        "exit_code": 0,
+        "error_lines": [
+          "[2026-12-11 12:13:51,973] [ERROR] [paperless.sanity_checker] Checksum mismatch. Stored: 78283c33375388ff12ec47691efeee4a, actual: ef301e921a43f6910c5c037240f58cc7."
+        ],
+        "warning_lines": []
+      },
+      "sha256sum": {
+        "exit_code": 1
+      },
+      "restic_check": {
+        "exit_code": 0
+      },
+      "inputs_unchanged": true
+    },
+    "missing_thumbnail": {
+      "restoreset": {
+        "exit_code": 0,
+        "status": "compatible",
+        "orphans": 0
+      },
+      "paperless": {
+        "exit_code": 0,
+        "error_lines": [
+          "[2026-12-11 12:13:57,030] [ERROR] [paperless.sanity_checker] Thumbnail of document does not exist."
+        ],
+        "warning_lines": []
+      },
+      "sha256sum": {
+        "exit_code": 1
+      },
+      "restic_check": {
+        "exit_code": 0
+      },
+      "inputs_unchanged": true
+    },
+    "orphan_original": {
+      "restoreset": {
+        "exit_code": 0,
+        "status": "compatible",
+        "orphans": 1
+      },
+      "paperless": {
+        "exit_code": 0,
+        "error_lines": [],
+        "warning_lines": [
+          "[2026-12-11 12:14:02,982] [WARNING] [paperless.sanity_checker] Orphaned file in media dir: /tmp/restoreset-comparison-9bge9bs3/orphan_original-paperless/media/documents/originals/unreferenced.txt"
+        ]
+      },
+      "sha256sum": {
+        "exit_code": 0
+      },
+      "restic_check": {
+        "exit_code": 0
+      },
+      "inputs_unchanged": true
+    }
+  },
+  "contracts": {
+    "sha256sum": "trusted per-component snapshot manifests captured before case mutations; extra unlisted files are outside -c",
+    "restic": "each case is backed up after its mutation into a fresh repository, then check --read-data verifies repository bytes",
+    "restoreset": "referenced original checks plus separately reported orphan inventory",
+    "paperless": "unpatched document_sanity_checker; per-tool copy prevents diagnostic writes changing other inputs"
+  },
+  "upstream_tracked_diff": ""
+}

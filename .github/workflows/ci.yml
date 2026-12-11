@@ -31,6 +31,10 @@ jobs:
         run: bash scripts/check.sh
       - name: Verify installed CLI outside checkout
         run: python scripts/cli_smoke.py
+      - name: Verify v0.1.0 installed commands and certificate tampering
+        run: python scripts/release_smoke.py --output /tmp/restoreset-release-proof
+      - name: Verify README against raw comparison outputs
+        run: python scripts/generate_readme.py --check
       - name: Check selective-undo counterexamples
         run: python experiments/rollback_gate/run_gate.py --output /tmp/restoreset-rollback-gate
       - name: Validate bounded reconciliation and replay captured cases
@@ -53,3 +57,23 @@ jobs:
           path: dist-python/*.whl
           if-no-files-found: error
           retention-days: 14
+
+  release:
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'Release v0.1.0:')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: restoreset-preview-wheel
+          path: release-wheel
+      - name: Tag tested commit and publish wheel
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create v0.1.0 release-wheel/*.whl --target "$GITHUB_SHA" --title "RestoreSet v0.1.0" --notes-file docs/RELEASE_v0.1.0.md

@@ -1,0 +1,11 @@
+System check identified some issues:
+
+WARNINGS:
+?: Filename format {title} is using the old style, please update to use double curly brackets
+	HINT: {{ title }}
+
+  0%|          | 0/1 [00:00<?, ?it/s]
+100%|██████████| 1/1 [00:00<00:00, 4301.85it/s]
+[2026-12-11 12:13:46,159] [WARNING] [paperless.sanity_checker] Orphaned file in media dir: /tmp/restoreset-comparison-9bge9bs3/old_db_retained_old_paths-paperless/media/documents/thumbnails/0000002.webp
+[2026-12-11 12:13:46,159] [WARNING] [paperless.sanity_checker] Orphaned file in media dir: /tmp/restoreset-comparison-9bge9bs3/old_db_retained_old_paths-paperless/media/documents/originals/invoice-b.txt
+[2026-12-11 12:13:46,159] [WARNING] [paperless.sanity_checker] Orphaned file in media dir: /tmp/restoreset-comparison-9bge9bs3/old_db_retained_old_paths-paperless/media/documents/originals/Invoice A renamed.txt

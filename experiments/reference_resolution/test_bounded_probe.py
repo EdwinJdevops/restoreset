@@ -12,6 +12,7 @@ import unittest
 from unittest.mock import patch
 
 import bounded_probe as probe
+import restoreset_cli.inventory as inventory_module
 
 # Published 128-byte collision pair; factual test vectors, not executables.
 # Source: https://www.mscs.dal.ca/~selinger/md5collision/ (retrieved 2026-12-11).
@@ -217,13 +218,13 @@ class ReferenceBoundaryTests(unittest.TestCase):
         first, last = self.originals / "a.txt", self.originals / "z.txt"
         first.write_bytes(b"original\n")
         last.write_bytes(b"other\n")
-        original_hashes = probe.regular_hashes
+        original_hashes = inventory_module.regular_hashes
         def change_first(path):
             result = original_hashes(path)
             if path == last:
                 first.write_bytes(b"mutated!\n")
             return result
-        with patch.object(probe, "regular_hashes", side_effect=change_first):
+        with patch.object(inventory_module, "regular_hashes", side_effect=change_first):
             with self.assertRaisesRegex(ValueError, "changed during inventory"):
                 self.run_probe()
 

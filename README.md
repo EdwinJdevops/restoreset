@@ -1,112 +1,102 @@
-# RestoreSet — offline recovery evidence
+# RestoreSet v0.1.0
 
-Read a frozen Paperless SQLite backup and its original files, persist the declared requirements in Relate, and inspect conflicts from a terminal or browser. Export a portable `.rl` evidence store, JSON findings and a script-free HTML report for offline review.
+[![Evidence checks](https://github.com/EdwinJdevops/restoreset/actions/workflows/ci.yml/badge.svg)](https://github.com/EdwinJdevops/restoreset/actions/workflows/ci.yml)
 
-**Developer preview, not recovery certification.** Supported input is deliberately bounded. No cloud account, agent, model API or Node.js is needed for the terminal tool. [Working workbench](https://restoreset-workbench-edwin.shadyloom6.chatgpt.site/) · [Measured seven-case gate](experiments/paperless_gate/REPORT.md) · [Security boundaries](SECURITY.md).
+**`invoice-a.txt` was renamed; `db-old.sqlite3` still references its old path.**
 
-## Terminal quickstart
+In `old_db_new_media`, every supplied component matches `component-SHA256SUMS`, yet RestoreSet prints `CONFLICT`: the database reference and supplied originals disagree. [Raw commands and outputs](experiments/comparison/runs/v0.1.0/old_db_new_media/).
 
-Linux / WSL with Python 3.12 and Git. Run these commands in your shell or VS Code's terminal:
+`scan-paperless` writes that relationship into `evidence.rl`; `locate` prints the newest checksum-matching backup candidate; `certify` signs the evidence and links the previous certificate's SHA-256. [11 installed command captures](docs/evidence/v0.1.0-release/commands.json) · [live workbench](https://restoreset-workbench-edwin.shadyloom6.chatgpt.site/).
+
+![workbench.jpg: document 1, expected original path, observed absent, and the Relate dependency witness](docs/assets/workbench.jpg)
+
+`workbench.jpg` captures `documents_document:id=1`, `originals/invoice-a.txt`, and `observed: absent`; [capture record](docs/assets/workbench.capture.json).
+
+## Run v0.1.0
 
 ```sh
 git clone https://github.com/EdwinJdevops/restoreset.git
 cd restoreset
 python3 -m venv .venv
 .venv/bin/python -m pip install .
-.venv/bin/restoreset --help
-.venv/bin/restoreset demo --output demo-evidence
+.venv/bin/restoreset demo --output evidence
+.venv/bin/restoreset inspect evidence/evidence.rl --format json
 ```
 
-The installed command is `restoreset`. With the virtual environment activated (`source .venv/bin/activate`), the `.venv/bin/` prefix is unnecessary. The package is installed from this repository; it is not published to PyPI. Initial installation downloads the pinned Relate dependency. Demonstration and inspection are offline afterward. Linux execution was tested. WSL is the documented Windows route but was not exercised here; native Windows and macOS execution remain unverified.
+`demo` exits `0` after creating `evidence.rl`, `manifest.json`, `findings.json`, `report.html`, and `SHA256SUMS.json`; the intentionally conflicting `inspect` exits `1`. [Installed CLI checks](scripts/cli_smoke.py).
 
-`demo` creates a **synthetic conflict example**, reopening a real persisted Relate graph. It writes `evidence.rl`, `manifest.json`, `findings.json`, `report.html` and `SHA256SUMS.json` into a new directory. Open `report.html` directly in a browser; no server is needed. Import `manifest.json` into the workbench for the interactive view.
+## One missing reference, one orphan original
+
+`scripts/release_smoke.py` generates synthetic SQLite/originals, runs the installed commands, and retains reproducible evidence with the test private key discarded:
 
 ```sh
-.venv/bin/restoreset inspect demo-evidence/evidence.rl
-.venv/bin/restoreset inspect demo-evidence/evidence.rl --format json
-.venv/bin/restoreset inspect demo-evidence/evidence.rl --format html --output inspection.html
+.venv/bin/python scripts/release_smoke.py --output demo-v0.1.0
+.venv/bin/restoreset locate --evidence demo-v0.1.0/fixtures/evidence --backups demo-v0.1.0/fixtures/backup
+.venv/bin/restoreset verify-cert demo-v0.1.0/fixtures/cert-2.json --evidence demo-v0.1.0/fixtures/evidence --allowed-signers demo-v0.1.0/fixtures/allowed_signers
 ```
 
-The example deliberately contains a conflict, so each `inspect` command exits **1**. This is the finding, not a crash. `demo` exits 0 when example creation succeeds. Report files and evidence directories are never overwritten by these commands.
+`scan.stdout.txt` reports `document:1`, `observed: absent`, and `Unreferenced originals: 1`; `locate.stdout.txt` selects `backup/originals/good.txt`. [Captured scan](docs/evidence/v0.1.0-release/scan.stdout.txt) · [captured locate plan](docs/evidence/v0.1.0-release/locate.stdout.txt).
 
-## Scan actual supported artifacts
+`locate-absent.stdout.txt` prints `no good copy found`; `native/test_release.py` covers missing originals, flipped bytes, absent-everywhere, timestamp handling, MD5 ambiguity, and unchanged input bytes.
 
-```sh
-.venv/bin/restoreset scan-paperless \
-  --database /path/to/frozen/db.sqlite3 \
-  --originals /path/to/frozen/media/documents/originals \
-  --output recovery-evidence
-```
+## Eight cases, four commands
 
-Supply trusted, frozen, non-sensitive copies made with the application's supported backup process. This is read-only input collection; it does not make an atomic snapshot or restore the application. Supported fields follow the Paperless v2.20.15 `documents_document` schema. The adapter accepts active unencrypted documents with explicit filenames. It compares original-file bytes against Paperless's stored MD5 values and records SHA-256 input digests separately.
+`experiments/comparison/run.py` runs the 7 captured recovery combinations plus `orphan_original`; `scripts/generate_readme.py` derives every cell below from raw command records, checker output and `restoreset-findings.json`.
 
-Budgets: **124 documents, 64 MiB per input file, 512 MiB total**. Unsupported encrypted storage, absent filenames, symlinks, traversal, special files, empty scopes and live SQLite sidecars stop collection. Native inspection accepts trusted regular `.rl` stores of at most 64 MiB. These are application budgets, not performance claims or protection against hostile database engines/filesystems.
+<!-- comparison:start -->
+| Case | RestoreSet referenced originals | Orphan originals | Paperless exit / errors / warnings | sha256sum -c exit | restic check --read-data exit |
+|---|---|---:|---:|---:|---:|
+| old_db_old_media | compatible / 0 | 0 | 0 / 0 / 0 | 0 | 0 |
+| old_db_new_media | contradicted / 1 | 2 | 0 / 1 / 3 | 0 | 0 |
+| new_db_old_media | contradicted / 1 | 1 | 0 / 3 / 1 | 0 | 0 |
+| new_db_new_media | compatible / 0 | 0 | 0 / 0 / 0 | 0 | 0 |
+| old_db_retained_old_paths | compatible / 0 | 2 | 0 / 0 / 3 | 0 | 0 |
+| corrupt_original | contradicted / 1 | 0 | 0 / 1 / 0 | 1 | 0 |
+| missing_thumbnail | compatible / 0 | 0 | 0 / 1 / 0 | 1 | 0 |
+| orphan_original | compatible / 0 | 1 | 0 / 0 / 1 | 0 | 0 |
+<!-- comparison:end -->
 
-The scanner writes the evidence store, manifest, findings, offline HTML report and output digests. Its status exits are:
+`Paperless exit / errors / warnings` counts `[ERROR]` and `[WARNING]` log lines: its `document_sanity_checker` returned `0` even when it logged an error. [Paperless corruption output](experiments/comparison/runs/v0.1.0/corrupt_original/paperless.stderr.txt).
 
-| Exit | Meaning |
-| --- | --- |
-| 0 | Declared checks pass; or requested demo creation succeeded |
-| 1 | A computed check conflicts or is unknown; suitable for a CI gate |
-| 2 | Input, import, inspection or output error; no successful check is claimed |
+`missing_thumbnail` is a RestoreSet loss: referenced originals pass, Paperless logs `1` error, and `sha256sum -c` exits `1`. [All raw outputs and input hashes](experiments/comparison/runs/v0.1.0/) · [comparison setup](experiments/comparison/README.md).
 
-`inspect --format json` emits `restoreset-inspection-v1`, with the root, status, source values and witness paths. Use `--root invoices` for a matching scope in a multi-application store. There are no automatic repair commands.
+## Signed evidence, chained certificates
 
-## Why use a graph here?
+`certify --evidence E --key K --identity I --allowed-signers A --output C` uses `ssh-keygen -Y sign` in namespace `restoreset-evidence-v1`; `--previous C0` embeds the previous certificate's SHA-256. [Certificate implementation](python/restoreset_cli/certificates.py) · [certify-2 output](docs/evidence/v0.1.0-release/certify-2.stdout.txt).
 
-A persisted Relate store carries declared artifact relationships and supports read-only dependency witnesses without a running database service. The workbench helps inspect one requirement's source and expected/observed values while retaining original and hypothetical results separately. The terminal offers human text, JSON and offline HTML for the same inspection task.
+`verify-cert C --evidence E --allowed-signers A` verifies the signature, artifact hashes and computed graph result; `verify-ledger C1 C2 --allowed-signers A --expected-head H` checks order, predecessors and the external head. [Tamper tests](native/test_release.py) · [rejected tampered ledger](docs/evidence/v0.1.0-release/verify-tampered-ledger.stderr.txt).
 
-This is a portability and investigation workflow hypothesis, **not demonstrated detection superiority**. In our seven-case Paperless experiment, the plain checker produced the same original-file classifications. Paperless's built-in checker additionally detected thumbnail and orphan-file faults outside our scope. An unfamiliar operator's improvement in investigation correctness or time remains unmeasured. Do not infer customer demand or originality from the graph display.
+## Scope
 
-## Workbench development
+| Contract | v0.1.0 boundary | Repo evidence |
+|---|---|---|
+| Inputs | Frozen, trusted, non-sensitive local Paperless v2.20.15 SQLite and explicit unencrypted original references; no atomic snapshot or hostile-filesystem guarantee | `inventory.py`, `SECURITY.md` |
+| Inventory | 124 active documents; 4096 all-row references including soft-deleted rows; 256 files; 512 entries; depth 16; 64 MiB/file; 512 MiB total | `inventory.Limits`, `test_bounded_probe.py` |
+| Orphans | Files under `originals/` absent from all explicit database filename references; advisory inventory, separate from referenced-file exit status | `test_orphan_inventory_and_soft_deleted_reference` |
+| Locate | 1–16 backups; shared 512 MiB read budget; timezone-qualified supplied `backup.json:captured_at` selects newest; MD5-only matches remain candidates; no copies | `locate.py`, `test_release.py` |
+| Checksums | MD5 follows the supplied Paperless field; observed SHA-256 does not authenticate an independently expected original | `test_single_colliding_candidate_does_not_establish_identity` |
+| Comparison baseline | `component-SHA256SUMS` is captured before case mutations; restic 0.18.1 repositories are created after each case's mutation, then `check --read-data` verifies repository integrity | `results.json:contracts`, raw restic init/backup/check outputs |
+| Application coverage | Referenced originals and orphan originals; thumbnails, archives, omitted-document recovery goals and application boot are outside this scanner | `missing_thumbnail`, `old_db_old_media`, `REPORT.md` |
+| Signatures | `allowed_signers` and `--expected-head` are external trust inputs; signatures bind evidence bytes and issuer, not successful recovery or a globally append-only log | `certificates.py`, tamper/chain tests |
+| Runtime | Linux / Python 3.12 tested with Relate 1.5.0; OpenSSH required for certificate commands; WSL/macOS and production recovery remain unverified | `pyproject.toml`, CI, `commands.json` |
+| Browser | Supplied manifests are evaluated in Relate WASM; what-if preserves originals and changes only simulated observations | `tests/engine.test.mjs`, `app.mjs` |
+| Usefulness | Synthetic cases and automated checks; no independent operator result or customer-adoption measurement | `experiments/operator_trial/README.md` |
 
-The hosted workbench is optional. To build it locally, install Node.js 22/npm in addition to the Python prerequisites:
+## WHY I BUILT THIS
 
-```sh
-npm ci
-npm run build
-.venv/bin/python -m http.server 8000 --directory dist --bind 127.0.0.1
-```
+1. [Edwin: the incident or task that made this problem personal.]
+2. [Edwin: the specific manual step you wanted to eliminate.]
+3. [Edwin: the evidence that would make you continue or stop.]
 
-Open http://127.0.0.1:8000/ . Choose a captured case, select a requirement and inspect its source. What-if changes only observations in the model, not files or applications. Findings export preserves both versions. Manifests stay browser-local; there is no evidence-upload endpoint. Native stores are separate artifacts; the browser rebuilds its graph in memory.
-
-## Architecture and checks
-
-```mermaid
-flowchart TD
-    A["Frozen SQLite + originals"] --> B["Bounded read-only collector"]
-    B --> C["Persistent Relate evidence"]
-    B --> D["Manifest + input digests"]
-    C --> E["Terminal / JSON / offline HTML"]
-    D --> F["Browser Relate worker"]
-    F --> G["Source inspector + what-if"]
-```
-
-Native engine: `relate-db==1.5.0`. Browser: `@relate/relate-wasm==1.5.0`. Original experiment entry points under `native/` remain compatibility wrappers; the installed implementation is under `python/restoreset_cli/`.
+## Reproduce v0.1.0 checks
 
 ```sh
 RESTORESET_PYTHON="$PWD/.venv/bin/python" bash scripts/check.sh
 .venv/bin/python scripts/cli_smoke.py
+.venv/bin/python scripts/release_smoke.py --output /tmp/restoreset-release-proof
+.venv/bin/python scripts/generate_readme.py --check
 ```
 
-CI builds a wheel, installs it, retains it as an Actions artifact for 14 days after successful checks, runs browser/native tests and invokes the installed console command from a temporary directory outside the checkout. It checks persisted findings, JSON/HTML output, digests, no-clobber behavior and exit codes. The workflow uses pinned action commits and read-only repository permissions. Confirm the actual Actions result for the release commit.
+`native/test_release.py` tests certificate payload/artifact/signature tampering, wrong keys, reordered chains, missing intermediates and truncated ledgers; `.github/workflows/ci.yml` builds and tests the wheel before the `v0.1.0` release job.
 
-## Evidence and limits
-
-- [Current validation decisions and operator comparison](docs/GATES_2026-12-11.md)
-- [Contest scope and rubric audit](docs/RUBRIC_AUDIT.md)
-- [External critique: every claim, sources and new experiments](docs/GEMINI_REVIEW_2026-12-10.md)
-- [Exact queries and semantics](docs/QUERIES.md)
-- [Seven-case protocol](experiments/paperless_gate/PROTOCOL.md) and [measured results](experiments/paperless_gate/runs/2026-12-07/results.json)
-- [Directly inspectable scanner exports](examples/paperless/)
-- [Validation record](docs/VALIDATION.md) and [prepared submission text](docs/SUBMISSION_DRAFT.md)
-
-The experiment used unpatched Paperless-ngx v2.20.15 with synthetic SQLite/media state, real migrations, its rename signal, built-in checker and authenticated Django test-client routes. It did not reproduce a production crash or test PostgreSQL, OCR ingestion or a deployed HTTP server. The complete generated run is compressed in `experiments/paperless_gate/runs/2026-12-07/raw-evidence.zip`; extract it there to inspect the snapshots and logs. The separate experiment report lists full reproduction prerequisites.
-
-The scanner excludes schema compatibility, thumbnails, archives, orphan inventory, omitted-document discovery, encryption-key availability and cold-start behavior. MD5 follows the application's existing field; it is not a collision-resistant security attestation. SHA-256 values do not authenticate the collector. [SECURITY.md](SECURITY.md) is part of the input contract.
-
-## Contest, license and authorship
-
-Started 5 December 2026 by Edwin Jonathan Chibuike, solo, for the **Context, connected** challenge. Recovery inspection is the application area, not a separately named track. Significant ChatGPT/Codex assistance covered research, design, implementation, testing and documentation. No earlier project source was reused. Original code is MIT; [third-party notices](THIRD_PARTY_NOTICES.md) cover Relate and the separate Paperless experiment.
-
-Deadline: 11 December 2026 at 18:00 PST = 12 December at 03:00 WAT. [Official rules](https://relate.devpost.com/rules). No final contest submission, CNCF acceptance, patent filing, industry adoption or production-readiness claim is made.
+`LICENSE` covers original code; [third-party notices](THIRD_PARTY_NOTICES.md), [tool inventory](docs/TOOLS.md), and [per-task command/output/file report](docs/TASK_REPORT_v0.1.0.md) retain the release provenance.

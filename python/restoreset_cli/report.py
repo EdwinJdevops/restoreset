@@ -15,6 +15,9 @@ def text_report(report: dict, root: str) -> str:
         lines.extend([f"{LABELS[check['status']]}  {check['id']}", f"  required: {check['expected']}",
                       f"  observed: {check['observed'] if check['known'] else 'unknown / withheld'}",
                       f"  source:   {check['source']}", f"  witness:  {' / '.join(check['witness'])}", ""])
+    if "orphan_inventory" in report:
+        lines.append(f"Unreferenced originals: {len(report['orphan_inventory'])}")
+        lines.extend(f"  {item['path']}  sha256={item['sha256']}" for item in report['orphan_inventory'])
     return "\n".join(lines).rstrip() + "\n"
 
 
@@ -28,6 +31,10 @@ def html_report(report: dict, root: str) -> str:
                      f"<p>{esc(check['source'])}</p><dl><dt>Required</dt><dd>{esc(check['expected'])}</dd>"
                      f"<dt>Observed</dt><dd>{esc(check['observed'] if check['known'] else 'unknown / withheld')}</dd>"
                      f"<dt>Witness</dt><dd>{esc(' / '.join(check['witness']))}</dd></dl></article>")
+    if "orphan_inventory" in report:
+        orphans = report["orphan_inventory"]
+        cards.append(f"<article><h2>Unreferenced originals: {len(orphans)}</h2>" +
+                     "".join(f"<p>{esc(item['path'])}</p><code>{esc(item['sha256'])}</code>" for item in orphans) + "</article>")
     return ("<!doctype html><html lang='en'><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
             "<meta http-equiv='Content-Security-Policy' content=\"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'\">"
             "<title>RestoreSet evidence report</title><style>body{font:16px/1.6 system-ui;background:#edf1f5;color:#172334;margin:0}"
