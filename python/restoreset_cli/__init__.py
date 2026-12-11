@@ -1,2 +1,2 @@
-"""RestoreSet developer preview: bounded offline evidence inspection."""
-__version__ = "0.1.0"
+"""Offline recovery-set evidence inspection for Paperless-ngx backups."""
+__version__ = "0.1.1"

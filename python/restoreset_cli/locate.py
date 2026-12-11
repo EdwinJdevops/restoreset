@@ -55,7 +55,7 @@ def locate(evidence: Path, backups: list[Path]) -> dict:
                       "comparison_basis": "supplied MD5 only; observed SHA-256 separates known differing candidates"})
     return {"format": "restoreset-locate-v1", "read_only": True, "repair_authorized": False, "plan": plans,
             "indexes": indexes, "input_bytes": total,
-            "limits": "captured_at is supplied metadata; MD5 matches do not authenticate identity; no copy is performed; not_found is limited to the supplied bounded backups"}
+            "limits": "captured_at is supplied metadata; MD5 matches do not authenticate identity; no copy is performed; not_found is limited to the supplied backups"}
 
 
 def text_plan(result: dict) -> str:

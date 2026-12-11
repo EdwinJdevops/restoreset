@@ -15,7 +15,7 @@ export function validateBundle(bundle) {
   for(const node of bundle.nodes) {
     if(!node || typeof node.known !== 'boolean') throw Error('Every observation needs an explicit boolean known flag.');
     for(const field of ['id','expected','observed','source']) {
-      if(typeof node[field] !== 'string' || node[field].length > 2048) throw Error(`Invalid ${field}: bounded text is required.`);
+      if(typeof node[field] !== 'string' || node[field].length > 2048) throw Error(`Invalid ${field}: text must contain at most 2048 characters.`);
     }
     if(!node.id || nodes.has(node.id)) throw Error('Node IDs must be nonempty and unique.');
     nodes.set(node.id, node);

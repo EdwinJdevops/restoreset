@@ -3,14 +3,25 @@ from __future__ import annotations
 
 import html
 import json
+import re
 
 LABELS = {"compatible": "CHECKS PASS", "contradicted": "CONFLICT", "unknown": "UNKNOWN"}
-LIMITS = "Declared comparisons only. No recovery guarantee, authenticated attestation or automatic repair."
+LIMITS = "stored MD5 vs actual file, read-only"
+
+
+def comparison_scope(report):
+    checks=[row for row in report["checks"] if row["expected"]]
+    basis="stored MD5 vs actual file" if checks and all(re.fullmatch("[0-9a-f]{32}",c["expected"]) for c in checks) else "stored requirements vs observations"
+    return f"Scope: {len(checks)} checks, {basis}, read-only."
 
 
 def text_report(report: dict, root: str) -> str:
     checks = [row for row in report["checks"] if row["expected"] != ""]
-    lines = ["RestoreSet | offline recovery evidence", f"Scope: {root}", f"Result: {LABELS[report['status']]}", LIMITS, ""]
+    lines = ["RestoreSet | offline recovery evidence", comparison_scope(report), f"Result: {LABELS[report['status']]}", ""]
+    passed=sum(row["status"]=="compatible" for row in checks)
+    lines.insert(3, f"{len(checks)} documents | {passed} match | {len(checks)-passed} fail")
+    if report.get("failure_classes"):
+        lines.insert(4, "Failure classes: " + ", ".join(dict.fromkeys(report["failure_classes"].values())))
     for check in checks:
         lines.extend([f"{LABELS[check['status']]}  {check['id']}", f"  required: {check['expected']}",
                       f"  observed: {check['observed'] if check['known'] else 'unknown / withheld'}",
@@ -42,8 +53,7 @@ def html_report(report: dict, root: str) -> str:
             "border-radius:8px;padding:20px;margin:20px 0}h2{font-size:1.15rem}.status{font-weight:700;letter-spacing:.08em}"
             "dt{font-weight:650}dd{margin:4px 0 16px;font:14px/1.7 ui-monospace,monospace;overflow-wrap:anywhere}"
             "p{overflow-wrap:anywhere}@media print{body{background:white}article{break-inside:avoid}}</style><main>"
-            f"<p>RESTORESET / OFFLINE EVIDENCE</p><h1>{esc(LABELS[report['status']])}</h1><p>Scope: {esc(root)}</p>"
-            f"<p>{esc(LIMITS)} This report was computed from a supplied Relate store; it performs no live checks.</p>"
+            f"<p>RESTORESET / OFFLINE EVIDENCE</p><h1>{esc(LABELS[report['status']])}</h1><p>{esc(comparison_scope(report))}</p>"
             + "".join(cards) + "</main></html>\n")
 
 

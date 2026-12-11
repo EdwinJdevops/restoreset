@@ -3,6 +3,7 @@ import hashlib
 import json
 from pathlib import Path
 import sqlite3
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -94,11 +95,13 @@ class ReleaseTests(unittest.TestCase):
         head = certify(self.evidence, key, "operator", allowed, second, first)["certificate_sha256"]
         return key, allowed, first, second, head
 
+    @unittest.skipUnless(shutil.which("ssh-keygen"), "OpenSSH client required for signature tests")
     def test_signed_cert_and_ledger_verify(self):
         _, allowed, first, second, head = self.certificates()
         self.assertTrue(verify_cert(second, allowed, self.evidence)["verified"])
         self.assertEqual(verify_ledger([first, second], allowed, head)["certificates"], 2)
 
+    @unittest.skipUnless(shutil.which("ssh-keygen"), "OpenSSH client required for signature tests")
     def test_payload_signature_and_artifact_tampering_are_rejected(self):
         _, allowed, first, second, _ = self.certificates()
         value = json.loads(second.read_text())
@@ -109,6 +112,7 @@ class ReleaseTests(unittest.TestCase):
         artifact.write_text(artifact.read_text()+"tampered")
         with self.assertRaisesRegex(ValueError, "artifact mismatch"): verify_cert(first, allowed, self.evidence)
 
+    @unittest.skipUnless(shutil.which("ssh-keygen"), "OpenSSH client required for signature tests")
     def test_reordered_truncated_and_wrong_key_ledgers_fail(self):
         _, allowed, first, second, head = self.certificates()
         with self.assertRaises(ValueError): verify_ledger([second, first], allowed, head)
@@ -117,6 +121,7 @@ class ReleaseTests(unittest.TestCase):
         allowed.write_text("operator "+Path(str(wrong)+".pub").read_text())
         with self.assertRaises(ValueError): verify_ledger([first, second], allowed, head)
 
+    @unittest.skipUnless(shutil.which("ssh-keygen"), "OpenSSH client required for signature tests")
     def test_predecessor_tamper_and_no_clobber(self):
         key, allowed, first, second, head = self.certificates()
         with self.assertRaises(FileExistsError): certify(self.evidence, key, "operator", allowed, second, first)
@@ -124,6 +129,7 @@ class ReleaseTests(unittest.TestCase):
         first.write_bytes(original+b" ")
         with self.assertRaisesRegex(ValueError, "predecessor"): verify_ledger([first, second], allowed, head)
 
+    @unittest.skipUnless(shutil.which("ssh-keygen"), "OpenSSH client required for signature tests")
     def test_signature_bytes_and_missing_intermediate_are_rejected(self):
         key, allowed, first, second, head = self.certificates()
         third = self.root / "3.json"

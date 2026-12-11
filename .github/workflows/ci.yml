@@ -31,10 +31,27 @@ jobs:
         run: bash scripts/check.sh
       - name: Verify installed CLI outside checkout
         run: python scripts/cli_smoke.py
-      - name: Verify v0.1.0 installed commands and certificate tampering
+      - name: Verify installed commands and certificate tampering
         run: python scripts/release_smoke.py --output /tmp/restoreset-release-proof
       - name: Verify README against raw comparison outputs
         run: python scripts/generate_readme.py --check
+      - name: Verify release copy
+        run: python scripts/copy_contract.py
+      - name: Verify shared twelve-document sample
+        run: python scripts/generate_demo_sample.py --check
+      - name: Install headless Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Verify workbench at 390px and 1280px
+        run: node scripts/browser-check.mjs --output /tmp/restoreset-browser
+      - name: Verify live workbench at 390px and 1280px
+        run: node scripts/browser-check.mjs --url https://restoreset-workbench-edwin.shadyloom6.chatgpt.site/ --output /tmp/restoreset-live-browser
+      - name: Downloadable live screenshots
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: restoreset-live-screenshots
+          path: /tmp/restoreset-live-browser/
+          if-no-files-found: error
+          retention-days: 14
       - name: Check selective-undo counterexamples
         run: python experiments/rollback_gate/run_gate.py --output /tmp/restoreset-rollback-gate
       - name: Validate bounded reconciliation and replay captured cases
@@ -60,7 +77,7 @@ jobs:
 
   release:
     needs: check
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'Release v0.1.0:')
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'Release v0.1.1:')
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -76,4 +93,4 @@ jobs:
       - name: Tag tested commit and publish wheel
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create v0.1.0 release-wheel/*.whl --target "$GITHUB_SHA" --title "RestoreSet v0.1.0" --notes-file docs/RELEASE_v0.1.0.md
+        run: gh release create v0.1.1 release-wheel/*.whl --target "$GITHUB_SHA" --title "RestoreSet v0.1.1" --notes "12-document Paperless demo, read-only copy location and OpenSSH-signed evidence. See README.md for commands and comparison outputs."

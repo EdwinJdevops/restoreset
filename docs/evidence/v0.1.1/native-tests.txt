@@ -1,40 +1,6 @@
-npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
-
-added 1 package in 5s
-npm notice
-npm notice New major version of npm available! 11.21.3 -> 12.2.3
-npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
-npm notice To update run: npm install -g npm@12.2.3
-npm notice
-npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
-
-> restoreset-workbench@0.1.0 build
-> node scripts/build.mjs
-
-Built static workbench with the pinned Relate engine.
-npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
-
-> restoreset-workbench@0.1.0 test
-> node --test tests/*.test.mjs
-
-✔ WASM matches native Relate results and witness paths in every captured case (154.116698ms)
-✔ hypothetical matching observation repairs only its dependents and preserves original evidence (10.531838ms)
-✔ withholding evidence propagates unknown only to dependent applications (4.956524ms)
-✔ missing boolean evidence is rejected before it can produce a pass (0.650377ms)
-✔ disconnected dependencies and cycles are rejected (0.381303ms)
-✔ what-if cannot change a requirement or an unknown artifact (0.364177ms)
-✔ a supported file preserves its complete evidence contract (4.424245ms)
-✔ oversized files are rejected before their contents are read (0.594854ms)
-✔ malformed JSON never enters the graph analyzer (1.27862ms)
-✔ valid JSON with incomplete or unsupported evidence is rejected (1.267985ms)
-ℹ tests 10
-ℹ suites 0
-ℹ pass 10
-ℹ fail 0
-ℹ cancelled 0
-ℹ skipped 0
-ℹ todo 0
-ℹ duration_ms 490.375165
+test_demo_twelve_actual_documents_and_failure_labels (test_cli.Release111Tests.test_demo_twelve_actual_documents_and_failure_labels) ... ok
+test_missing_ssh_keygen_has_one_line_hint_for_each_command (test_cli.Release111Tests.test_missing_ssh_keygen_has_one_line_hint_for_each_command) ... ok
+test_sha256_inspection_does_not_claim_md5 (test_cli.Release111Tests.test_sha256_inspection_does_not_claim_md5) ... ok
 test_demo_is_persistent_and_inspect_json_has_pipeline_status (test_cli.TerminalContractTests.test_demo_is_persistent_and_inspect_json_has_pipeline_status) ... ok
 test_existing_reports_and_example_directories_are_not_overwritten (test_cli.TerminalContractTests.test_existing_reports_and_example_directories_are_not_overwritten) ... ok
 test_missing_and_all_structural_stores_do_not_pass (test_cli.TerminalContractTests.test_missing_and_all_structural_stores_do_not_pass) ... ok
@@ -68,6 +34,6 @@ test_persisted_report_matches_bytes_and_does_not_modify_inputs (test_scan_paperl
 test_traversal_and_symlink_are_rejected (test_scan_paperless.PaperlessScannerTests.test_traversal_and_symlink_are_rejected) ... ok
 
 ----------------------------------------------------------------------
-Ran 31 tests in 0.696s
+Ran 34 tests in 0.705s
 
 OK

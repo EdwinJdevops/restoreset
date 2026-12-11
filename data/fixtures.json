@@ -1,5 +1,476 @@
 [
   {
+    "id": "paperless_twelve",
+    "label": "12 documents / 3 failures",
+    "bundle": {
+      "schema_version": 1,
+      "title": "12 Paperless documents: 9 match, 3 fail",
+      "evidence_kind": "paperless-sqlite",
+      "roots": [
+        "paperless"
+      ],
+      "nodes": [
+        {
+          "id": "bundle",
+          "expected": "",
+          "observed": "",
+          "known": true,
+          "source": "supplied frozen recovery artifacts"
+        },
+        {
+          "id": "paperless",
+          "expected": "",
+          "observed": "",
+          "known": true,
+          "source": "Paperless original-file scope"
+        },
+        {
+          "id": "database",
+          "expected": "",
+          "observed": "",
+          "known": true,
+          "source": "documents_document metadata; schema compatibility is not checked"
+        },
+        {
+          "id": "document:1",
+          "expected": "12330b28163d0ee6e613197051889b68",
+          "observed": "12330b28163d0ee6e613197051889b68",
+          "known": true,
+          "source": "documents_document:id=1 -> originals/document-01.txt; MD5 from supplied DB",
+          "failure_class": ""
+        },
+        {
+          "id": "document:2",
+          "expected": "2ca0a761359a0accf345d7dc8724a838",
+          "observed": "2ca0a761359a0accf345d7dc8724a838",
+          "known": true,
+          "source": "documents_document:id=2 -> originals/document-02.txt; MD5 from supplied DB",
+          "failure_class": ""
+        },
+        {
+          "id": "document:3",
+          "expected": "8e3ca8921e5fecd61ee79d217d9e6105",
+          "observed": "8e3ca8921e5fecd61ee79d217d9e6105",
+          "known": true,
+          "source": "documents_document:id=3 -> originals/document-03.txt; MD5 from supplied DB",
+          "failure_class": ""
+        },
+        {
+          "id": "document:4",
+          "expected": "e80e8a0127c6d1920e7817212b7ea7e7",
+          "observed": "e80e8a0127c6d1920e7817212b7ea7e7",
+          "known": true,
+          "source": "documents_document:id=4 -> originals/document-04.txt; MD5 from supplied DB",
+          "failure_class": ""
+        },
+        {
+          "id": "document:5",
+          "expected": "5a13d32990aa013a8a6dee5ae8b03d69",
+          "observed": "5a13d32990aa013a8a6dee5ae8b03d69",
+          "known": true,
+          "source": "documents_document:id=5 -> originals/document-05.txt; MD5 from supplied DB",
+          "failure_class": ""
+        },
+        {
+          "id": "document:6",
+          "expected": "cfef154f611fc357938e07f54b9a9813",
+          "observed": "cfef154f611fc357938e07f54b9a9813",
+          "known": true,
+          "source": "documents_document:id=6 -> originals/document-06.txt; MD5 from supplied DB",
+          "failure_class": ""
+        },
+        {
+          "id": "document:7",
+          "expected": "35dc1d573610cb0332f590babbee7a19",
+          "observed": "35dc1d573610cb0332f590babbee7a19",
+          "known": true,
+          "source": "documents_document:id=7 -> originals/document-07.txt; MD5 from supplied DB",
+          "failure_class": ""
+        },
+        {
+          "id": "document:8",
+          "expected": "557029a1902df74ea4db2282f43a97f8",
+          "observed": "557029a1902df74ea4db2282f43a97f8",
+          "known": true,
+          "source": "documents_document:id=8 -> originals/document-08.txt; MD5 from supplied DB",
+          "failure_class": ""
+        },
+        {
+          "id": "document:9",
+          "expected": "7f72c756ea057a227a999e83988df3ab",
+          "observed": "7f72c756ea057a227a999e83988df3ab",
+          "known": true,
+          "source": "documents_document:id=9 -> originals/document-09.txt; MD5 from supplied DB",
+          "failure_class": ""
+        },
+        {
+          "id": "document:10",
+          "expected": "7710c8b94d3165c779686bdb910b0b35",
+          "observed": "absent",
+          "known": true,
+          "source": "documents_document:id=10 -> originals/document-10.txt; MD5 from supplied DB",
+          "failure_class": "missing"
+        },
+        {
+          "id": "document:11",
+          "expected": "23b1ac575b8e0d49c47e444f4088738a",
+          "observed": "b87acbda04f9a358e07c55fbfe88e0c2",
+          "known": true,
+          "source": "documents_document:id=11 -> originals/document-11.txt; MD5 from supplied DB",
+          "failure_class": "byte-flipped"
+        },
+        {
+          "id": "document:12",
+          "expected": "5543ec84be4a34b10e96b24316cadc40",
+          "observed": "0f47c8ed46f8ebe4b14cfd9e43b06946",
+          "known": true,
+          "source": "documents_document:id=12 -> originals/document-12.txt; MD5 from supplied DB",
+          "failure_class": "truncated"
+        }
+      ],
+      "edges": [
+        [
+          "bundle",
+          "paperless"
+        ],
+        [
+          "paperless",
+          "database"
+        ],
+        [
+          "database",
+          "document:1"
+        ],
+        [
+          "database",
+          "document:2"
+        ],
+        [
+          "database",
+          "document:3"
+        ],
+        [
+          "database",
+          "document:4"
+        ],
+        [
+          "database",
+          "document:5"
+        ],
+        [
+          "database",
+          "document:6"
+        ],
+        [
+          "database",
+          "document:7"
+        ],
+        [
+          "database",
+          "document:8"
+        ],
+        [
+          "database",
+          "document:9"
+        ],
+        [
+          "database",
+          "document:10"
+        ],
+        [
+          "database",
+          "document:11"
+        ],
+        [
+          "database",
+          "document:12"
+        ]
+      ],
+      "captured_artifacts": {
+        "database.sqlite3": "35859b0324be0b55d6778ecef9502a22fca98bb6eaf8ead3be350fe1c0da9725",
+        "originals/document-01.txt": "20d96874cb2f42219650299c58f369429ee77ef97d13cf99ce5e8cf12bff53a3",
+        "originals/document-02.txt": "7db4d5225865937c4b6c9be1aa45663aa79ff38e3b020e35ef27060c5a2d94e5",
+        "originals/document-03.txt": "6a3c3783ce90e014f2b6607513a903cd95c3dee4bacfdc299497ab447b6dc385",
+        "originals/document-04.txt": "36f270e7080db9dc30ab4dc829db8f85216007c6dc2de2b3828e54f85ca7cab6",
+        "originals/document-05.txt": "3d95467dcf234a07eb1d65bb2d5f284b67d5ce1e265e58a3bd7fc73f404ae619",
+        "originals/document-06.txt": "f19592cb3d655a820e6311bcb59ed9b4be100ca3f59dd8baed36b3d0c85e1cfc",
+        "originals/document-07.txt": "42061aebd72f2a63708b84b1aca91d07e3fddc2102579af07a5a15f789dcbac2",
+        "originals/document-08.txt": "84c8f2db8bada8c4a8e756fd3df75547a2d401a849c3b8961309d52822c38e63",
+        "originals/document-09.txt": "e951ad26c28e365d77241b7e06c00502b11d6e302ff2e20bfa99e60d6897d7a6",
+        "originals/document-11.txt": "50fa435243c3516ef11a93753add8fbeb6b52b8543a1ee8cc10e8cea9c673687",
+        "originals/document-12.txt": "5dd400fecaf9e560e325cb72e6f9887bdc3c8a59080fcddea217fe2c05327d0f"
+      },
+      "limits": "Active unencrypted documents with explicit filenames only; original-file MD5 agreement with supplied database rows. No schema compatibility, thumbnails, archives, omitted-document discovery, recovery certification or authenticated attestation. Use trusted frozen local copies.",
+      "orphan_inventory": [],
+      "inventory_limits": {
+        "max_file": 67108864,
+        "max_total": 536870912,
+        "max_files": 256,
+        "max_entries": 512,
+        "max_depth": 16,
+        "max_documents": 124,
+        "max_reference_rows": 4096
+      },
+      "example_failure_labels": "demo.py creates document:10 absent, document:11 with one flipped bit, document:12 with half the bytes; these labels are creation facts, not inference from MD5.",
+      "native_reference": {
+        "paperless": {
+          "status": "contradicted",
+          "scope": "declared schema and referenced file digests only",
+          "checks": [
+            {
+              "id": "database",
+              "expected": "",
+              "observed": "",
+              "known": true,
+              "source": "documents_document metadata; schema compatibility is not checked",
+              "witness": [
+                "paperless",
+                "database"
+              ],
+              "status": "compatible"
+            },
+            {
+              "id": "document:1",
+              "expected": "12330b28163d0ee6e613197051889b68",
+              "observed": "12330b28163d0ee6e613197051889b68",
+              "known": true,
+              "source": "documents_document:id=1 -> originals/document-01.txt; MD5 from supplied DB",
+              "witness": [
+                "paperless",
+                "database",
+                "document:1"
+              ],
+              "status": "compatible"
+            },
+            {
+              "id": "document:10",
+              "expected": "7710c8b94d3165c779686bdb910b0b35",
+              "observed": "absent",
+              "known": true,
+              "source": "documents_document:id=10 -> originals/document-10.txt; MD5 from supplied DB",
+              "witness": [
+                "paperless",
+                "database",
+                "document:10"
+              ],
+              "status": "contradicted"
+            },
+            {
+              "id": "document:11",
+              "expected": "23b1ac575b8e0d49c47e444f4088738a",
+              "observed": "b87acbda04f9a358e07c55fbfe88e0c2",
+              "known": true,
+              "source": "documents_document:id=11 -> originals/document-11.txt; MD5 from supplied DB",
+              "witness": [
+                "paperless",
+                "database",
+                "document:11"
+              ],
+              "status": "contradicted"
+            },
+            {
+              "id": "document:12",
+              "expected": "5543ec84be4a34b10e96b24316cadc40",
+              "observed": "0f47c8ed46f8ebe4b14cfd9e43b06946",
+              "known": true,
+              "source": "documents_document:id=12 -> originals/document-12.txt; MD5 from supplied DB",
+              "witness": [
+                "paperless",
+                "database",
+                "document:12"
+              ],
+              "status": "contradicted"
+            },
+            {
+              "id": "document:2",
+              "expected": "2ca0a761359a0accf345d7dc8724a838",
+              "observed": "2ca0a761359a0accf345d7dc8724a838",
+              "known": true,
+              "source": "documents_document:id=2 -> originals/document-02.txt; MD5 from supplied DB",
+              "witness": [
+                "paperless",
+                "database",
+                "document:2"
+              ],
+              "status": "compatible"
+            },
+            {
+              "id": "document:3",
+              "expected": "8e3ca8921e5fecd61ee79d217d9e6105",
+              "observed": "8e3ca8921e5fecd61ee79d217d9e6105",
+              "known": true,
+              "source": "documents_document:id=3 -> originals/document-03.txt; MD5 from supplied DB",
+              "witness": [
+                "paperless",
+                "database",
+                "document:3"
+              ],
+              "status": "compatible"
+            },
+            {
+              "id": "document:4",
+              "expected": "e80e8a0127c6d1920e7817212b7ea7e7",
+              "observed": "e80e8a0127c6d1920e7817212b7ea7e7",
+              "known": true,
+              "source": "documents_document:id=4 -> originals/document-04.txt; MD5 from supplied DB",
+              "witness": [
+                "paperless",
+                "database",
+                "document:4"
+              ],
+              "status": "compatible"
+            },
+            {
+              "id": "document:5",
+              "expected": "5a13d32990aa013a8a6dee5ae8b03d69",
+              "observed": "5a13d32990aa013a8a6dee5ae8b03d69",
+              "known": true,
+              "source": "documents_document:id=5 -> originals/document-05.txt; MD5 from supplied DB",
+              "witness": [
+                "paperless",
+                "database",
+                "document:5"
+              ],
+              "status": "compatible"
+            },
+            {
+              "id": "document:6",
+              "expected": "cfef154f611fc357938e07f54b9a9813",
+              "observed": "cfef154f611fc357938e07f54b9a9813",
+              "known": true,
+              "source": "documents_document:id=6 -> originals/document-06.txt; MD5 from supplied DB",
+              "witness": [
+                "paperless",
+                "database",
+                "document:6"
+              ],
+              "status": "compatible"
+            },
+            {
+              "id": "document:7",
+              "expected": "35dc1d573610cb0332f590babbee7a19",
+              "observed": "35dc1d573610cb0332f590babbee7a19",
+              "known": true,
+              "source": "documents_document:id=7 -> originals/document-07.txt; MD5 from supplied DB",
+              "witness": [
+                "paperless",
+                "database",
+                "document:7"
+              ],
+              "status": "compatible"
+            },
+            {
+              "id": "document:8",
+              "expected": "557029a1902df74ea4db2282f43a97f8",
+              "observed": "557029a1902df74ea4db2282f43a97f8",
+              "known": true,
+              "source": "documents_document:id=8 -> originals/document-08.txt; MD5 from supplied DB",
+              "witness": [
+                "paperless",
+                "database",
+                "document:8"
+              ],
+              "status": "compatible"
+            },
+            {
+              "id": "document:9",
+              "expected": "7f72c756ea057a227a999e83988df3ab",
+              "observed": "7f72c756ea057a227a999e83988df3ab",
+              "known": true,
+              "source": "documents_document:id=9 -> originals/document-09.txt; MD5 from supplied DB",
+              "witness": [
+                "paperless",
+                "database",
+                "document:9"
+              ],
+              "status": "compatible"
+            }
+          ],
+          "failure_classes": {
+            "document:10": "missing",
+            "document:11": "byte-flipped",
+            "document:12": "truncated"
+          }
+        }
+      },
+      "native_graph_sha256": "f3310cea455f755e8a7aa627421daee2550b7152753648661dcbe2a459a1ac34",
+      "matching_copies": [
+        {
+          "document": "document:10",
+          "status": "candidate",
+          "message": "newest checksum-matching candidate",
+          "selected": {
+            "backup": "backups/2026-12-11",
+            "captured_at": "2026-12-11T00:00:00+00:00",
+            "path": "originals/document-10.txt",
+            "md5": "7710c8b94d3165c779686bdb910b0b35",
+            "sha256": "8a67e462a094d29522c80fba052a01b7e9674f97829e0f24ffed521cf4a63846",
+            "size_bytes": 52
+          },
+          "equally_new_candidates": [
+            {
+              "backup": "backups/2026-12-11",
+              "captured_at": "2026-12-11T00:00:00+00:00",
+              "path": "originals/document-10.txt",
+              "md5": "7710c8b94d3165c779686bdb910b0b35",
+              "sha256": "8a67e462a094d29522c80fba052a01b7e9674f97829e0f24ffed521cf4a63846",
+              "size_bytes": 52
+            }
+          ],
+          "comparison_basis": "supplied MD5 only; observed SHA-256 separates known differing candidates"
+        },
+        {
+          "document": "document:11",
+          "status": "candidate",
+          "message": "newest checksum-matching candidate",
+          "selected": {
+            "backup": "backups/2026-12-11",
+            "captured_at": "2026-12-11T00:00:00+00:00",
+            "path": "originals/document-11.txt",
+            "md5": "23b1ac575b8e0d49c47e444f4088738a",
+            "sha256": "8230c808c204bae17a6e29f1603e3179dbcd1cfe4a8b58c124d31df60338362b",
+            "size_bytes": 52
+          },
+          "equally_new_candidates": [
+            {
+              "backup": "backups/2026-12-11",
+              "captured_at": "2026-12-11T00:00:00+00:00",
+              "path": "originals/document-11.txt",
+              "md5": "23b1ac575b8e0d49c47e444f4088738a",
+              "sha256": "8230c808c204bae17a6e29f1603e3179dbcd1cfe4a8b58c124d31df60338362b",
+              "size_bytes": 52
+            }
+          ],
+          "comparison_basis": "supplied MD5 only; observed SHA-256 separates known differing candidates"
+        },
+        {
+          "document": "document:12",
+          "status": "candidate",
+          "message": "newest checksum-matching candidate",
+          "selected": {
+            "backup": "backups/2026-12-11",
+            "captured_at": "2026-12-11T00:00:00+00:00",
+            "path": "originals/document-12.txt",
+            "md5": "5543ec84be4a34b10e96b24316cadc40",
+            "sha256": "857b5c27a39c40a26c2ab7a9de98e7717fd5598c15c8726a62cba60cc5d2510f",
+            "size_bytes": 52
+          },
+          "equally_new_candidates": [
+            {
+              "backup": "backups/2026-12-11",
+              "captured_at": "2026-12-11T00:00:00+00:00",
+              "path": "originals/document-12.txt",
+              "md5": "5543ec84be4a34b10e96b24316cadc40",
+              "sha256": "857b5c27a39c40a26c2ab7a9de98e7717fd5598c15c8726a62cba60cc5d2510f",
+              "size_bytes": 52
+            }
+          ],
+          "comparison_basis": "supplied MD5 only; observed SHA-256 separates known differing candidates"
+        }
+      ]
+    }
+  },
+  {
     "id": "paperless_old_db_new_media",
     "label": "Paperless: mixed backup",
     "bundle": {

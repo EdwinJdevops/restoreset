@@ -2,15 +2,14 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import sys
-from importlib.resources import files
 from pathlib import Path
 
 from . import __version__
+from .demo import demo
 from .collector import MAX_FILE, scan
-from .core import build_store, graph_report
+from .core import graph_report
 from .report import html_report, render
 from .locate import locate, text_plan
 from .certificates import certify, verify_cert, verify_ledger
@@ -20,39 +19,20 @@ def inspect(store: Path, root: str) -> dict:
     if store.is_symlink() or not store.is_file() or store.stat().st_size > MAX_FILE:
         raise ValueError("supply a trusted regular Relate file of at most 64 MiB")
     report = graph_report(store, root)
-    report["scope"] = "declared graph comparisons only; inspect each source"
+    report["scope"] = "stored MD5 vs actual file, read-only"
     if not any(check["expected"] != "" for check in report["checks"]):
         raise ValueError("scope has no comparable requirement")
     return report
 
 
-def demo(output: Path) -> dict:
-    if output.exists():
-        raise FileExistsError("refusing to overwrite an evidence directory")
-    evidence = json.loads(files("restoreset_cli").joinpath("samples/paperless-conflict.json").read_text())
-    output.mkdir(parents=True, exist_ok=False)
-    store = output / "evidence.rl"
-    build_store(store, evidence["nodes"], [tuple(edge) for edge in evidence["edges"]])
-    report = inspect(store, "paperless")
-    evidence["limits"] = "Synthetic ORM-seeded Paperless v2.20.15 example. " + evidence["limits"]
-    evidence["native_graph_sha256"] = hashlib.sha256(store.read_bytes()).hexdigest()
-    evidence["native_reference"] = {"paperless": graph_report(store, "paperless")}
-    (output / "manifest.json").write_text(json.dumps(evidence, indent=2) + "\n")
-    (output / "findings.json").write_text(render(report, "paperless", "json"))
-    (output / "report.html").write_text(html_report(report, "paperless"))
-    sums = {name: hashlib.sha256((output / name).read_bytes()).hexdigest()
-            for name in ("evidence.rl", "manifest.json", "findings.json", "report.html")}
-    (output / "SHA256SUMS.json").write_text(json.dumps(sums, indent=2) + "\n")
-    return report
-
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="restoreset", description="Offline recovery-set evidence inspection. Developer preview; no recovery certification.")
+    parser = argparse.ArgumentParser(prog="restoreset", description="Offline recovery-set evidence inspection for Paperless-ngx backups.")
     parser.add_argument("--version", action="version", version=f"restoreset {__version__}")
     commands = parser.add_subparsers(dest="command", required=True)
-    sample = commands.add_parser("demo", help="create a portable synthetic conflict example and offline HTML report")
+    sample = commands.add_parser("demo", help="write 12 SQLite document rows, original files and evidence.rl")
     sample.add_argument("--output", required=True, type=Path, help="new directory; must not already exist")
-    scanner = commands.add_parser("scan-paperless", help="read a frozen supported SQLite backup and original files")
+    scanner = commands.add_parser("scan-paperless", help="read Paperless SQLite rows and original-file MD5 values")
     scanner.add_argument("--database", required=True, type=Path)
     scanner.add_argument("--originals", required=True, type=Path)
     scanner.add_argument("--output", required=True, type=Path, help="new evidence directory")
@@ -98,7 +78,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "demo":
             report = demo(args.output)
             print(render(report, "paperless", "text"), end="")
-            print(f"Synthetic example created: {args.output.resolve()}\nOpen report.html offline or import manifest.json in the workbench.")
+            print(f"12-document example created: {args.output.resolve()}\nOpen report.html or import manifest.json in the workbench.")
             return 0  # Successful example creation; the intentionally conflicting check is inspected separately.
         if args.command == "scan-paperless":
             report = scan(args.database, args.originals, args.output)

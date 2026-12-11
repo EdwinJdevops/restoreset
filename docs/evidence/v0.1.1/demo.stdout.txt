@@ -1,0 +1,79 @@
+RestoreSet | offline recovery evidence
+Scope: 12 checks, stored MD5 vs actual file, read-only.
+Result: CONFLICT
+12 documents | 9 match | 3 fail
+Failure classes: missing, byte-flipped, truncated
+
+CHECKS PASS  document:1
+  required: 12330b28163d0ee6e613197051889b68
+  observed: 12330b28163d0ee6e613197051889b68
+  source:   documents_document:id=1 -> originals/document-01.txt; MD5 from supplied DB
+  witness:  paperless / database / document:1
+
+CONFLICT  document:10
+  required: 7710c8b94d3165c779686bdb910b0b35
+  observed: absent
+  source:   documents_document:id=10 -> originals/document-10.txt; MD5 from supplied DB
+  witness:  paperless / database / document:10
+
+CONFLICT  document:11
+  required: 23b1ac575b8e0d49c47e444f4088738a
+  observed: b87acbda04f9a358e07c55fbfe88e0c2
+  source:   documents_document:id=11 -> originals/document-11.txt; MD5 from supplied DB
+  witness:  paperless / database / document:11
+
+CONFLICT  document:12
+  required: 5543ec84be4a34b10e96b24316cadc40
+  observed: 0f47c8ed46f8ebe4b14cfd9e43b06946
+  source:   documents_document:id=12 -> originals/document-12.txt; MD5 from supplied DB
+  witness:  paperless / database / document:12
+
+CHECKS PASS  document:2
+  required: 2ca0a761359a0accf345d7dc8724a838
+  observed: 2ca0a761359a0accf345d7dc8724a838
+  source:   documents_document:id=2 -> originals/document-02.txt; MD5 from supplied DB
+  witness:  paperless / database / document:2
+
+CHECKS PASS  document:3
+  required: 8e3ca8921e5fecd61ee79d217d9e6105
+  observed: 8e3ca8921e5fecd61ee79d217d9e6105
+  source:   documents_document:id=3 -> originals/document-03.txt; MD5 from supplied DB
+  witness:  paperless / database / document:3
+
+CHECKS PASS  document:4
+  required: e80e8a0127c6d1920e7817212b7ea7e7
+  observed: e80e8a0127c6d1920e7817212b7ea7e7
+  source:   documents_document:id=4 -> originals/document-04.txt; MD5 from supplied DB
+  witness:  paperless / database / document:4
+
+CHECKS PASS  document:5
+  required: 5a13d32990aa013a8a6dee5ae8b03d69
+  observed: 5a13d32990aa013a8a6dee5ae8b03d69
+  source:   documents_document:id=5 -> originals/document-05.txt; MD5 from supplied DB
+  witness:  paperless / database / document:5
+
+CHECKS PASS  document:6
+  required: cfef154f611fc357938e07f54b9a9813
+  observed: cfef154f611fc357938e07f54b9a9813
+  source:   documents_document:id=6 -> originals/document-06.txt; MD5 from supplied DB
+  witness:  paperless / database / document:6
+
+CHECKS PASS  document:7
+  required: 35dc1d573610cb0332f590babbee7a19
+  observed: 35dc1d573610cb0332f590babbee7a19
+  source:   documents_document:id=7 -> originals/document-07.txt; MD5 from supplied DB
+  witness:  paperless / database / document:7
+
+CHECKS PASS  document:8
+  required: 557029a1902df74ea4db2282f43a97f8
+  observed: 557029a1902df74ea4db2282f43a97f8
+  source:   documents_document:id=8 -> originals/document-08.txt; MD5 from supplied DB
+  witness:  paperless / database / document:8
+
+CHECKS PASS  document:9
+  required: 7f72c756ea057a227a999e83988df3ab
+  observed: 7f72c756ea057a227a999e83988df3ab
+  source:   documents_document:id=9 -> originals/document-09.txt; MD5 from supplied DB
+  witness:  paperless / database / document:9
+12-document example created: /tmp/restoreset-v011-demo
+Open report.html or import manifest.json in the workbench.

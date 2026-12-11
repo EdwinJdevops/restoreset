@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "restoreset-evidence"
-version = "0.1.0"
-description = "Offline inspection of declared recovery requirements and original-file evidence"
+version = "0.1.1"
+description = "Offline recovery-set evidence inspection for Paperless-ngx backups"
 readme = "README.md"
 requires-python = ">=3.12"
 license = "MIT"

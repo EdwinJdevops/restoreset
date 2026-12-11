@@ -1,4 +1,4 @@
-"""Bounded local file reads shared by collectors and recovery plans."""
+"""Size-limited local file reads shared by collectors and recovery plans."""
 import hashlib
 import os
 from pathlib import Path, PurePosixPath

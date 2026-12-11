@@ -1,4 +1,4 @@
-"""Read and cross-check a bounded persisted evidence bundle."""
+"""Read and cross-check a persisted evidence bundle."""
 import json
 from pathlib import Path
 
@@ -8,7 +8,7 @@ from .files import regular_hashes
 
 def read_json(path: Path, limit: int = 1024 * 1024) -> dict:
     if path.is_symlink() or not path.is_file() or path.stat().st_size > limit:
-        raise ValueError("expected a bounded regular JSON file")
+        raise ValueError("expected a regular JSON file within its byte limit")
     data = path.read_bytes()
     if len(data) > limit:
         raise ValueError("JSON exceeded its byte budget")

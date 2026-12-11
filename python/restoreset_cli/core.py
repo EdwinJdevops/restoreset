@@ -120,7 +120,7 @@ def build_store(store: Path, nodes: list[dict], edges: list[tuple[str, str]]) ->
         raise FileExistsError("refusing to overwrite a graph store")
     with relate.connect(str(store)) as db:
         for node in nodes:
-            db.execute("CREATE (:Artifact {id:$id, expected:$expected, observed:$observed, known:$known, source:$source})", node)
+            db.execute("CREATE (:Artifact {id:$id, expected:$expected, observed:$observed, known:$known, source:$source, failure_class:$failure_class})", {**node, "failure_class": node.get("failure_class", "")})
         for a, b in edges:
             db.execute("MATCH (a:Artifact {id:$a}), (b:Artifact {id:$b}) CREATE (a)-[:REQUIRES]->(b)", {"a": a, "b": b})
         db.execute("MATCH (r:Artifact {id:'bundle'}) SET r.import_complete = true, r.expected_nodes = $nodes, r.expected_edges = $edges",
@@ -141,11 +141,12 @@ def graph_report(store: Path, root: str = "bundle") -> dict:
         if root not in {node["id"] for node in nodes}:
             raise ValueError("unknown application scope")
         rows = [dict(row) for row in db.execute(REACHABLE, {"root": root})]
+        labels = {r["id"]: r["failure_class"] for r in db.execute("MATCH (a:Artifact) RETURN a.id AS id, a.failure_class AS failure_class") if r["failure_class"]}
     if not rows:
         raise ValueError("graph contains no reachable checks")
     states = {row["status"] for row in rows}
     status = "contradicted" if "contradicted" in states else "unknown" if "unknown" in states else "compatible"
-    return {"status": status, "scope": "declared schema and referenced file digests only", "checks": rows}
+    return {"status": status, "scope": "declared schema and referenced file digests only", "checks": rows, **({"failure_classes": labels} if labels else {})}
 
 
 def baseline_report(nodes: list[dict], edges: list[tuple[str, str]], root: str = "bundle") -> list[dict]:
@@ -161,7 +162,7 @@ def baseline_report(nodes: list[dict], edges: list[tuple[str, str]], root: str =
         if node_id != root:
             node = by_id[node_id]
             status = "unknown" if not node["known"] else "compatible" if node["expected"] == node["observed"] else "contradicted"
-            result.append({**node, "status": status, "witness": witness})
+            result.append({**{field:node[field] for field in ("id","expected","observed","known","source")}, "status": status, "witness": witness})
         for child in adjacency[node_id]:
             stack.append((child, witness + [child]))
     return sorted(result, key=lambda r: (r["id"], r["witness"]))

@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import shutil
 import tempfile
 
 from .evidence import read_evidence, read_json
@@ -14,11 +15,18 @@ NAMESPACE = "restoreset-evidence-v1"
 ARTIFACTS = ("evidence.rl", "manifest.json", "findings.json", "report.html", "SHA256SUMS.json")
 
 
+def require_ssh_keygen():
+    if shutil.which("ssh-keygen") is None:
+        raise ValueError("ssh-keygen is missing; install OpenSSH client (Debian/Ubuntu: sudo apt-get install openssh-client).")
+
+
 def canonical(value: dict) -> bytes:
     return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode() + b"\n"
 
 
 def execute(args: list[str], data: bytes) -> bytes:
+    if shutil.which("ssh-keygen") is None:
+        raise ValueError("ssh-keygen is missing; install OpenSSH client (Debian/Ubuntu: sudo apt-get install openssh-client).")
     result = subprocess.run(args, input=data, capture_output=True, timeout=30)
     if result.returncode:
         raise ValueError(f"ssh-keygen failed: {result.stderr.decode(errors='replace').strip()}")
@@ -60,6 +68,7 @@ def verify_signature(certificate: Path, allowed_signers: Path) -> dict:
 
 
 def certify(evidence: Path, key: Path, identity: str, allowed_signers: Path, output: Path, previous: Path | None = None) -> dict:
+    require_ssh_keygen()
     if output.exists() or output.is_symlink():
         raise FileExistsError("refusing to overwrite certificate")
     _, report, directory = read_evidence(evidence)
@@ -86,6 +95,7 @@ def certify(evidence: Path, key: Path, identity: str, allowed_signers: Path, out
 
 
 def verify_cert(certificate: Path, allowed_signers: Path, evidence: Path) -> dict:
+    require_ssh_keygen()
     payload = verify_signature(certificate, allowed_signers)
     _, report, directory = read_evidence(evidence)
     for name, expected in payload["artifacts"].items():
@@ -93,11 +103,11 @@ def verify_cert(certificate: Path, allowed_signers: Path, evidence: Path) -> dic
             raise ValueError(f"certificate artifact mismatch: {name}")
     if payload["result"] != report:
         raise ValueError("signed result differs from persisted graph result")
-    return {"verified": True, "certificate_sha256": regular_hashes(certificate)[1], "sequence": payload["sequence"],
-            "meaning": "allowed signer signed these evidence bytes and computed comparisons; no recovery guarantee"}
+    return {"verified": True, "certificate_sha256": regular_hashes(certificate)[1], "sequence": payload["sequence"]}
 
 
 def verify_ledger(certificates: list[Path], allowed_signers: Path, expected_head: str) -> dict:
+    require_ssh_keygen()
     if not 1 <= len(certificates) <= 256 or not re.fullmatch("[0-9a-f]{64}", expected_head):
         raise ValueError("supply 1–256 ordered certificates and a trusted SHA-256 head")
     previous = None
@@ -108,5 +118,4 @@ def verify_ledger(certificates: list[Path], allowed_signers: Path, expected_head
         previous = regular_hashes(certificate)[1]
     if previous != expected_head:
         raise ValueError("ledger head differs from trusted expected head (possible truncation)")
-    return {"verified": True, "certificates": len(certificates), "head_sha256": previous,
-            "meaning": "signature/hash chain matches this external head; no global append-only or completeness guarantee"}
+    return {"verified": True, "certificates": len(certificates), "head_sha256": previous}
