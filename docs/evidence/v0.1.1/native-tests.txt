@@ -10,6 +10,7 @@ test_matrix_and_readme_match_raw_commands (test_comparison.ComparisonTests.test_
 test_missing_known_flag_is_rejected_in_persisted_graph (test_multi_bundle.SharedDependencyExperiment.test_missing_known_flag_is_rejected_in_persisted_graph) ... ok
 test_shared_failure_and_counterfactual_against_application_reads (test_multi_bundle.SharedDependencyExperiment.test_shared_failure_and_counterfactual_against_application_reads) ... ok
 test_unknown_scope_is_rejected (test_multi_bundle.SharedDependencyExperiment.test_unknown_scope_is_rejected) ... ok
+test_replacement_requires_exact_initial_release_and_zero_downloads (test_publication.PublicationTests.test_replacement_requires_exact_initial_release_and_zero_downloads) ... ok
 test_absent_everywhere_prints_no_good_copy (test_release.ReleaseTests.test_absent_everywhere_prints_no_good_copy) ... ok
 test_dates_without_timezone_and_backup_symlink_are_rejected (test_release.ReleaseTests.test_dates_without_timezone_and_backup_symlink_are_rejected) ... ok
 test_flipped_original_skips_newer_bad_copy (test_release.ReleaseTests.test_flipped_original_skips_newer_bad_copy) ... ok
@@ -34,6 +35,6 @@ test_persisted_report_matches_bytes_and_does_not_modify_inputs (test_scan_paperl
 test_traversal_and_symlink_are_rejected (test_scan_paperless.PaperlessScannerTests.test_traversal_and_symlink_are_rejected) ... ok
 
 ----------------------------------------------------------------------
-Ran 34 tests in 0.705s
+Ran 35 tests in 0.712s
 
 OK
