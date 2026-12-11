@@ -1,5 +1,6 @@
 import {validateBundle} from './engine.mjs';
 import {readManifestFile} from './files.mjs';
+import {documentSummary} from './presentation.mjs';
 
 const $=id=>document.getElementById(id);
 const label={contradicted:'Conflict',unknown:'Unknown',compatible:'Checks pass'};
@@ -70,6 +71,8 @@ function load(next,fixtureId=null) {
     : ['SUPPLIED REQUIREMENTS / LOCAL ANALYSIS',String(bundle.title??'Inspect supplied evidence').slice(0,160),'Choose an application scope, then inspect its required value, observation and source. The witness lists the dependency IDs traversed by the Cypher query.'];
   $('story-label').textContent=story[0];$('story-title').textContent=story[1];$('story-summary').textContent=story[2];
 
+  const count=bundle.nodes.filter(n=>n.expected!=='').length;
+  $('story-scope').textContent=bundle.evidence_kind==='paperless-sqlite'?`Scope: ${count} original-file MD5 checks, read-only; thumbnails and application startup excluded.`:`Scope: ${count} stored-value checks, read-only; hypothetical changes preserve source evidence.`;
   activeApp=bundle.roots[0]; selectedNode=null;
   for(const button of $('scenarios').children) button.setAttribute('aria-pressed',String(button.dataset.id===fixtureId));
   analyze();
@@ -96,9 +99,7 @@ function render() {
   if(!selected) selected=[...checks].sort((a,b)=>rank(a.status)-rank(b.status)||a.id.localeCompare(b.id,undefined,{numeric:true}))[0];
   selectedNode=selected?.id;
   const choices=[...new Map(checks.map(check=>[check.id,check])).values()].sort((a,b)=>rank(a.status)-rank(b.status)||a.id.localeCompare(b.id,undefined,{numeric:true}));
-  const docs=choices.filter(c=>c.id.startsWith('document:'));
-  const matches=docs.filter(c=>c.status==='compatible').length;
-  $('document-summary').textContent=docs.length?`${docs.length} documents | ${matches} match | ${docs.length-matches} fail`:`${choices.length} requirements`;
+  $('document-summary').textContent=documentSummary(choices);
   $('requirement-choice').replaceChildren(...choices.map(check=>{
     const option=document.createElement('option');option.value=check.id;option.textContent=`${pretty(check.id)} · ${label[check.status]}`;return option;
   }));

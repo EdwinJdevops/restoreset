@@ -5,6 +5,7 @@
 | Native and browser graph execution | `relate-db==1.5.0`; `@relate/relate-wasm==1.5.0`; `pyproject.toml`, `package-lock.json` |
 | Independent application comparison | Unmodified Paperless-ngx v2.20.15, commit `05e48b23166df7c7afe6f329b460b0511a89496c`; `experiments/comparison/runs/v0.1.0/results.json` |
 | Byte/repository comparison | `sha256sum`; restic 0.18.1; captured version, init, backup and check outputs under `experiments/comparison/runs/v0.1.0/` |
+| Headless browser verification | `@playwright/test==1.66.0`; `scripts/browser-check.mjs`; 390px and 1280px Chromium layouts |
 | Evidence signatures | Installed OpenSSH `ssh-keygen -Y`; `certificates.py` and `native/test_release.py` |
 | Development assistance | ChatGPT/Codex assisted research, design, implementation, tests and documentation. The runtime uses Relate 1.5.0 and does not call a model API. |
 | License | Original code: `LICENSE`; dependency/application notices: `THIRD_PARTY_NOTICES.md` |
