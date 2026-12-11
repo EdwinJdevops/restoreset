@@ -75,7 +75,7 @@ head_sha=$(sha256sum cert-2.json | cut -d ' ' -f 1)
 
 ## Scope
 
-**Covered:** Paperless v2.20.15 SQLite active unencrypted originals with explicit filenames; MD5 references, SHA-256 inventory, orphan originals, read-only locate plans and signed evidence; 124 active rows, 4096 filename references, 256 files, 512 entries, depth 16, 64 MiB/file, 512 MiB total, 1–16 backup roots; Linux/Python 3.12/Relate 1.5.0; [implementation](python/restoreset_cli/inventory.py).
+**Covered:** Paperless v2.20.15 SQLite active unencrypted originals with explicit filenames; MD5 references, SHA-256 inventory, orphan originals, read-only locate plans and signed evidence; 124 active rows, 4096 filename references, 256 files, 512 entries, depth 16, 64 MiB/file, 512 MiB total, 1–16 backup roots; browser 1 MiB manifests, 128 nodes, 256 edges, 16 roots, 2048 traversal visits and a 15-second timeout; Linux/Python 3.12/Relate 1.5.0; [implementation](python/restoreset_cli/inventory.py).
 
 **Not covered:** thumbnails, archives, omitted recovery targets, application startup, atomic snapshots, hostile filesystems, automatic repairs, authenticated identity from MD5, production recovery guarantees, independent operator/adoption results or macOS/WSL support; signatures authenticate evidence bytes against supplied trust inputs; [missing-thumbnail output](experiments/comparison/runs/v0.1.0/missing_thumbnail/), [collision tests](experiments/reference_resolution/test_bounded_probe.py), [signing contracts](SECURITY.md).
 

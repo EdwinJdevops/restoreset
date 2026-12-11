@@ -1,0 +1,1 @@
+HEAD is now at 960e40f Fix installed scanner report hashing and exercise scan in fresh-clone acceptance

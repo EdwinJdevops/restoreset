@@ -1,0 +1,5 @@
+RestoreSet locate | read-only plan | repair_authorized=false
+document:10: /tmp/restoreset-install-ydme_sq4/evidence/backups/2026-12-11/originals/document-10.txt captured_at=2026-12-11T00:00:00+00:00 sha256=8a67e462a094d29522c80fba052a01b7e9674f97829e0f24ffed521cf4a63846
+document:11: /tmp/restoreset-install-ydme_sq4/evidence/backups/2026-12-11/originals/document-11.txt captured_at=2026-12-11T00:00:00+00:00 sha256=8230c808c204bae17a6e29f1603e3179dbcd1cfe4a8b58c124d31df60338362b
+document:12: /tmp/restoreset-install-ydme_sq4/evidence/backups/2026-12-11/originals/document-12.txt captured_at=2026-12-11T00:00:00+00:00 sha256=857b5c27a39c40a26c2ab7a9de98e7717fd5598c15c8726a62cba60cc5d2510f
+

@@ -1,0 +1,22 @@
+usage: restoreset [-h] [--version]
+                  {demo,scan-paperless,inspect,locate,certify,verify-cert,verify-ledger}
+                  ...
+
+Offline recovery-set evidence inspection for Paperless-ngx backups.
+
+positional arguments:
+  {demo,scan-paperless,inspect,locate,certify,verify-cert,verify-ledger}
+    demo                write 12 SQLite document rows, original files and
+                        evidence.rl
+    scan-paperless      read Paperless SQLite rows and original-file MD5
+                        values
+    inspect             query a persisted evidence store read-only
+    locate              print a read-only matching-copy plan
+    certify             sign evidence bytes and link a predecessor certificate
+    verify-cert         verify an allowed signature and bound evidence
+    verify-ledger       verify an ordered signature chain against a trusted
+                        head
+
+options:
+  -h, --help            show this help message and exit
+  --version             show program's version number and exit

@@ -1,0 +1,15 @@
+{
+  "url": "https://restoreset-workbench-edwin.shadyloom6.chatgpt.site/",
+  "site_source_commit": "141337c82d0c9ff009b642b9e596a667f1b85e05",
+  "ci_source_commit": "9df68ef1c6c28273d36caaa32fd8c9fb71a226b9",
+  "workflow_run_id": 48900756453,
+  "command": "node scripts/browser-check.mjs --url https://restoreset-workbench-edwin.shadyloom6.chatgpt.site/ --output /tmp/restoreset-live-browser",
+  "viewports": [
+    390,
+    1280
+  ],
+  "sha256": {
+    "workbench-1280.png": "954dd40366f83ec4fdfc2a0044137f30dc25508a626683db3e788704e773afb6",
+    "workbench-390.png": "963ff1f1fe6364a32a038b333b9a245213df494e95b45d5fcff443a2ee3e8161"
+  }
+}

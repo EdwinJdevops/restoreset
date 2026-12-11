@@ -1,0 +1,235 @@
+{
+  "commit": "960e40f80c04c1c26e504a5192c7449373bc086b",
+  "commands": [
+    {
+      "name": "clone",
+      "argv": [
+        "git",
+        "clone",
+        "--no-checkout",
+        "https://github.com/EdwinJdevops/restoreset.git",
+        "/tmp/restoreset-install-ydme_sq4/source"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "cwd": "/tmp/restoreset-install-ydme_sq4"
+    },
+    {
+      "name": "checkout",
+      "argv": [
+        "git",
+        "checkout",
+        "--detach",
+        "960e40f80c04c1c26e504a5192c7449373bc086b"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "cwd": "/tmp/restoreset-install-ydme_sq4/source"
+    },
+    {
+      "name": "commit",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "cwd": "/tmp/restoreset-install-ydme_sq4/source"
+    },
+    {
+      "name": "venv",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset-v011/.venv/bin/python",
+        "-m",
+        "venv",
+        "/tmp/restoreset-install-ydme_sq4/env"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "cwd": "/tmp/restoreset-install-ydme_sq4"
+    },
+    {
+      "name": "pip-install",
+      "argv": [
+        "/tmp/restoreset-install-ydme_sq4/env/bin/python",
+        "-m",
+        "pip",
+        "install",
+        "/tmp/restoreset-install-ydme_sq4/source"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "cwd": "/tmp/restoreset-install-ydme_sq4"
+    },
+    {
+      "name": "help",
+      "argv": [
+        "/tmp/restoreset-install-ydme_sq4/env/bin/restoreset",
+        "--help"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "cwd": "/tmp/restoreset-install-ydme_sq4"
+    },
+    {
+      "name": "demo",
+      "argv": [
+        "/tmp/restoreset-install-ydme_sq4/env/bin/restoreset",
+        "demo",
+        "--output",
+        "/tmp/restoreset-install-ydme_sq4/evidence"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "cwd": "/tmp/restoreset-install-ydme_sq4"
+    },
+    {
+      "name": "inspect",
+      "argv": [
+        "/tmp/restoreset-install-ydme_sq4/env/bin/restoreset",
+        "inspect",
+        "/tmp/restoreset-install-ydme_sq4/evidence/evidence.rl"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "cwd": "/tmp/restoreset-install-ydme_sq4"
+    },
+    {
+      "name": "scan",
+      "argv": [
+        "/tmp/restoreset-install-ydme_sq4/env/bin/restoreset",
+        "scan-paperless",
+        "--database",
+        "/tmp/restoreset-install-ydme_sq4/evidence/database.sqlite3",
+        "--originals",
+        "/tmp/restoreset-install-ydme_sq4/evidence/originals",
+        "--output",
+        "/tmp/restoreset-install-ydme_sq4/scanned"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "cwd": "/tmp/restoreset-install-ydme_sq4"
+    },
+    {
+      "name": "locate",
+      "argv": [
+        "/tmp/restoreset-install-ydme_sq4/env/bin/restoreset",
+        "locate",
+        "--evidence",
+        "/tmp/restoreset-install-ydme_sq4/evidence",
+        "--backups",
+        "/tmp/restoreset-install-ydme_sq4/evidence/backups/2026-12-11"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "cwd": "/tmp/restoreset-install-ydme_sq4"
+    },
+    {
+      "name": "keygen",
+      "argv": [
+        "ssh-keygen",
+        "-q",
+        "-t",
+        "ed25519",
+        "-N",
+        "",
+        "-f",
+        "/tmp/restoreset-install-ydme_sq4/key"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "cwd": "/tmp/restoreset-install-ydme_sq4"
+    },
+    {
+      "name": "certify-1",
+      "argv": [
+        "/tmp/restoreset-install-ydme_sq4/env/bin/restoreset",
+        "certify",
+        "--evidence",
+        "/tmp/restoreset-install-ydme_sq4/evidence",
+        "--key",
+        "/tmp/restoreset-install-ydme_sq4/key",
+        "--identity",
+        "operator",
+        "--allowed-signers",
+        "/tmp/restoreset-install-ydme_sq4/allowed_signers",
+        "--output",
+        "/tmp/restoreset-install-ydme_sq4/cert-1.json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "cwd": "/tmp/restoreset-install-ydme_sq4"
+    },
+    {
+      "name": "certify-2",
+      "argv": [
+        "/tmp/restoreset-install-ydme_sq4/env/bin/restoreset",
+        "certify",
+        "--evidence",
+        "/tmp/restoreset-install-ydme_sq4/evidence",
+        "--key",
+        "/tmp/restoreset-install-ydme_sq4/key",
+        "--identity",
+        "operator",
+        "--allowed-signers",
+        "/tmp/restoreset-install-ydme_sq4/allowed_signers",
+        "--output",
+        "/tmp/restoreset-install-ydme_sq4/cert-2.json",
+        "--previous",
+        "/tmp/restoreset-install-ydme_sq4/cert-1.json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "cwd": "/tmp/restoreset-install-ydme_sq4"
+    },
+    {
+      "name": "verify-cert",
+      "argv": [
+        "/tmp/restoreset-install-ydme_sq4/env/bin/restoreset",
+        "verify-cert",
+        "/tmp/restoreset-install-ydme_sq4/cert-2.json",
+        "--evidence",
+        "/tmp/restoreset-install-ydme_sq4/evidence",
+        "--allowed-signers",
+        "/tmp/restoreset-install-ydme_sq4/allowed_signers"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "cwd": "/tmp/restoreset-install-ydme_sq4"
+    },
+    {
+      "name": "verify-ledger",
+      "argv": [
+        "/tmp/restoreset-install-ydme_sq4/env/bin/restoreset",
+        "verify-ledger",
+        "/tmp/restoreset-install-ydme_sq4/cert-1.json",
+        "/tmp/restoreset-install-ydme_sq4/cert-2.json",
+        "--allowed-signers",
+        "/tmp/restoreset-install-ydme_sq4/allowed_signers",
+        "--expected-head",
+        "7ea5a0fd8ae05de0f90542bf5b0032560459aa51ce4648e0b3dc0e004973ae21"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "cwd": "/tmp/restoreset-install-ydme_sq4"
+    },
+    {
+      "name": "tamper-rejected",
+      "argv": [
+        "/tmp/restoreset-install-ydme_sq4/env/bin/restoreset",
+        "verify-ledger",
+        "/tmp/restoreset-install-ydme_sq4/cert-1.json",
+        "/tmp/restoreset-install-ydme_sq4/cert-2.json",
+        "--allowed-signers",
+        "/tmp/restoreset-install-ydme_sq4/allowed_signers",
+        "--expected-head",
+        "7ea5a0fd8ae05de0f90542bf5b0032560459aa51ce4648e0b3dc0e004973ae21"
+      ],
+      "exit_code": 2,
+      "expected_exit": 2,
+      "cwd": "/tmp/restoreset-install-ydme_sq4"
+    }
+  ],
+  "private_keys_retained": false
+}
