@@ -93,6 +93,7 @@ CI builds a wheel, installs it, retains it as an Actions artifact for 14 days af
 
 ## Evidence and limits
 
+- [Current validation decisions and operator comparison](docs/GATES_2026-12-11.md)
 - [Contest scope and rubric audit](docs/RUBRIC_AUDIT.md)
 - [External critique: every claim, sources and new experiments](docs/GEMINI_REVIEW_2026-12-10.md)
 - [Exact queries and semantics](docs/QUERIES.md)

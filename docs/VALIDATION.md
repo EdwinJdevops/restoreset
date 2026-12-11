@@ -1,3 +1,9 @@
+# Latest gate update — 11 December 2026
+
+See [the current decision record](GATES_2026-12-11.md): 19 bounded-reconciliation tests passed without skips and seven archived cases replayed. A local operator comparison kit and recorder are prepared; automated recorder checks are explicitly not human usefulness evidence. The supported CLI and workbench remain unchanged. Production readiness and the unfamiliar-operator gate remain open.
+
+---
+
 # Case-first presentation and critique gate — 10 December 2026
 
 The latest pass reduces the introductory space, begins with the actual captured rename/reference mismatch, collapses the additional case library and keeps source inspection beside the graph. A visible measured-result note distinguishes reference consistency from an independently known recovery goal. Desktop Chromium verification passed for the mixed-backup result, what-if/original separation, reset, collapsed case switcher, matching-case story and requirement selection. The final collapsed layout measured 1348 CSS pixels for both viewport and document width, with graph top at document coordinate 655. No real mobile or preference/time-saving result is inferred.

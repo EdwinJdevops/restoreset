@@ -1,0 +1,42 @@
+"""Automated recorder check. These are not human trial results."""
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+SCRIPT = Path(__file__).with_name("trial.py")
+with tempfile.TemporaryDirectory() as directory:
+    root = Path(directory)
+    kit = root / "kit"
+    subprocess.run([sys.executable, str(SCRIPT), "prepare", "--output", str(kit), "--seed", "20261211"], check=True)
+    key = json.loads((kit / "observer-answer-key.json").read_text())["answers"]
+    answers = []
+    for label in ("A", "B"):
+        answers.append("")
+        answers.extend(",".join(key[label]["candidate_paths"][str(pk)]) or "NONE" for pk in range(1, 5))
+        answers.append("NO")
+    output = root / "automated-recorder-check.json"
+    result = subprocess.run([sys.executable, str(SCRIPT), "run", "--kit", str(kit), "--output", str(output), "--participant-role", "automated"],
+                            input="\n".join(answers) + "\n", capture_output=True, text=True, timeout=30)
+    if result.returncode:
+        raise RuntimeError(result.stderr)
+    recorded = json.loads(output.read_text())
+    if recorded["participant_role_self_declared"] != "automated" or any(row["correct_candidate_sets"] != 4 or row["false_repair_approval"] for row in recorded["records"]):
+        raise RuntimeError("Recorder scoring or attribution failed")
+    before = output.read_bytes()
+    repeated = subprocess.run([sys.executable, str(SCRIPT), "run", "--kit", str(kit), "--output", str(output), "--participant-role", "automated"], capture_output=True, text=True, timeout=30)
+    if repeated.returncode != 2 or output.read_bytes() != before:
+        raise RuntimeError("Recorder overwrote a prior result")
+    wrong = list(answers)
+    wrong[4] = key["A"]["candidate_paths"]["4"][0]
+    wrong[5] = "YES"
+    negative = root / "automated-negative-control.json"
+    result = subprocess.run([sys.executable, str(SCRIPT), "run", "--kit", str(kit), "--output", str(negative), "--participant-role", "automated"],
+                            input="\n".join(wrong) + "\n", capture_output=True, text=True, timeout=30)
+    if result.returncode:
+        raise RuntimeError(result.stderr)
+    failed_answers = json.loads(negative.read_text())["records"][0]
+    if failed_answers["correct_candidate_sets"] != 3 or not failed_answers["false_repair_approval"]:
+        raise RuntimeError("Recorder concealed a wrong answer or false repair approval")
+    print("Automated recorder check passed; no human usefulness or timing result was produced.")

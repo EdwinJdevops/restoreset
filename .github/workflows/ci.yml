@@ -33,8 +33,19 @@ jobs:
         run: python scripts/cli_smoke.py
       - name: Check selective-undo counterexamples
         run: python experiments/rollback_gate/run_gate.py --output /tmp/restoreset-rollback-gate
-      - name: Replay offline reference-reconciliation probe
-        run: python experiments/reference_resolution/run_probe.py --archive experiments/paperless_gate/runs/2026-12-07/raw-evidence.zip --output /tmp/restoreset-reference-probe.json
+      - name: Validate bounded reconciliation and replay captured cases
+        run: python experiments/reference_resolution/run_boundary_gate.py --archive experiments/paperless_gate/runs/2026-12-07/raw-evidence.zip --output /tmp/restoreset-reference-boundaries
+      - name: Verify operator recorder without claiming human results
+        run: python experiments/operator_trial/smoke.py
+      - name: Prepare synthetic operator kit
+        run: python experiments/operator_trial/trial.py prepare --output /tmp/restoreset-operator-kit --seed 20261211
+      - name: Downloadable synthetic operator kit
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: restoreset-operator-kit
+          path: /tmp/restoreset-operator-kit/
+          if-no-files-found: error
+          retention-days: 14
       - name: Downloadable preview wheel
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
