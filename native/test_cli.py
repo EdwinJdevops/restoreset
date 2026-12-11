@@ -109,3 +109,5 @@ class Release111Tests(unittest.TestCase):
         report={'status':'compatible','checks':[{'id':'sha256','expected':'a'*64,'observed':'a'*64,'known':True,'status':'compatible','source':'snapshot.sqlite','witness':['bundle','sha256']}]}
         self.assertIn('stored requirements vs observations',text_report(report,'bundle'))
         self.assertNotIn('stored MD5',text_report(report,'bundle'))
+        from restoreset_cli.report import render
+        self.assertNotIn('stored MD5',render(report,'bundle','json'))

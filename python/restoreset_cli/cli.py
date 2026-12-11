@@ -20,7 +20,6 @@ def inspect(store: Path, root: str) -> dict:
     if store.is_symlink() or not store.is_file() or store.stat().st_size > MAX_FILE:
         raise ValueError("supply a trusted regular Relate file of at most 64 MiB")
     report = graph_report(store, root)
-    report["scope"] = "stored MD5 vs actual file, read-only"
     if not any(check["expected"] != "" for check in report["checks"]):
         raise ValueError("scope has no comparable requirement")
     return report

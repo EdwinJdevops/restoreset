@@ -6,7 +6,6 @@ import json
 import re
 
 LABELS = {"compatible": "CHECKS PASS", "contradicted": "CONFLICT", "unknown": "UNKNOWN"}
-LIMITS = "stored MD5 vs actual file, read-only"
 
 
 def comparison_scope(report):
@@ -59,5 +58,5 @@ def html_report(report: dict, root: str) -> str:
 
 def render(report: dict, root: str, format: str) -> str:
     if format == "json":
-        return json.dumps({"format": "restoreset-inspection-v1", "root": root, **report, "limits": LIMITS}, indent=2) + "\n"
+        return json.dumps({"format": "restoreset-inspection-v1", "root": root, **report, "scope": comparison_scope(report)}, indent=2) + "\n"
     return html_report(report, root) if format == "html" else text_report(report, root)
