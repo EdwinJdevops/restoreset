@@ -89,7 +89,10 @@ def prepare(output: Path, seed: int) -> dict:
 def record(kit: Path, output: Path, role: str) -> dict:
     if output.exists() or output.is_symlink():
         raise FileExistsError("refusing to overwrite trial output")
-    tasks = json.loads((kit / "tasks.json").read_text())["tasks"]
+    kit_metadata = json.loads((kit / "tasks.json").read_text())
+    if kit_metadata.get("product_workflow") != "scan-paperless -> locate":
+        raise ValueError("prepare a current product-workflow kit; legacy research kits cannot be attributed to the CLI")
+    tasks = kit_metadata["tasks"]
     records = []
     for task in tasks:
         label = task["label"]

@@ -112,8 +112,8 @@
   ],
   "changed_runtime_sha256": {
     "experiments/operator_trial/README.md": "8433b9042a107e7710e28070a95505bf1b174201e27c7ac18a3fb35395ee18cc",
-    "experiments/operator_trial/smoke.py": "2394d791a99155cc7212321270533725b0a454000cdf7b5b92e1d6e3969c6493",
-    "experiments/operator_trial/trial.py": "f36ada5364dfe7bad6c84c7cdaf1baaab491108f43e59fab435d145fe0baf98d",
+    "experiments/operator_trial/smoke.py": "e64f45aed128cf67f50f51fba4d3f809f5647492cdb88e27957183274bb91c9f",
+    "experiments/operator_trial/trial.py": "f4e251706328d5ff0cd23977ac7f9f605e05d1b5c92f0df9b17158f33b3b803e",
     "native/test_scan_paperless.py": "de890c975867a3630b54b6778bca28ff713cb878a7654cdb224570c1565f0483",
     "python/restoreset_cli/certificates.py": "0d117957feabcc8d955bcf4e7177a23ec762dea43229d5afb37c3075946b23ed",
     "python/restoreset_cli/cli.py": "3282afce15d6f39a986c5dfe86e2ff011a7556d18a97e39fda0022732fe4bf23",

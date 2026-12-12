@@ -47,4 +47,10 @@ with tempfile.TemporaryDirectory() as directory:
     failed_answers = json.loads(negative.read_text())["records"][0]
     if failed_answers["correct_candidate_sets"] != 3 or not failed_answers["false_repair_approval"]:
         raise RuntimeError("Recorder concealed a wrong answer or false repair approval")
+    metadata=json.loads((kit/'tasks.json').read_text());metadata.pop('product_workflow')
+    (kit/'tasks.json').write_text(json.dumps(metadata))
+    legacy=root/'legacy-result.json'
+    stopped=subprocess.run([sys.executable,str(SCRIPT),'run','--kit',str(kit),'--output',str(legacy),'--participant-role','automated'],input='',capture_output=True,text=True,timeout=30)
+    if stopped.returncode!=2 or legacy.exists():
+        raise RuntimeError('Recorder attributed a legacy research kit to the product workflow')
     print("Automated recorder check passed; no human usefulness or timing result was produced.")
