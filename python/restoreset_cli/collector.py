@@ -9,7 +9,7 @@ from pathlib import Path
 
 from .core import build_store, graph_report
 from .files import checked_path, regular_hashes
-from .inventory import Limits, reconcile
+from .inventory import profile_limits, reconcile
 
 MAX_FILE = 64 * 1024 * 1024
 MAX_TOTAL = 512 * 1024 * 1024
@@ -21,8 +21,8 @@ LIMITS = ("Active unencrypted documents with explicit filenames only; original-f
 
 
 
-def collect(database: Path, originals: Path) -> dict:
-    report = reconcile(database, originals)
+def collect(database: Path, originals: Path, profile: str = "standard") -> dict:
+    report = reconcile(database, originals, profile_limits(profile))
     nodes = [dict(id="bundle", expected="", observed="", known=True, source="supplied frozen recovery artifacts"),
              dict(id=ROOT, expected="", observed="", known=True, source="Paperless original-file scope"),
              dict(id="database", expected="", observed="", known=True,
@@ -39,26 +39,33 @@ def collect(database: Path, originals: Path) -> dict:
         captured[f"originals/{name}"] = value["sha256"]
     return {"schema_version": 1, "title": "Paperless original-file evidence", "evidence_kind": "paperless-sqlite",
             "roots": [ROOT], "nodes": nodes, "edges": edges, "captured_artifacts": captured, "limits": LIMITS,
-            "orphan_inventory": report["orphan_inventory"], "inventory_limits": report["limits"]}
+            "orphan_inventory": report["orphan_inventory"], "inventory_limits": report["limits"], "evidence_profile": profile}
 
 
-def scan(database: Path, originals: Path, output: Path) -> dict:
+def write_evidence(evidence: dict, output: Path) -> dict:
     if output.exists():
         raise FileExistsError("refusing to overwrite an evidence directory")
-    evidence = collect(database, originals)
     output.mkdir(parents=True, exist_ok=False)
     store = output / "evidence.rl"
     build_store(store, evidence["nodes"], [tuple(e) for e in evidence["edges"]])
     report = graph_report(store, ROOT)
-    report["scope"] = "active original-file digests; orphan originals reported separately"
-    report["orphan_inventory"] = evidence["orphan_inventory"]
+    report["scope"] = ("active original-file digests; orphan originals reported separately" if "orphan_inventory" in evidence
+                       else "exported original-file MD5 agreement; orphan inventory not classified")
+    if "orphan_inventory" in evidence:
+        report["orphan_inventory"] = evidence["orphan_inventory"]
     evidence["native_reference"] = {ROOT: graph_report(store, ROOT)}
     evidence["native_graph_sha256"] = regular_hashes(store)[1]
-    for name, data in (("manifest.json", evidence), ("findings.json", {**report, "limits": LIMITS})):
+    for name, data in (("manifest.json", evidence), ("findings.json", {**report, "limits": evidence["limits"]})):
         (output / name).write_text(json.dumps(data, indent=2) + "\n")
     digests = {name: regular_hashes(output / name)[1] for name in ("evidence.rl", "manifest.json", "findings.json")}
     (output / "SHA256SUMS.json").write_text(json.dumps(digests, indent=2) + "\n")
     return report
+
+
+def scan(database: Path, originals: Path, output: Path, profile: str = "standard") -> dict:
+    if output.exists() or output.is_symlink():
+        raise FileExistsError("refusing to overwrite an evidence directory")
+    return write_evidence(collect(database, originals, profile), output)
 
 
 def main() -> int:

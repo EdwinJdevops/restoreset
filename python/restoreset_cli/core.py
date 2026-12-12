@@ -86,6 +86,8 @@ def read_model(directory: Path, inventory: bool = True) -> tuple[list[dict], lis
 
 
 def validate_model(nodes: list[dict], edges: list[tuple[str, str]]) -> None:
+    if len(nodes) > 1028 or len(edges) > 2048:
+        raise ValueError("native graph exceeds 1028 nodes or 2048 edges")
     for node in nodes:
         if type(node.get("known")) is not bool:
             raise ValueError("known must be an explicit boolean")
@@ -103,7 +105,12 @@ def validate_model(nodes: list[dict], edges: list[tuple[str, str]]) -> None:
             raise ValueError("dangling dependency")
         adjacency[a].append(b)
     reached = set()
+    visits = 0
     def visit(node_id: str, ancestors: frozenset[str], depth: int) -> None:
+        nonlocal visits
+        visits += 1
+        if visits > 20000:
+            raise ValueError("native graph traversal exceeds 20000 visits")
         if node_id in ancestors or depth > 16:
             raise ValueError("cycles and paths beyond 16 edges are unsupported")
         reached.add(node_id)
@@ -119,10 +126,9 @@ def build_store(store: Path, nodes: list[dict], edges: list[tuple[str, str]]) ->
     if store.exists():
         raise FileExistsError("refusing to overwrite a graph store")
     with relate.connect(str(store)) as db:
-        for node in nodes:
-            db.execute("CREATE (:Artifact {id:$id, expected:$expected, observed:$observed, known:$known, source:$source, failure_class:$failure_class})", {**node, "failure_class": node.get("failure_class", "")})
-        for a, b in edges:
-            db.execute("MATCH (a:Artifact {id:$a}), (b:Artifact {id:$b}) CREATE (a)-[:REQUIRES]->(b)", {"a": a, "b": b})
+        values = [{**node, "failure_class": node.get("failure_class", "")} for node in nodes]
+        db.execute("UNWIND $nodes AS n CREATE (:Artifact {id:n.id, expected:n.expected, observed:n.observed, known:n.known, source:n.source, failure_class:n.failure_class})", {"nodes": values})
+        db.execute("UNWIND $edges AS e MATCH (a:Artifact {id:e[0]}), (b:Artifact {id:e[1]}) CREATE (a)-[:REQUIRES]->(b)", {"edges": [list(edge) for edge in edges]})
         db.execute("MATCH (r:Artifact {id:'bundle'}) SET r.import_complete = true, r.expected_nodes = $nodes, r.expected_edges = $edges",
                    {"nodes": len(nodes), "edges": len(edges)})
 

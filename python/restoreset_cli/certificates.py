@@ -8,7 +8,7 @@ import subprocess
 import shutil
 import tempfile
 
-from .evidence import read_evidence, read_json
+from .evidence import MAX_EVIDENCE_JSON, read_evidence, read_json
 from .files import regular_hashes
 
 NAMESPACE = "restoreset-evidence-v1"
@@ -53,7 +53,7 @@ def validate_payload(value: dict) -> None:
 
 
 def verify_signature(certificate: Path, allowed_signers: Path) -> dict:
-    value = read_json(certificate)
+    value = read_json(certificate, MAX_EVIDENCE_JSON)
     if set(value) != {"payload", "signature"} or not isinstance(value["payload"], dict):
         raise ValueError("invalid certificate envelope")
     payload = value["payload"]
