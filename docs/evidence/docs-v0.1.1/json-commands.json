@@ -1,0 +1,27 @@
+[
+  {
+    "argv": [
+      "/workspace/scratch/1e6ae47c5616/restoreset-docs-v011/.venv/bin/restoreset",
+      "inspect",
+      "evidence/evidence.rl",
+      "--format",
+      "json"
+    ],
+    "exit_code": 1,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/workspace/scratch/1e6ae47c5616/restoreset-docs-v011/.venv/bin/restoreset",
+      "locate",
+      "--evidence",
+      "evidence",
+      "--backups",
+      "evidence/backups/2026-12-11",
+      "--format",
+      "json"
+    ],
+    "exit_code": 0,
+    "stderr": ""
+  }
+]
