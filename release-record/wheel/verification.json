@@ -1,0 +1,47 @@
+{
+  "url": "https://github.com/EdwinJdevops/restoreset/releases/download/v0.1.1/restoreset_evidence-0.1.1-py3-none-any.whl",
+  "sha256": "3fa3b416e92c4e6ccecf887bd9218e5245fc067267c094f26855ca42b7101411",
+  "size": 28745,
+  "commit": "07ea5d3eee4deded2fd271818073a649ac7ac8e0",
+  "commands": [
+    {
+      "name": "venv",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "venv",
+        "/workspace/scratch/1e6ae47c5616/restoreset-release-verification/env"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "install-wheel",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset-release-verification/env/bin/python",
+        "-m",
+        "pip",
+        "install",
+        "/workspace/scratch/1e6ae47c5616/restoreset-release-verification/restoreset_evidence-0.1.1-py3-none-any.whl"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "installed-cli-smoke",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset-release-verification/env/bin/python",
+        "scripts/cli_smoke.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "installed-release-smoke",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset-release-verification/env/bin/python",
+        "scripts/release_smoke.py",
+        "--output",
+        "/workspace/scratch/1e6ae47c5616/restoreset-release-verification/commands"
+      ],
+      "exit_code": 0
+    }
+  ]
+}

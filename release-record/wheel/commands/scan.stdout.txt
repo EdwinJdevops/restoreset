@@ -1,0 +1,14 @@
+RestoreSet | offline recovery evidence
+Scope: 1 checks, stored MD5 vs actual file, read-only.
+Result: CONFLICT
+1 documents | 0 match | 1 fail
+
+CONFLICT  document:1
+  required: 626322354dddea60689a1f87a79bbe24
+  observed: absent
+  source:   documents_document:id=1 -> originals/missing.txt; MD5 from supplied DB
+  witness:  paperless / database / document:1
+
+Unreferenced originals: 1
+  unreferenced.txt  sha256=7c09f8f21b47382f92c6c1260f0e6f04f8ea992692fa4eaa29afa8221b268abd
+Evidence written: /tmp/restoreset-release-v38hrtl3/evidence

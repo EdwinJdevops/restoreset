@@ -1,0 +1,33 @@
+{
+  "format": "restoreset-inspection-v1",
+  "root": "paperless",
+  "status": "contradicted",
+  "scope": "Scope: 1 checks, stored MD5 vs actual file, read-only.",
+  "checks": [
+    {
+      "id": "database",
+      "expected": "",
+      "observed": "",
+      "known": true,
+      "source": "documents_document metadata; schema compatibility is not checked",
+      "witness": [
+        "paperless",
+        "database"
+      ],
+      "status": "compatible"
+    },
+    {
+      "id": "document:1",
+      "expected": "626322354dddea60689a1f87a79bbe24",
+      "observed": "absent",
+      "known": true,
+      "source": "documents_document:id=1 -> originals/missing.txt; MD5 from supplied DB",
+      "witness": [
+        "paperless",
+        "database",
+        "document:1"
+      ],
+      "status": "contradicted"
+    }
+  ]
+}

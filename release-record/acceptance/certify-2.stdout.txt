@@ -1,0 +1,5 @@
+{
+  "certificate_sha256": "581fa48cc96b139b54ad9cc654a5b709acfc602fc2feff98a9b6c870ea980da2",
+  "sequence": 2,
+  "result": "contradicted"
+}

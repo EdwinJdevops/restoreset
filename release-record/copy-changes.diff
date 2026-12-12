@@ -1,0 +1,2030 @@
+diff --git a/README.md b/README.md
+index 62d39f9..4f5c861 100644
+--- a/README.md
++++ b/README.md
+@@ -1,47 +1,45 @@
+-# RestoreSet v0.1.0
++# RestoreSet v0.1.1
+ 
+-[![Evidence checks](https://github.com/EdwinJdevops/restoreset/actions/workflows/ci.yml/badge.svg)](https://github.com/EdwinJdevops/restoreset/actions/workflows/ci.yml)
++**A consistent old backup recovered 1 of 2 newer originals.** [Application result](experiments/paperless_gate/runs/2026-12-07/results.json).
+ 
+-**`invoice-a.txt` was renamed; `db-old.sqlite3` still references its old path.**
++`old_db_new_media` passed its component SHA-256 checks while its database reference failed; `scan-paperless` identifies the document and its dependency witness. [Raw comparison](experiments/comparison/runs/v0.1.0/old_db_new_media/).
+ 
+-In `old_db_new_media`, every supplied component matches `component-SHA256SUMS`, yet RestoreSet prints `CONFLICT`: the database reference and supplied originals disagree. [Raw commands and outputs](experiments/comparison/runs/v0.1.0/old_db_new_media/).
++The 12-document `demo` writes nine matching originals, one missing original, one bit flip and one truncation; `inspect` exits `1`:
+ 
+-`scan-paperless` writes that relationship into `evidence.rl`; `locate` prints the newest checksum-matching backup candidate; `certify` signs the evidence and links the previous certificate's SHA-256. [11 installed command captures](docs/evidence/v0.1.0-release/commands.json) · [live workbench](https://restoreset-workbench-edwin.shadyloom6.chatgpt.site/).
++```text
++Scope: 12 checks, stored MD5 vs actual file, read-only.
++Result: CONFLICT
++12 documents | 9 match | 3 fail
++Failure classes: missing, byte-flipped, truncated
++```
+ 
+-![workbench.jpg: document 1, expected original path, observed absent, and the Relate dependency witness](docs/assets/workbench.jpg)
++[Explore the live workbench](https://restoreset-workbench-edwin.shadyloom6.chatgpt.site/) · [Full terminal output](docs/evidence/v0.1.1/inspect.stdout.txt)
+ 
+-`workbench.jpg` captures `documents_document:id=1`, `originals/invoice-a.txt`, and `observed: absent`; [capture record](docs/assets/workbench.capture.json).
++![12-document workbench at 1280px](docs/assets/workbench-1280.png)
+ 
+-## Run v0.1.0
++[![Evidence checks](https://github.com/EdwinJdevops/restoreset/actions/workflows/ci.yml/badge.svg)](https://github.com/EdwinJdevops/restoreset/actions/workflows/ci.yml)
++
++## Run the 12-document example
+ 
+ ```sh
+-git clone https://github.com/EdwinJdevops/restoreset.git
+-cd restoreset
+ python3 -m venv .venv
+-.venv/bin/python -m pip install .
++.venv/bin/python -m pip install https://github.com/EdwinJdevops/restoreset/releases/download/v0.1.1/restoreset_evidence-0.1.1-py3-none-any.whl
+ .venv/bin/restoreset demo --output evidence
+-.venv/bin/restoreset inspect evidence/evidence.rl --format json
++.venv/bin/restoreset inspect evidence/evidence.rl
++.venv/bin/restoreset locate --evidence evidence --backups evidence/backups/2026-12-11
+ ```
+ 
+-`demo` exits `0` after creating `evidence.rl`, `manifest.json`, `findings.json`, `report.html`, and `SHA256SUMS.json`; the intentionally conflicting `inspect` exits `1`. [Installed CLI checks](scripts/cli_smoke.py).
+-
+-## One missing reference, one orphan original
++`demo.py` generates the SQLite rows and actual files used by `data/sample.json`; `scripts/generate_demo_sample.py --check` compares their nodes, edges, MD5/SHA-256 inventory and matching-copy records.
+ 
+-`scripts/release_smoke.py` generates synthetic SQLite/originals, runs the installed commands, and retains reproducible evidence with the test private key discarded:
++`locate` indexes supplied originals by MD5 and SHA-256, chooses the latest supplied `backup.json:captured_at` with matching bytes, and prints the copy path; `native/test_release.py` covers missing, flipped and absent-everywhere inputs without writes.
+ 
+-```sh
+-.venv/bin/python scripts/release_smoke.py --output demo-v0.1.0
+-.venv/bin/restoreset locate --evidence demo-v0.1.0/fixtures/evidence --backups demo-v0.1.0/fixtures/backup
+-.venv/bin/restoreset verify-cert demo-v0.1.0/fixtures/cert-2.json --evidence demo-v0.1.0/fixtures/evidence --allowed-signers demo-v0.1.0/fixtures/allowed_signers
+-```
++## Why
+ 
+-`scan.stdout.txt` reports `document:1`, `observed: absent`, and `Unreferenced originals: 1`; `locate.stdout.txt` selects `backup/originals/good.txt`. [Captured scan](docs/evidence/v0.1.0-release/scan.stdout.txt) · [captured locate plan](docs/evidence/v0.1.0-release/locate.stdout.txt).
+-
+-`locate-absent.stdout.txt` prints `no good copy found`; `native/test_release.py` covers missing originals, flipped bytes, absent-everywhere, timestamp handling, MD5 ambiguity, and unchanged input bytes.
++The seven-case Paperless experiment recovered only 1 of 2 newer originals from a coherent old backup, despite passing its original-file consistency checks. In `old_db_new_media`, component checksums passed while `documents_document` still referenced the renamed original's old path. RestoreSet puts that reference, the actual digest, its Relate witness and any supplied matching-copy evidence together; the 12-document sample is generated by `demo.py`.
+ 
+ ## Eight cases, four commands
+ 
+-`experiments/comparison/run.py` runs the 7 captured recovery combinations plus `orphan_original`; `scripts/generate_readme.py` derives every cell below from raw command records, checker output and `restoreset-findings.json`.
++The table is generated from `experiments/comparison/runs/v0.1.0/` command records and stdout/stderr; every row retains the original capture version.
+ 
+ <!-- comparison:start -->
+ | Case | RestoreSet referenced originals | Orphan originals | Paperless exit / errors / warnings | sha256sum -c exit | restic check --read-data exit |
+@@ -56,47 +54,43 @@ python3 -m venv .venv
+ | orphan_original | compatible / 0 | 1 | 0 / 0 / 1 | 0 | 0 |
+ <!-- comparison:end -->
+ 
+-`Paperless exit / errors / warnings` counts `[ERROR]` and `[WARNING]` log lines: its `document_sanity_checker` returned `0` even when it logged an error. [Paperless corruption output](experiments/comparison/runs/v0.1.0/corrupt_original/paperless.stderr.txt).
++`missing_thumbnail` is a miss: RestoreSet passes referenced originals, Paperless logs `1` error and `sha256sum -c` exits `1`; [raw outputs](experiments/comparison/runs/v0.1.0/missing_thumbnail/).
+ 
+-`missing_thumbnail` is a RestoreSet loss: referenced originals pass, Paperless logs `1` error, and `sha256sum -c` exits `1`. [All raw outputs and input hashes](experiments/comparison/runs/v0.1.0/) · [comparison setup](experiments/comparison/README.md).
++Paperless's `document_sanity_checker` exits `0` even when logging errors; the middle column counts `[ERROR]` and `[WARNING]` log lines. Each restic 0.18.1 repository was populated after the case mutation; `check --read-data` returning `0` establishes repository integrity. [Comparison commands and setup](experiments/comparison/README.md).
+ 
+-## Signed evidence, chained certificates
++## Signed evidence
+ 
+-`certify --evidence E --key K --identity I --allowed-signers A --output C` uses `ssh-keygen -Y sign` in namespace `restoreset-evidence-v1`; `--previous C0` embeds the previous certificate's SHA-256. [Certificate implementation](python/restoreset_cli/certificates.py) · [certify-2 output](docs/evidence/v0.1.0-release/certify-2.stdout.txt).
++```sh
++ssh-keygen -q -t ed25519 -N '' -f signing-key
++printf 'operator ' > allowed_signers
++cat signing-key.pub >> allowed_signers
++.venv/bin/restoreset certify --evidence evidence --key signing-key --identity operator --allowed-signers allowed_signers --output cert-1.json
++.venv/bin/restoreset certify --evidence evidence --key signing-key --identity operator --allowed-signers allowed_signers --output cert-2.json --previous cert-1.json
++.venv/bin/restoreset verify-cert cert-2.json --evidence evidence --allowed-signers allowed_signers
++head_sha=$(sha256sum cert-2.json | cut -d ' ' -f 1)
++.venv/bin/restoreset verify-ledger cert-1.json cert-2.json --allowed-signers allowed_signers --expected-head "$head_sha"
++```
+ 
+-`verify-cert C --evidence E --allowed-signers A` verifies the signature, artifact hashes and computed graph result; `verify-ledger C1 C2 --allowed-signers A --expected-head H` checks order, predecessors and the external head. [Tamper tests](native/test_release.py) · [rejected tampered ledger](docs/evidence/v0.1.0-release/verify-tampered-ledger.stderr.txt).
++`ssh-keygen -Y` signs namespace `restoreset-evidence-v1`; each subsequent certificate embeds the preceding certificate file's SHA-256. `native/test_release.py` rejects wrong keys, artifact/signature/payload edits, reordered chains and truncation against the external head; `native/test_cli.py` checks the missing-OpenSSH hint and exit `2`.
+ 
+ ## Scope
+ 
+-| Contract | v0.1.0 boundary | Repo evidence |
+-|---|---|---|
+-| Inputs | Frozen, trusted, non-sensitive local Paperless v2.20.15 SQLite and explicit unencrypted original references; no atomic snapshot or hostile-filesystem guarantee | `inventory.py`, `SECURITY.md` |
+-| Inventory | 124 active documents; 4096 all-row references including soft-deleted rows; 256 files; 512 entries; depth 16; 64 MiB/file; 512 MiB total | `inventory.Limits`, `test_bounded_probe.py` |
+-| Orphans | Files under `originals/` absent from all explicit database filename references; advisory inventory, separate from referenced-file exit status | `test_orphan_inventory_and_soft_deleted_reference` |
+-| Locate | 1–16 backups; shared 512 MiB read budget; timezone-qualified supplied `backup.json:captured_at` selects newest; MD5-only matches remain candidates; no copies | `locate.py`, `test_release.py` |
+-| Checksums | MD5 follows the supplied Paperless field; observed SHA-256 does not authenticate an independently expected original | `test_single_colliding_candidate_does_not_establish_identity` |
+-| Comparison baseline | `component-SHA256SUMS` is captured before case mutations; restic 0.18.1 repositories are created after each case's mutation, then `check --read-data` verifies repository integrity | `results.json:contracts`, raw restic init/backup/check outputs |
+-| Application coverage | Referenced originals and orphan originals; thumbnails, archives, omitted-document recovery goals and application boot are outside this scanner | `missing_thumbnail`, `old_db_old_media`, `REPORT.md` |
+-| Signatures | `allowed_signers` and `--expected-head` are external trust inputs; signatures bind evidence bytes and issuer, not successful recovery or a globally append-only log | `certificates.py`, tamper/chain tests |
+-| Runtime | Linux / Python 3.12 tested with Relate 1.5.0; OpenSSH required for certificate commands; WSL/macOS and production recovery remain unverified | `pyproject.toml`, CI, `commands.json` |
+-| Browser | Supplied manifests are evaluated in Relate WASM; what-if preserves originals and changes only simulated observations | `tests/engine.test.mjs`, `app.mjs` |
+-| Usefulness | Synthetic cases and automated checks; no independent operator result or customer-adoption measurement | `experiments/operator_trial/README.md` |
++**Covered:** Paperless v2.20.15 SQLite active unencrypted originals with explicit filenames; MD5 references, SHA-256 inventory, orphan originals, read-only locate plans and signed evidence; 124 active rows, 4096 filename references, 256 files, 512 entries, depth 16, 64 MiB/file, 512 MiB total, 1–16 backup roots; browser 1 MiB manifests, 128 nodes, 256 edges, 16 roots, 2048 traversal visits and a 15-second timeout; Linux/Python 3.12/Relate 1.5.0; [implementation](python/restoreset_cli/inventory.py).
+ 
+-## WHY I BUILT THIS
++**Not covered:** thumbnails, archives, omitted recovery targets, application startup, atomic snapshots, hostile filesystems, automatic repairs, authenticated identity from MD5, production recovery guarantees, independent operator/adoption results or macOS/WSL support; signatures authenticate evidence bytes against supplied trust inputs; [missing-thumbnail output](experiments/comparison/runs/v0.1.0/missing_thumbnail/), [collision tests](experiments/reference_resolution/test_bounded_probe.py), [signing contracts](SECURITY.md).
+ 
+-1. [Edwin: the incident or task that made this problem personal.]
+-2. [Edwin: the specific manual step you wanted to eliminate.]
+-3. [Edwin: the evidence that would make you continue or stop.]
+-
+-## Reproduce v0.1.0 checks
++## Reproduce
+ 
+ ```sh
++git clone https://github.com/EdwinJdevops/restoreset.git
++cd restoreset
++python3 -m venv .venv
++.venv/bin/python -m pip install .
+ RESTORESET_PYTHON="$PWD/.venv/bin/python" bash scripts/check.sh
+ .venv/bin/python scripts/cli_smoke.py
+ .venv/bin/python scripts/release_smoke.py --output /tmp/restoreset-release-proof
++.venv/bin/python scripts/generate_demo_sample.py --check
+ .venv/bin/python scripts/generate_readme.py --check
+ ```
+ 
+-`native/test_release.py` tests certificate payload/artifact/signature tampering, wrong keys, reordered chains, missing intermediates and truncated ledgers; `.github/workflows/ci.yml` builds and tests the wheel before the `v0.1.0` release job.
+-
+-`LICENSE` covers original code; [third-party notices](THIRD_PARTY_NOTICES.md), [tool inventory](docs/TOOLS.md), and [per-task command/output/file report](docs/TASK_REPORT_v0.1.0.md) retain the release provenance.
++`LICENSE` covers original code; [third-party licenses](THIRD_PARTY_NOTICES.md), [tools](docs/TOOLS.md) and [Cypher](docs/QUERIES.md) identify the sources used by the runnable commands.
+diff --git a/SCOPE.md b/SCOPE.md
+deleted file mode 100644
+index e4946e6..0000000
+--- a/SCOPE.md
++++ /dev/null
+@@ -1,69 +0,0 @@
+-# RestoreSet: final first-release scope
+-
+-## Verdict
+-
+-7 December 2026: the scoped technical gate passed on unpatched Paperless-ngx v2.20.15 with synthetic SQLite/file state. The differentiation gate failed: Relate and the plain checker agreed in all seven cases, and Paperless's built-in checker covered additional thumbnail and orphan-file problems. **Do not expand features on the current advantage claim.** Customer demand and an operator benefit remain unverified. See `experiments/paperless_gate/REPORT.md` and its raw results.
+-
+-RestoreSet currently identifies which declared application scopes conflict with supplied artifacts, which observations are unknown, and the dependency paths supporting those findings. This is a developer preview; production readiness and operator usefulness remain unproven.
+-
+-The project began on 5 December 2026 for the Relate by Neo4j Hackathon. The official challenge is Context, connected; infrastructure recovery is our application area, not a named contest track. Solo entrant: Edwin Jonathan Chibuike.
+-
+-## Product size
+-
+-One browser workbench and one native evidence toolchain, organized into five deliverables:
+-
+-1. Evidence import: bounded JSON contracts in the browser and an exporter from the controlled native SQLite/file fixture format.
+-2. Graph checks: actual Relate execution, application-scoped traversals, conflict/unknown propagation and inspectable witness paths.
+-3. Interactive investigation: select an application or artifact and inspect required/observed values and their sources.
+-4. What-if comparison: simulate an observation while preserving original evidence and results.
+-5. Evidence delivery: export findings, native persistent graphs, reproduction instructions and a two-minute demonstration.
+-
+-The browser engine is capped at 128 nodes, 256 edges, 16 application scopes, depth 16 and 2048 traversal visits. These are explicit prototype budgets; production scale has not been measured. Imported evidence is capped at 1 MiB. Browser analysis has a 15-second termination budget.
+-
+-## What is working
+-
+-- Native Relate 1.5.0 and persistent `.rl` evidence for five simple and four multi-application controlled cases.
+-- Browser Relate 1.5.0 recalculating results with actual WebAssembly, including hypothetical changes.
+-- Ten browser-side tests include six Relate tests that verify native/browser agreement on classifications and witness paths across six captured examples (including two Paperless exports), original-evidence preservation, missing evidence, malformed input, cycles/disconnected contracts and invalid hypothetical changes.
+-- Browser UI inspection verified shared conflicts, what-if comparison/reset, evidence withholding and changed-dependency behavior.
+-- A workbench with selectable Paperless and controlled service cases, import control, sample manifest, source-value inspector and JSON export.
+-- A bounded read-only Paperless SQLite/original-file scanner, seven persistent scanner exports, a local demo/check script, MIT license and third-party notices. Eighteen native tests pass, including the new scanner boundaries. This closes an existing evidence-delivery gap; it does not reverse the failed differentiation gate.
+-
+-The main workflow was inspected at desktop size and in a 390-pixel iframe (375-pixel content width after its scrollbar). The narrow document had no horizontal overflow, and source values and controls remained readable. This is desktop Chromium responsive-layout evidence, not an Android/iOS hardware test. The sample download, file-picker import, recalculation and findings export were exercised in the browser; downloaded evidence and hypothetical state were verified. Malformed and oversized files were rejected through the browser picker on 10 December; previous valid evidence was preserved and clearly labelled. Findings-envelope re-import is not supported.
+-
+-## Remaining acceptance work
+-
+-1. Completed within a bounded scope: seven restore combinations on an independently developed application using its real migrations, rename signal, checker and authenticated download/thumbnail routes. Data was synthetic, stored in SQLite; OCR ingestion, PostgreSQL and production crash recovery were not tested. The current original-file detector showed no advantage over the plain baseline.
+-2. A bounded adapter now reads the supported Paperless SQLite metadata and original files. It is limited to 124 active unencrypted documents with explicit filenames, 64 MiB per file and 512 MiB total. No general infrastructure or production-backup discovery is implemented.
+-3. Another engineer's investigation of an unfamiliar case, compared with a plain manifest report.
+-4. Completed: public repository, required `relate` topic plus `relate-neo4j-hackathon`, initial remote Actions success, fresh public-clone demo setup and all lightweight tests, and the documented scan reproduced from the public raw-evidence archive. Remaining: real mobile-device testing, final demo and submission checks. Original code is MIT; dependency notices are included. Public repository: https://github.com/EdwinJdevops/restoreset .
+-
+-## Why keep the idea
+-
+-The observed experiments support correct dependency-scoped explanations within the implemented checks. Relate's connected-context rubric fits the intended workflow. The independent application experiment establishes a concrete recovery failure class, but does not justify a superior-detection claim or further feature expansion.
+-
+-However, the plain traversal baseline produces the same results. No performance or accuracy advantage, customer demand, incident-frequency estimate, global originality or winning probability is established. Further product investment depends on whether the explanation is useful during an actual recovery task.
+-
+-## User contract
+-
+-Compatible means that the declared implemented checks pass. It is not a recovery guarantee. Missing observations remain unknown. Hypothetical changes do not repair source files. Source hashes detect differences under the stated trust assumptions; they do not authenticate the evidence supplier or discover omitted dependencies.
+-
+-The browser has no evidence upload endpoint and evaluates supplied manifests locally. The examples and engine are static Site assets. The native toolchain works locally after dependency installation. No paid model API or cloud infrastructure account is required to execute the project.
+-
+-## Submission plan
+-
+-The current rubric allocates 30 points to connected context, 25 to functionality, 20 to usefulness, 15 to reproducibility and 10 to creativity. Evidence targets follow those requirements. Source: https://relate.devpost.com/ . Full conditions: https://relate.devpost.com/rules .
+-
+-The deadline is 11 December 2026 at 18:00 PST, equivalent to 12 December at 03:00 WAT. Internal submission target: 11 December at 18:00 WAT. This is a delivery target, not an automated schedule.
+-
+-The workbench is an engineering checkpoint. Site metadata reports public access, rechecked 7 December. Verify access to the final deployed version before claiming judge readiness. The public repository exists; final demonstration, eligibility confirmation and contest submission remain work. See `docs/VALIDATION.md` for the evidence and open gates.
+-
+-## 10 December terminal and investigation release
+-
+-The native implementation now ships as the installable `restoreset-evidence` Python package, version `0.2.0.dev0`, with the `restoreset` console command. `demo`, `scan-paperless` and `inspect` operate locally. An installed wheel is exercised outside the source checkout, including scanner pass/conflict behavior and unchanged database bytes. Text, JSON and self-contained script-free HTML are available; the scanner and demo also write persistent Relate stores, manifests and output digests. Historical `native/` commands remain compatibility wrappers around the packaged implementation.
+-
+-The workbench puts the dependency graph next to a source inspector on wide screens and provides a labelled requirement selector. Narrow layouts stack these panels. These are workflow and distribution improvements, not new detection capabilities or evidence that the failed advantage gate passed. See `docs/TASK_REPORT_v0.1.0.md` and the current release record in `docs/VALIDATION.md`.
+-
+-## 11 December v0.1.0 release record
+-
+-The current package version is 0.1.0. The eight-row comparison, orphan-original inventory, read-only locate plans and SSH-signed certificate chain are documented with command captures in docs/TASK_REPORT_v0.1.0.md. The earlier 18-test/version counts above describe the 10 December checkpoint; docs/evidence/v0.1.0-checks.txt records the current 31 native and 10 browser tests, and docs/evidence/v0.1.0-boundaries.json records 19 boundary tests. Certificates bind the issuer to evidence bytes, not application recovery. The thumbnail detection loss and absence of independent operator evidence remain in the README Scope table.
+diff --git a/SECURITY.md b/SECURITY.md
+index 2d93c9a..198830f 100644
+--- a/SECURITY.md
++++ b/SECURITY.md
+@@ -1,19 +1,7 @@
+-# Security and evidence boundaries
++# Input and signing contracts
+ 
+-Use trusted, frozen, non-sensitive backup copies locally. This prototype is not hardened to process hostile SQLite databases or hostile filesystems. Do not expose a scan service to the internet. No cloud credentials or original document contents are required by the browser.
++`files.py` rejects symlink document paths, traversal and non-regular files; `inventory.py` rejects live SQLite WAL/journal sidecars and incomplete inventories. `native/test_scan_paperless.py` and `experiments/reference_resolution/test_bounded_probe.py` exercise these rejections.
+ 
+-The Paperless adapter reads active unencrypted documents with explicit filenames. It rejects live SQLite WAL/journal sidecars, symlink document paths, traversal, special files, unsupported storage, empty scopes and oversized scopes. Limits: 124 active documents, 64 MiB per file and 512 MiB total observed input. These are explicit application budgets, not performance benchmarks. Fixed SQL and parameterized Cypher are used; no recovery commands execute.
++`certificates.py` uses the OpenSSH namespace `restoreset-evidence-v1`; `verify-cert` checks the signature, artifact hashes and recomputed Relate result. `verify-ledger` checks each predecessor hash against an external `--expected-head`. Keep the signing key, `allowed_signers` and expected head outside shared evidence bundles.
+ 
+-Reads notice certain concurrent mutations but do not create an atomic snapshot across database and media. Supply copies made using the application's supported backup process. Root-parent symlink races, untrusted SQLite engines/extensions and deliberate evidence forgery are outside the threat model. SQLite files are opened in read-only mode; incomplete output must not be reused.
+-
+-MD5 comparisons follow Paperless's existing original-file checksum field. They are not collision-resistant security attestations. SHA-256 records accidental differences under trust in the collector; the artifact publisher can rewrite the graph and its hashes. The certify command signs supplied evidence bytes with an operator-supplied SSH key. verify-cert checks that signature against an external allowed_signers file and the current evidence. This authenticates the allowed issuer's statement, not the original application data or a successful restore; remote attestation is not implemented. Paths, identifiers and digests in an exported manifest may themselves be sensitive: review before sharing.
+-
+-The browser compares supplied observations, cannot discover omitted requirements, and does not verify source files itself. What-if changes are simulations and never repair a backup. A matching manifest does not prove bootability, completeness, decryptability or disaster recovery readiness. The scanner excludes schema compatibility, archived derivatives and thumbnails. Unreferenced originals are inventoried separately; run the application's built-in checker as well.
+-
+-For a suspected security defect, avoid publishing real backup data or credentials in a GitHub issue. Use GitHub's private vulnerability reporting when available; otherwise report a minimal synthetic reproduction without sensitive data. No external endpoint is promised here.
+-
+-The installed command also accepts trusted Relate stores up to 64 MiB for read-only inspection; this is not a sandbox for malicious database files. HTML exports escape evidence fields and contain no scripts or external resources. Existing report files and evidence directories are not overwritten. A failed scan can leave incomplete output: remove it before retrying with a new directory. The CLI executes no remediation, shell commands or infrastructure changes. Installation needs access to the pinned engine dependency; analysis runs locally afterwards.
+-
+-The locate command scans only the supplied bounded backup directories, orders candidates by timezone-qualified backup.json captured_at, and never copies files. Dates and expected MD5 values are supplied metadata, not authenticated backup identities. Tied newest matches with differing SHA-256 are reported as ambiguous.
+-
+-verify-ledger requires a separately trusted expected head to reject a truncated chain; protecting that head and allowed_signers is the operator's responsibility. A signer can create another valid chain, and the ledger is not a global transparency service. Certificate commands run ssh-keygen with argument arrays and a 30-second subprocess timeout. Keep private signing keys outside evidence directories; the release fixtures contain only disposable public trust material.
++`native/test_release.py` rejects payload/signature/artifact tampering, wrong keys, reordered chains and truncation against an expected head. Report security defects with synthetic SQLite/files; do not attach real documents or credentials.
+diff --git a/THIRD_PARTY_NOTICES.md b/THIRD_PARTY_NOTICES.md
+index 6d0e405..e292908 100644
+--- a/THIRD_PARTY_NOTICES.md
++++ b/THIRD_PARTY_NOTICES.md
+@@ -1,7 +1,7 @@
+ # Third-party notices
+ 
+ - Relate Python `relate-db==1.5.0` and browser `@relate/relate-wasm==1.5.0`: Apache-2.0, https://github.com/relatedb/relate . The upstream license is retained in `third_party/RELATE_LICENSE`. Browser build output includes it. Engine source is not represented as original RestoreSet work.
+-- Paperless-ngx v2.20.15, commit `05e48b23166df7c7afe6f329b460b0511a89496c`: upstream GPL version 3 license, https://github.com/paperless-ngx/paperless-ngx . The experiment installs and executes the unmodified upstream application separately; its source and dependency environment are not vendored here. Generated experiment documents are synthetic. See the report for the pinned source hashes and dependencies.
++- Paperless-ngx v2.20.15, commit `05e48b23166df7c7afe6f329b460b0511a89496c`: upstream GPL version 3 license, https://github.com/paperless-ngx/paperless-ngx . The experiment installs and executes the unmodified upstream application separately; its source and dependency environment are not vendored here. Generated experiment documents are synthetic. `experiments/paperless_gate/runs/2026-12-07/results.json` records source hashes and dependencies.
+ - GitHub Actions checkout v4.2.2, setup-node v4.4.0 and setup-python v5.6.0 are referenced by their verified full tag commit SHAs in the workflow. Their source remains in the official actions repositories under their respective licenses.
+ 
+-RestoreSet's original code and documentation use the MIT license in `LICENSE`. This does not relicense its dependencies. No third-party images, logos, fonts, model weights or customer documents are bundled by this project. AI assistance is disclosed in the README.
++RestoreSet's original code and documentation use the MIT license in `LICENSE`. This does not relicense its dependencies. No third-party images, logos, fonts, model weights or customer documents are bundled by this project. AI assistance is disclosed in `docs/TOOLS.md`.
+diff --git a/docs/DEMO.md b/docs/DEMO.md
+deleted file mode 100644
+index becdf41..0000000
+--- a/docs/DEMO.md
++++ /dev/null
+@@ -1,17 +0,0 @@
+-# Case-first demonstration — target 1 minute 45 seconds
+-
+-This is a recording script, not a completed video. Show real interactions, use your own narration, and keep the synthetic-data/developer-preview labels readable. Do not narrate an agent, production outage or restore that was never run.
+-
+-| Time | Screen | Narration and claim |
+-| --- | --- | --- |
+-| 0:00–0:10 | Working mixed-backup case and missing reference | “This database backup expects invoice-a.txt. The captured media holds the renamed original. Combining these snapshots breaks the reference.” |
+-| 0:10–0:30 | Installed CLI scan/inspect, actual output directory | “RestoreSet reads frozen metadata and bytes locally, then writes a portable Relate evidence store and offline report. Inputs are not repaired or overwritten.” |
+-| 0:30–0:50 | Selected source, expected/observed value and witness | “This is the exact database row and required path behind the conflict. Another engineer can inspect the evidence without starting Paperless.” |
+-| 0:50–1:05 | Matching captured pair, then return to conflict | “The matching pair passes the declared original-file checks. That is narrower than proving recovery.” |
+-| 1:05–1:20 | What-if, Original: Conflict, reset | “A simulated matching observation changes the graph result. Original evidence remains visible; no file is repaired.” |
+-| 1:20–1:35 | Seven-case comparison | “Paperless already checks missing/corrupt files, and covers more faults. Our proposed value is portable offline investigation alongside it. Independent operator benefit remains unmeasured.” |
+-| 1:35–1:45 | Source, exact passing CI and reproduction | “The terminal command, persistent stores, queries, measured results and limits are public and reproducible.” |
+-
+-The separate reference-reconciliation probe is research, not a supported collector feature. Do not demonstrate its candidate output as if the current scan command produced it. Automatic selective undo is rejected by the recorded counterexamples.
+-
+-Devpost guidance recommends working functionality within the first ten seconds, a clear user/problem, readable realistic content and coverage of the rubric: https://info.devpost.com/blog/6-tips-for-making-a-hackathon-demo-video . Official rules permit a working-demo link or video up to two minutes: https://relate.devpost.com/rules . No finished recording or submitted entry is claimed.
+diff --git a/docs/GATES_2026-12-11.md b/docs/GATES_2026-12-11.md
+deleted file mode 100644
+index 82c16c1..0000000
+--- a/docs/GATES_2026-12-11.md
++++ /dev/null
+@@ -1,33 +0,0 @@
+-# Validation decisions — 11 December 2026
+-
+-## Decision
+-
+-Keep the supported release read-only and bounded. The reference-reconciliation mechanism has stronger technical evidence, but is still research. Do not promote it to automatic recovery or claim production readiness. No human usefulness result is available.
+-
+-| Gate | Current evidence | Status and consequence |
+-| --- | --- | --- |
+-| Bounded reference reconciliation | 19 new tests passed without skips; seven archived synthetic Paperless cases replayed. Unique MD5 candidates remain unverified; duplicate/content ambiguity remains explicit. | Passed for these constructed/replayed cases and stated local trust model. No authenticity or general safety claim. |
+-| Operator advantage | Matched synthetic tasks, plain/linked reports, randomized condition assignment, local recorder and grading are prepared. Positive/negative automated recorder controls passed. | Open. Automated and author runs cannot establish an unfamiliar operator's benefit. No responses or time-saving claim exist. |
+-| Operational suitability | Local input bytes preserved in tests; unsupported/partial inventories stop; report writes are kept outside originals; existing output is preserved. | Partially exercised. Representative backups, real incident behavior, atomicity, hostile-filesystem hardening, resource/latency characterization and broader platforms remain open. |
+-
+-## What changed
+-
+-The research prototype now distinguishes an absent referenced path, wrong bytes at that path, same-content duplicate paths, differing content with the same MD5 and a single unverified candidate. It inventories the entire declared bounded root or stops. It never converts a candidate into a successful restore and never modifies original files or metadata.
+-
+-A real MD5 collision pair passed the ambiguity test. With only one colliding object present, supplied MD5 cannot establish the intended original's identity. The report preserves that information limit rather than inventing certainty. This is why SHA-256 capture is not an authenticated recovery attestation.
+-
+-The final local gate replay reproduced the renamed-file candidate in the mixed backup and retained the unlocated-document control. The run is a replay of the existing archive, not a new Paperless deployment or real customer backup. Recorded evidence: `experiments/reference_resolution/runs/2026-12-11-release/results.json`.
+-
+-The supported package/CLI code and workbench are unchanged by this research pass. Fresh package installation and the installed CLI smoke check passed after recovery of the public source. The new prototype is invoked explicitly under `experiments/`; no unsupported `restoreset` command is advertised.
+-
+-## Operator protocol
+-
+-See `experiments/operator_trial/README.md`. Both conditions expose the same categories of source facts; one adds computed candidate joins. Measure correct complete candidate sets, false repair approval and elapsed reading/answer-entry time. Separate role, prior exposure, interruptions and allowed tools. A single pilot has order/layout/familiarity confounders and cannot establish a market or reliable time-saving percentage.
+-
+-An author pilot can find confusing instructions. It cannot close the unfamiliar-operator gate. No third party has been contacted or credited with a review in this work.
+-
+-## Submission boundary
+-
+-The official deadline remains 11 December 2026 18:00 PST, equivalent to 12 December 03:00 WAT. The demo video limit is two minutes; a working-demo link is an alternative. Meaningful Relate use, public source with the `relate` topic, runnable instructions and tool/AI disclosures remain required. Personal eligibility confirmation and final Devpost submission remain open. No submitted state or winning score is claimed.
+-
+-Official rules checked 11 December: https://relate.devpost.com/rules . This is not a production certification or a CNCF acceptance record.
+diff --git a/docs/PROJECT.md b/docs/PROJECT.md
+new file mode 100644
+index 0000000..ac4ffc7
+--- /dev/null
++++ b/docs/PROJECT.md
+@@ -0,0 +1,13 @@
++# RestoreSet — Paperless backup evidence
++
++A consistent old backup recovered 1 of 2 newer originals in the [Paperless application experiment](../experiments/paperless_gate/runs/2026-12-07/results.json). In the [mixed-snapshot comparison](../experiments/comparison/runs/v0.1.0/old_db_new_media/), component SHA-256 checks passed while a database reference failed.
++
++RestoreSet reads Paperless SQLite references and original-file MD5 values, writes `evidence.rl`, and shows the failing document with its Relate dependency witness. The same [12-document sample](../data/sample.json) runs in the CLI and workbench: nine matching originals, one missing original, one bit flip and one truncation; [`inspect` exits 1](evidence/v0.1.1/inspect.stdout.txt).
++
++`locate` prints the newest supplied backup copy matching the expected MD5 and its observed SHA-256; [tests](../native/test_release.py) cover missing, flipped and absent-everywhere originals without copying files. `certify`, `verify-cert` and `verify-ledger` use `ssh-keygen -Y`, predecessor hashes and external signing trust inputs; the same tests reject tampering and truncated chains.
++
++Relate 1.5.0 executes the [Cypher traversal](QUERIES.md) in native persistent stores and browser WebAssembly. The [browser tests](../tests/engine.test.mjs) compare classifications and witness rows with the captured native results. The [eight-case matrix](../README.md#eight-cases-four-commands) retains the missing-thumbnail case that RestoreSet does not detect.
++
++[Working demo](https://restoreset-workbench-edwin.shadyloom6.chatgpt.site/) · [Source and installation](../README.md) · [1280px screenshot](assets/workbench-1280.png) · [390px screenshot](assets/workbench-390.png).
++
++Built with Python 3.12, Relate 1.5.0, SQLite, JavaScript/WebAssembly and OpenSSH; [third-party tools and licenses](TOOLS.md). ChatGPT/Codex assisted research, design, implementation, tests and documentation; the runtime makes no model API calls and requires no model key, as recorded in `TOOLS.md` and the package dependencies.
+diff --git a/docs/QUERIES.md b/docs/QUERIES.md
+index 104774e..ae72bd0 100644
+--- a/docs/QUERIES.md
++++ b/docs/QUERIES.md
+@@ -1,6 +1,6 @@
+-# Queries and result semantics
++# Relate 1.5.0 query
+ 
+-`python/restoreset_cli/core.py:REACHABLE` and `src/engine.mjs:QUERY` contain the executable parameterized traversal:
++`python/restoreset_cli/core.py:REACHABLE` and `src/engine.mjs:QUERY` execute the same traversal over `Artifact` nodes and `REQUIRES` edges:
+ 
+ ```cypher
+ MATCH p=(root:Artifact {id:$root})-[:REQUIRES*1..16]->(a:Artifact)
+@@ -13,10 +13,4 @@ RETURN a.id AS id, a.expected AS expected, a.observed AS observed,
+ ORDER BY id, witness
+ ```
+ 
+-The host code aggregates the returned checks: any contradiction wins; otherwise any unknown wins; otherwise checks pass. A missing `known` flag, empty contract, cycle or disconnected dependency is rejected before a conclusion. Imported graphs are supplied contracts, not automatic discovery.
+-
+-Structural nodes use empty expected and observed values. They do not assert schema compatibility. The Paperless adapter checks only active original-file MD5 values referenced by supplied metadata. The original controlled fixture checks schema and SHA-256 file digests. Read the manifest's `limits` and each `source` field before interpreting an outcome.
+-
+-Witnesses explain which declared requirement path led to a comparison. They do not establish causal root cause, all affected real services or a safe recovery patch. The plain Python traversal returns the same classifications. Native `.rl` stores are reopened read-only by `graph_report`; a completion marker and node/edge counts reject accidental partial imports. They do not defeat malicious rewriting.
+-
+-Browser what-if runs retain the original evidence and re-evaluate only hypothetical observations. A simulated matching value does not prove that a matching artifact can be recovered. The worker has a 15-second budget; graph budgets are 128 nodes, 256 edges, 16 roots, depth 16 and 2048 visits. These are prototype bounds, not measured performance claims.
++`tests/engine.test.mjs` compares browser and native classifications and complete witness rows for every entry in `data/fixtures.json`. `build_store` records import completion, node count and edge count in `evidence.rl`; `graph_report` checks those markers when reopening the file.
+diff --git a/docs/RELEASE_v0.1.0.md b/docs/RELEASE_v0.1.0.md
+deleted file mode 100644
+index 5d08be8..0000000
+--- a/docs/RELEASE_v0.1.0.md
++++ /dev/null
+@@ -1,7 +0,0 @@
+-RestoreSet v0.1.0 adds orphan-original inventory, `locate` read-only backup plans, and `certify` / `verify-cert` / `verify-ledger` using OpenSSH signatures and predecessor hashes.
+-
+-`experiments/comparison/runs/v0.1.0/` contains eight cases run through RestoreSet, Paperless v2.20.15, sha256sum and restic 0.18.1. The missing-thumbnail loss is retained. `README.md` comparison cells are generated from raw outputs.
+-
+-`native/test_release.py` covers missing/flipped/unlocated documents, printed candidate paths, ambiguous MD5 matches, input preservation, certificate tampering, wrong keys, chain ordering and truncation. `scripts/release_smoke.py` exercises the installed commands on synthetic fixtures and discards the signing private key.
+-
+-The wheel is built and tested by the same Actions run that creates this tag. Read the README Scope table and `SECURITY.md`; a signed evidence chain is not a recovery guarantee, and a matching backup copy is a candidate for review. Tool/development disclosure is in `docs/TOOLS.md`.
+diff --git a/docs/REVIEW.md b/docs/REVIEW.md
+deleted file mode 100644
+index 50c8813..0000000
+--- a/docs/REVIEW.md
++++ /dev/null
+@@ -1,29 +0,0 @@
+-# Review of the Gemini recommendations
+-
+-Reviewed 7 December 2026. For the newer nine-screenshot critique, competition findings and selective-undo counterexamples, see [the 10 December audit](TASK_REPORT_v0.1.0.md). Treat the supplied model critique as proposals, not verified engineering evidence.
+-
+-| Recommendation or claim | Decision and reason |
+-| --- | --- |
+-| Public repository, reproducible checks, persistent stores, inspectable queries | Implement. These make the existing evidence reviewable and support the contest requirements. |
+-| Real infrastructure inputs instead of only a bespoke fixture schema | Implement one bounded adapter for actual Paperless SQLite metadata and original files. Seven application cases already exist to validate it. Kubernetes, Terraform, KMS and object stores are not supported. |
+-| A score of 95+, easy 15/15, claims about 90% of competitors | Reject. No evidence supports those predictions; judges decide scores. |
+-| A globally novel CNCF primitive or a missing layer nobody has built | Unverified. Velero supports user-defined restore hooks; that does not establish identical functionality, but it is relevant prior art. Our measured detector matches a plain checker. A graph is not evidence of novelty. |
+-| A cryptographic recovery twin or graph-attested backup | Reject that terminology for this implementation. Digests do not authenticate the evidence producer or prove recovery. |
+-| MCP query access | Relate documents a native read-only MCP server. A separate RestoreSet server has no demonstrated user need. Do not imply an agent integration has been implemented or tested. |
+-| Agent generates exact recovery patches with zero hallucinations | Reject. Evidence agreement cannot establish the uniquely correct fix. No patch generator or automatic recovery execution is present. |
+-| Hypothetical node change restores the service tree | Only the graph result changes. Source artifacts and applications remain unchanged. The UI must say so. |
+-| Two-minute demonstration with clear problem and working UI | Accept, using only tested scenarios. Do not narrate a PostgreSQL/KMS/Kubernetes restore that was never run. |
+-| CNCF Sandbox and industry adoption | Possible future direction, not a current qualification or guarantee. CNCF has a separate review process. No adoption is established. |
+-
+-Sources checked:
+-
+-- Official rules and weighted rubric: https://relate.devpost.com/rules
+-- Native Python persistence/read-only API: https://relatedb.ai/docs/guides/embed/python/
+-- Native MCP integration: https://relatedb.ai/docs/guides/agents/connect-over-mcp/
+-- Velero restore hooks: https://velero.io/docs/v1.19/restore-hooks/
+-- CNCF submission process: https://contribute.cncf.io/projects/submit-project/
+-- GitHub workflow security: https://docs.github.com/en/actions/reference/security/secure-use
+-- Demo guidance: https://info.devpost.com/blog/6-tips-for-making-a-hackathon-demo-video
+-- Our measured gate: ../experiments/paperless_gate/REPORT.md
+-
+-The Paperless support discussion establishes a reported problem occurrence. Neither that report nor this synthetic experiment establishes demand for RestoreSet, a market size, willingness to pay or a time-saving advantage. Those remain separate gates. We are closing evidence delivery and reproduction gaps; we are not reversing the failed differentiation decision.
+diff --git a/docs/TASK_REPORT_v0.1.0.md b/docs/TASK_REPORT_v0.1.0.md
+deleted file mode 100644
+index 425ad9d..0000000
+--- a/docs/TASK_REPORT_v0.1.0.md
++++ /dev/null
+@@ -1,76 +0,0 @@
+-# v0.1.0 task report: commands, outputs, files
+-
+-## Thesis
+-
+-Strongest true version: `scan-paperless` checks declared database-to-file relationships, not application meaning in general. The mixed-snapshot rows below establish a relationship mismatch while the component SHA checks pass; they do not establish a universal advantage over backup software.
+-
+-## 1. Four-command comparison
+-
+-Executed from the repository:
+-
+-```sh
+-.venv/bin/python experiments/comparison/run.py --upstream ../paperless-comparison --app-python ../paperless-comparison/.venv/bin/python --restoreset .venv/bin/restoreset --restic .tools/restic --output experiments/comparison/runs/v0.1.0
+-```
+-
+-Output: all seven original combinations plus `orphan_original` have raw outputs for RestoreSet, unmodified Paperless `document_sanity_checker`, `sha256sum -c`, and `restic check --read-data`. `results.json` records unchanged common inputs and an empty tracked Paperless diff. The thumbnail case passes RestoreSet's original checks while Paperless logs one error and SHA exits 1. Paperless's command exits 0 despite logged errors, so both signals are retained. Fresh restic repositories capture each case after its mutation and all eight repository checks exit 0; this is repository integrity, not a missed application guarantee.
+-
+-Files: `experiments/comparison/run.py`, `README.md`, `runs/v0.1.0/`, `scripts/bootstrap_restic.py`, `scripts/generate_readme.py`, `native/test_comparison.py`. `setup-attempt/` retains the initial interpreter-path/Django failure, excluded from the final matrix. The restic binary's official compressed asset SHA-256 was checked before execution.
+-
+-## 2. Orphan originals
+-
+-Captured command: `docs/evidence/v0.1.0-release/commands.json`, entry `scan`; raw output: `scan.stdout.txt`.
+-
+-Output: `Result: CONFLICT`, `Unreferenced originals: 1`, and `unreferenced.txt` with SHA-256. Orphan files are those absent from **all explicit database filename references**, including soft-deleted rows. The `orphan_original` matrix row records one orphan while referenced originals remain compatible. `test_orphan_inventory_and_soft_deleted_reference` verifies the distinction.
+-
+-Files: `collector.py`, `inventory.py`, `files.py`, `report.py`, `native/test_release.py`. Shared bounded file/inventory logic is used by the installed collector and the previous research harness; the harness remains reproducible.
+-
+-## 3. Locate
+-
+-Executed on retained synthetic fixtures:
+-
+-```sh
+-.venv/bin/restoreset locate --evidence docs/evidence/v0.1.0-release/fixtures/evidence --backups docs/evidence/v0.1.0-release/fixtures/backup
+-```
+-
+-Output: a selected `backup/originals/good.txt` path, captured_at, SHA-256 and `repair_authorized=false`. `locate-absent.stdout.txt` records literal `no good copy found` and exit 1. The unit tests cover missing originals, flipped originals with a newer bad copy, absence everywhere, dated ordering, actual readability of the printed path, tied different content with the same MD5, stale evidence and unchanged input bytes.
+-
+-Files: `locate.py`, `evidence.py`, `cli.py`, `native/test_release.py`, `scripts/release_smoke.py`. `backup.json` requires a timezone-qualified `captured_at`; filesystem mtimes do not establish newest. Supplied dates and MD5 matches are not authenticated identity or repair permission.
+-
+-## 4. Certificates
+-
+-Executed:
+-
+-```sh
+-.venv/bin/python scripts/release_smoke.py --output /tmp/restoreset-release-proof
+-```
+-
+-Output: `11 installed commands matched expected exit codes; test private key discarded.` The retained command records contain exact invocations for `certify`, `verify-cert`, `verify-ledger`, `ssh-keygen -Y` signing/verification through the implementation, and a rejected tampered chain. The synthetic evidence, two public certificates, allowed-signers file and trusted test head are retained under `fixtures/`; the private key is not retained.
+-
+-`native/test_release.py` verifies allowed signatures and matching evidence, rejects payload/signature/artifact tampering, wrong keys, reordered chains, missing intermediates, predecessor changes, truncation against an external head and output overwrites. Each non-genesis payload embeds SHA-256 of the complete previous certificate file. A certificate is a signed statement about evidence bytes and computed comparisons, not successful recovery. Trusted `allowed_signers` and expected-head inputs must be protected independently.
+-
+-Files: `certificates.py`, `evidence.py`, `cli.py`, `native/test_release.py`, `scripts/release_smoke.py`, `docs/evidence/v0.1.0-release/`.
+-
+-## 5. README
+-
+-Executed:
+-
+-```sh
+-.venv/bin/python scripts/generate_readme.py
+-.venv/bin/python scripts/generate_readme.py --check
+-```
+-
+-Output: `Generated README.md from raw comparison outputs.` / `README matrix and text match generated evidence references.` The README retains the thumbnail loss, uses filenames/output values for product claims, has one Scope table, exactly three numbered author placeholders, the live CI badge, and an actual JPEG of the published workbench. The screenshot captures the dependency/source UI, not the new terminal-only commands. `docs/assets/workbench.capture.json` records the source URL, capture method and JPEG digest.
+-
+-Files: `README.md`, `scripts/generate_readme.py`, `docs/assets/workbench.jpg`, `docs/assets/workbench.capture.json`, `native/test_comparison.py`. Required factual development/tool disclosure remains in `docs/TOOLS.md`; no unsupported authorship or recovery claim is substituted.
+-
+-## 6. Main-branch cleanup and v0.1.0
+-
+-The requested `SUBMISSION_DRAFT.md`, `RUBRIC_AUDIT.md` and `GEMINI_REVIEW_2026-12-10.md` are deleted from the release tree; historical commits are not rewritten. Their internal links point to this report. `pyproject.toml` and the installed version are `0.1.0`.
+-
+-`.github/workflows/ci.yml` builds the wheel, runs checks and the installed command smoke, then a release job creates tag `v0.1.0` at that tested commit and uploads the wheel. Release creation is conditional on successful checks and the explicit release commit; it does not replace an existing release. Provider results, rather than this pre-publication document, establish whether publication succeeded.
+-
+-Files: three deletions; `.github/workflows/ci.yml`, `pyproject.toml`, `__init__.py`, `docs/RELEASE_v0.1.0.md`.
+-
+-## Verification and remaining boundaries
+-
+-`docs/evidence/v0.1.0-checks.txt` records the static build, 10 browser tests and 31 native tests. docs/evidence/v0.1.0-boundaries.json records the 19-test bounded-inventory replay. docs/evidence/v0.1.0-application-gate.json records the separate full Paperless application rerun against the pinned upstream before the four-command comparison. Local and CI outputs establish only their exercised scope; no independent operator trial, production-readiness certification or completed hackathon submission is asserted.
+diff --git a/docs/TOOLS.md b/docs/TOOLS.md
+index faadbbc..2b1109b 100644
+--- a/docs/TOOLS.md
++++ b/docs/TOOLS.md
+@@ -1,12 +1,13 @@
+-# v0.1.0 tools and attribution
++# Tools and licenses
+ 
+ | Use | Tool / source |
+ |---|---|
+ | Native and browser graph execution | `relate-db==1.5.0`; `@relate/relate-wasm==1.5.0`; `pyproject.toml`, `package-lock.json` |
+ | Independent application comparison | Unmodified Paperless-ngx v2.20.15, commit `05e48b23166df7c7afe6f329b460b0511a89496c`; `experiments/comparison/runs/v0.1.0/results.json` |
+ | Byte/repository comparison | `sha256sum`; restic 0.18.1; captured version, init, backup and check outputs under `experiments/comparison/runs/v0.1.0/` |
++| Headless browser verification | `@playwright/test==1.66.0`; `scripts/browser-check.mjs`; 390px and 1280px Chromium layouts |
+ | Evidence signatures | Installed OpenSSH `ssh-keygen -Y`; `certificates.py` and `native/test_release.py` |
+-| Development assistance | ChatGPT/Codex assisted research, design, implementation, tests and documentation. This is the factual development disclosure required by the contest; it is not a runtime model dependency. |
++| Development assistance | ChatGPT/Codex assisted research, design, implementation, tests and documentation. The runtime uses Relate 1.5.0 and does not call a model API. |
+ | License | Original code: `LICENSE`; dependency/application notices: `THIRD_PARTY_NOTICES.md` |
+ 
+ The test vectors in `test_bounded_probe.py` are the raw MD5 collision blocks published at https://www.mscs.dal.ca/~selinger/md5collision/ . No executable from that page is used. The local comparison restic asset was verified against GitHub release digest `680838f19d67151adba227e1570cdd8af12c19cf1735783ed1ba928bc41f363d` before extraction.
+diff --git a/docs/VALIDATION.md b/docs/VALIDATION.md
+deleted file mode 100644
+index 0d3eaf7..0000000
+--- a/docs/VALIDATION.md
++++ /dev/null
+@@ -1,84 +0,0 @@
+-# Latest gate update — 11 December 2026
+-
+-See [the current decision record](GATES_2026-12-11.md): 19 bounded-reconciliation tests passed without skips and seven archived cases replayed. A local operator comparison kit and recorder are prepared; automated recorder checks are explicitly not human usefulness evidence. The supported CLI and workbench remain unchanged. Production readiness and the unfamiliar-operator gate remain open.
+-
+----
+-
+-# Case-first presentation and critique gate — 10 December 2026
+-
+-The latest pass reduces the introductory space, begins with the actual captured rename/reference mismatch, collapses the additional case library and keeps source inspection beside the graph. A visible measured-result note distinguishes reference consistency from an independently known recovery goal. Desktop Chromium verification passed for the mixed-backup result, what-if/original separation, reset, collapsed case switcher, matching-case story and requirement selection. The final collapsed layout measured 1348 CSS pixels for both viewport and document width, with graph top at document coordinate 655. No real mobile or preference/time-saving result is inferred.
+-
+-Five constructed selective-undo checks passed against in-memory SQLite and a persisted Relate graph. They reject general inverse/recovery claims from the current observation data. A separate research probe replayed the existing seven-case archive and found the renamed-file candidate; the missing-document control remained unresolved. This probe does not expand the supported CLI or close duplicate/collision/path/inventory validation gates. See `docs/TASK_REPORT_v0.1.0.md` for every critique decision and sources.
+-
+-Production readiness and differentiated operator usefulness remain open. Tests cannot substitute for representative operational validation or a real operator comparison.
+-
+----
+-
+-# Current release validation — 10 December 2026
+-
+-Version `0.2.0.dev0` adds an installed terminal command and reorganizes the investigation workbench. Local validation passed: 18 native tests and 10 browser engine/import tests. The wheel was installed and its console command exercised outside the checkout. This checks packaging, persistent-store reopening, text/JSON/HTML, scan pass/conflict, unchanged database bytes, output digests, no-clobber behavior and exit codes. These are bounded engineering checks, not a production-readiness certification.
+-
+-The exact release commit's CI and final Site deployment are recorded through their provider results; no green result for an earlier commit proves the current one. The CLI wheel is produced as a GitHub Actions artifact after successful checks; it is not published to PyPI.
+-
+-The new workbench places source inspection beside the graph and offers a labelled requirement selector. The previous narrow layout was checked in desktop Chromium, not real mobile hardware. The latest desktop layout was checked in Chromium: the mixed-backup conflict rendered, what-if preserved Original: Conflict, reset restored the finding, and the shared-case requirement picker updated the source inspector. Document and viewport widths both measured 1348 CSS pixels. No new narrow-layout or mobile-hardware test was completed.
+-
+-Open gates: independent operator usefulness versus an equally informative plain report; real mobile and macOS coverage; the contestant's personal eligibility exclusions; final entry review and submission. Seven-case original-file detection parity with a plain checker is unchanged. Production deployment, automatic remediation, customer demand, global originality, CNCF acceptance and patentability remain unproven.
+-
+-The chronological records below describe earlier revisions and their limits.
+-
+----
+-
+-# Validation record — 7 December 2026
+-
+-This record distinguishes bounded functional evidence from product value and submission readiness. It does not promise a score, adoption or a defect-free tool.
+-
+-## Completed evidence
+-
+-- Fourteen native tests and six browser-engine tests passed. Browser tests exercise actual Relate WASM/native parity across six captured examples.
+-- The Paperless scanner exported seven persisted graphs. Their original-file classifications agreed with the seven-case application experiment. The latter used unpatched Paperless-ngx v2.20.15 and synthetic SQLite/media state, not customer data or a production crash.
+-- Public repository exists: https://github.com/EdwinJdevops/restoreset . Required `relate` and recommended `relate-neo4j-hackathon` topics are present. Original code is MIT; third-party notices and AI assistance are disclosed.
+-- Initial public-source commit `cc540b982c22e2ce4ec538895ee787d298d46035`: Evidence checks run `47782058233` concluded success, rechecked through GitHub on 7 December. Label/scope correction commit `78a2a17376b426b83aab76bb3047bc4ddd2bc509` also passed, run `47884865777`. Later commits require their own CI result.
+-- A fresh public clone completed `bash demo.sh`: dependency installation, build and all 20 lightweight tests. The loopback-server step was reached. The full Paperless application experiment is separate from this fast suite.
+-- The public raw-evidence archive was extracted and the documented mixed-backup scan reproduced a contradiction with exit code 1; generated output hashes matched. The seven scanner exports can be inspected directly under `examples/paperless/`.
+-- Desktop browser inspection: the mixed Paperless case showed a conflict and the actual required filename. What-if showed checks pass while preserving Original: Conflict; reset restored the conflict.
+-- Responsive-layout inspection: a 390-pixel iframe yielded a 375-pixel content viewport, with equal document and scroll widths. Source values and what-if controls remained readable. This is a desktop Chromium CSS check, not real mobile hardware testing.
+-
+-- Browser file verification after correcting the sample link: the downloaded sample matched `data/sample.json`; browser import recalculated all three application scopes. A downloaded findings file preserved the complete evidence manifest, original states (conflict, conflict, pass), one hypothetical observation and hypothetical states (pass, pass, pass). See `docs/evidence/browser-file-check.json` for the captured file hashes. This verifies the supported manifest-in/findings-out workflow, not re-import of a findings envelope.
+-- Release version 3 was published successfully. An HTTP request with no authentication headers returned the workbench and fixtures with status 200; a browser loaded Relate 1.5.0, the Paperless conflict and corrected structural label. The subsequent sample-download fix must be included in the final deployed version.
+-
+-## Gates at the earlier checkpoint
+-
+-| Gate | Current state | Required evidence to close |
+-| --- | --- | --- |
+-| G1: useful advantage | Not passed. Plain checker agrees in all seven cases; built-in Paperless checker covers extra faults. | An unfamiliar engineer compares recovery investigation with the workbench versus an equally informative plain report. Record correct decisions, missed scope, mistaken conclusions and task time. A small pilot is a usability signal, not market validation. |
+-| G2: browser files | Closed for the tested desktop workflow. Valid import/export bytes verified on 7 December; malformed and oversized picker inputs rejected on 10 December while preserving the explicitly identified previous analysis. | Findings-envelope re-import is not implemented or promised; real mobile verification remains in G4. |
+-| G3: release consistency | GitHub CI and public access passed for the named revisions; version 3 synchronized the workbench. | Publish the final sample-download correction, verify its exact commit's CI and final deployed assets. Verify latest results in Actions and the deployment response. |
+-| G4: device coverage | Desktop and narrow CSS layout inspected. | Verify the core workflow on a real mobile browser. macOS setup remains unverified. These checks must be reported with their actual scope. |
+-| G5: submission package | Public source, topic, setup and disclosures exist; video outline exists. No final submission is claimed. | Confirm personal eligibility exclusions, provide a judge-accessible working demo or video of at most two minutes, check setup/disclosures, complete the Devpost entry and verify its submitted state. |
+-| G6: post-hackathon adoption | Unverified. | Obtain permission to evaluate a sanitized real backup and evidence of a recurring operator need. Record adoption intent separately from synthetic correctness. No production claim before corresponding operational validation. |
+-
+-The original-file detector does not validate schema compatibility, thumbnails, archives, orphan inventory, decryptability, completeness or cold-start behavior. PostgreSQL, OCR ingestion, Kubernetes, KMS and object stores are unsupported. Do not expand into these integrations merely to improve the pitch.
+-
+-## Immediate order
+-
+-Close release consistency and browser-file verification first; prepare the final demonstration from tested behavior. Independent user-value work can run alongside delivery if an operator is available. A negative operator result must change the product decision, not be hidden by visual polish.
+-
+-Deadline: 11 December 2026 at 18:00 PST, equivalent to 12 December at 03:00 WAT. Internal target: 11 December at 18:00 WAT. Official rules: https://relate.devpost.com/rules .
+-
+-
+-## 10 December release validation
+-
+-Ten browser-side tests pass: six existing Relate checks plus four file-import boundary tests. The four new checks exercise a valid file without losing fields, oversized input rejection before reading, malformed JSON rejection and incomplete/unsupported evidence rejection. Native code and scope are unchanged; check the exact release commit's Actions result for the full 14-native/10-browser suite.
+-
+-Actual browser picker checks completed against the updated preview: `malformed.json` was rejected as invalid JSON; a file of 1,048,577 bytes was rejected by the 1 MiB limit. In both cases, the current Paperless originals conflict remained displayed and findings export stayed enabled for that explicitly identified previous evidence. Selecting Paperless: matching backup cleared the rejection and produced checks pass. The first analysis showed a neutral loading state with cleared graph/source values and disabled findings controls.
+-
+-The G2 malformed/oversized picker gate is closed within desktop Chromium. This is not hostile-filesystem testing or real mobile-device validation. Invalid files are never analyzed and the UI explicitly identifies the retained previous evidence.
+-
+-UX changes: clear previous analysis during recalculation; reject file input without discarding the current analyzed workspace; larger labels and controls; expandable detailed scope with a persistent visible scope warning; stale messages from replaced workers ignored. The worker budget remains 15 seconds and the manifest budget remains 1 MiB. No new recovery checks, infrastructure integrations or product-value claims are introduced.
+-
+-Remaining: independent operator usefulness comparison; real-device and macOS checks; eligibility confirmation; final entry review and Devpost submission. Prepared entry text is in `docs/TASK_REPORT_v0.1.0.md`; it is not an actual submitted entry. Deadline rechecked 10 December: 11 December at 18:00 PST / 12 December at 03:00 WAT.
+-
+-
+-The browser URL policy subsequently blocked reloading the narrow review page. The proposed new vertical graph and requirement selector were held rather than published without visual validation. The retained graph layout is the previously inspected scrollable desktop/narrow layout. Changes shipped in this revision are the verified file handling, neutral loading state, readable labels and expandable scope controls. No new mobile-hardware validation is claimed.
+-
+-Import validation also rejects a structurally connected scope with no actual comparable requirement. This prevents an all-structural manifest from being presented as checks pass; the import test includes this case. Unreadable file contents are distinguished from malformed JSON.
+diff --git a/experiments/operator_trial/README.md b/experiments/operator_trial/README.md
+deleted file mode 100644
+index 8ed89c7..0000000
+--- a/experiments/operator_trial/README.md
++++ /dev/null
+@@ -1,36 +0,0 @@
+-# Synthetic operator comparison
+-
+-This is a prepared pilot, not a completed user study. No human session is recorded in the repository. Automated smoke checks verify the recorder only.
+-
+-## Question
+-
+-Does a computed reference-to-candidate join help an engineer identify all matching-checksum locations without incorrectly authorizing repair? This tests the reconciliation mechanism. It does not measure the graph workbench, production recovery, market demand or willingness to pay.
+-
+-The two generated cases have matched structures and fresh names/content. Each contains a renamed candidate, wrong bytes at the expected path plus a candidate elsewhere, an unlocated original and two duplicate candidate paths. Both reports include database references, reference status, MD5 and SHA-256 inventory values, byte sizes and the same trust/scope warning. One condition also includes computed candidate joins. Thus the underlying input facts are available to both conditions; the derived links are the intended intervention.
+-
+-A seeded random assignment determines which condition is presented first. For multiple operators, use different seeds and balance the two orders. Report layout, order effects, familiarity and answer-entry time remain confounders. This is not a double-blind experiment. Participants should not inspect the answer key, case files, generator or other report before finishing.
+-
+-## Run an author pilot
+-
+-From a clone with the documented Python environment installed:
+-
+-```sh
+-.venv/bin/python experiments/operator_trial/trial.py prepare --output operator-kit
+-.venv/bin/python experiments/operator_trial/trial.py run --kit operator-kit --participant-role author --output operator-results.json
+-```
+-
+-The kit and result paths must be new. Preparation writes synthetic SQLite/files and reports; it uses no customer data. The recorder displays each report and requests all candidate paths for each document, followed by a repair-approval question. Enter comma-separated paths, or `NONE`. Timing starts immediately before the report is displayed and includes reading and answer entry. No data is uploaded.
+-
+-For an engineer unfamiliar with the project and cases, use `--participant-role unfamiliar` instead of `author`. Role is self-declared, not identity-verified. Edwin's own pilot is an author pilot and cannot close the independent-operator gate. `automated` is reserved for recorder verification; no automated latency is evidence of human time saving.
+-
+-Do not open `observer-answer-key.json` before completing the tasks. The recorder uses it only after both tasks. An observer can inspect it afterward to review grading. Public source cannot enforce blinding; record any prior exposure.
+-
+-The CI run also publishes a synthetic `restoreset-operator-kit` artifact. It contains no participant responses. Repository setup remains the canonical route if the artifact is unavailable or expired.
+-
+-## Evidence to collect
+-
+-Preserve the local result JSON and note the operator's prior familiarity, task exposure, interruptions and allowed tools separately. Collect no names or employer/customer data by default. Results include correct candidate sets out of four per condition, false repair approval and measured session duration. The complete duplicate-path set is required; selecting one duplicate is incorrect.
+-
+-A practical benefit needs correct bounded decisions and an explanation of reduced investigation/setup effort on a relevant task. Do not announce a time-saving percentage from one pilot, ignore incorrect decisions, hide the baseline, or call a unique MD5 match authenticated identity. If no useful difference emerges, stop product expansion.
+-
+-The next operational comparison should include Paperless's own checker and the plain SQL/checksum workflow in a representative recovery process. The current pilot isolates candidate joining; it is not a complete head-to-head evaluation of Paperless.
+diff --git a/experiments/paperless_gate/PROTOCOL.md b/experiments/paperless_gate/PROTOCOL.md
+deleted file mode 100644
+index e1024ee..0000000
+--- a/experiments/paperless_gate/PROTOCOL.md
++++ /dev/null
+@@ -1,15 +0,0 @@
+-# Recovery decision gate
+-
+-Protocol reconstructed on 7 December 2026 from the earlier conversation's recorded protocol. The earlier raw run was not synchronized before scratch maintenance. This rerun will have fresh artifacts and provenance; it is not a reconstruction of old measured data.
+-
+-Application: unpatched Paperless-ngx v2.20.15, commit `05e48b23166df7c7afe6f329b460b0511a89496c`. The source support report names this version: https://github.com/paperless-ngx/paperless-ngx/discussions/13148 . The failure class is an older database alongside newer/renamed document files.
+-
+-Generate an older one-document state and a newer state with an actual application rename plus an added document. Seed through the real ORM; capture real SQLite snapshots and local files. Restore each pair into a fresh directory and use the real built-in checker and authenticated Django download/thumbnail routes. This tests independent application code on synthetic data, not production customer data, OCR ingestion or the reported PostgreSQL crash.
+-
+-Seven cases: old DB/old media; old DB/new media; new DB/old media; new DB/new media; old DB/new media retaining old paths; corrupted original at the right path; missing thumbnail.
+-
+-Compare original-file findings with a plain Python/SQLite checker, then compare with actual returned document bytes. Record built-in errors/warnings, hashes and dependency witnesses. Record coverage of the explicit newer document set separately from internal consistency. HTTP success alone is not an integrity assertion.
+-
+-If the plain checker produces the same classifications, claim no detection advantage. Record gaps versus the built-in checker. A graph display does not establish usability improvement; that requires an independent operator. Demand, willingness to adopt and global originality cannot be inferred from this run.
+-
+-The runner checks the upstream commit, refuses an existing output directory, uses generated isolated application state and stops on failed controls. No cloud infrastructure, real credentials or user documents are used. Additional scope requires additional evidence.
+diff --git a/experiments/paperless_gate/REPORT.md b/experiments/paperless_gate/REPORT.md
+deleted file mode 100644
+index 33f27a0..0000000
+--- a/experiments/paperless_gate/REPORT.md
++++ /dev/null
+@@ -1,56 +0,0 @@
+-# RestoreSet decision gate — 7 December 2026
+-
+-**Verdict: no-go for feature expansion on the current differentiation claim.** The scoped technical checks passed; product differentiation did not. All seven Relate classifications matched a plain checker. Paperless detected additional problems outside our original-file scope. No customer demand, operator time saving, global originality or production readiness is established.
+-
+-## What ran
+-
+-Unpatched Paperless-ngx v2.20.15, pinned upstream commit `05e48b23166df7c7afe6f329b460b0511a89496c`. Real Django migrations, ORM models, filename-change signal, built-in sanity checker, and authenticated download/thumbnail routes ran on generated SQLite and media snapshots. The runner used Django's test client, not a deployed HTTP server. Two documents were seeded through the ORM; ingestion/OCR was bypassed. No customer data, PostgreSQL, live-crash reproduction or production infrastructure was used. The upstream tracked diff was empty.
+-
+-The version and failure class were selected from [Paperless discussion 13148](https://github.com/paperless-ngx/paperless-ngx/discussions/13148). That discussion is evidence of a problem occurrence, not demand for RestoreSet. This experiment does not reproduce every condition in that report.
+-
+-## Observations
+-
+-| Restored candidate | Relate: originals | Plain: originals | Paperless checker | Newer originals recovered |
+-| --- | --- | --- | --- | --- |
+-| Old DB / old media | compatible | compatible | Clean | 1/2 |
+-| Old DB / new media | contradicted | contradicted | Error + warning | 0/2 |
+-| New DB / old media | contradicted | contradicted | Error + warning | 0/2 |
+-| New DB / new media | compatible | compatible | Clean | 2/2 |
+-| Old DB / new media, old paths retained | compatible | compatible | Warning | 1/2 |
+-| Corrupt original at expected path | contradicted | contradicted | Error | 1/2 |
+-| Missing thumbnail | compatible | compatible | Error | 2/2 |
+-
+-“Compatible” means only declared schema and referenced original-file digest checks pass. The newer target is the separately known two-document set, not a completeness guarantee inferred from an older database. Thumbnail and orphan-file coverage differ between the checkers, so the built-in column is not a like-for-like accuracy benchmark.
+-
+-- An internally consistent older backup recovered only one of the two newer originals. Consistency and recovery-goal coverage are separate questions.
+-- Retaining old paths let the older database's original-file checks pass while newer document coverage remained incomplete; Paperless warned about orphaned files.
+-- A corrupted original returned HTTP 200 with wrong bytes. Status-code success is not an integrity check.
+-- A missing thumbnail left original-file checks passing; Paperless reported an error and the real thumbnail route returned 404. The current checker has narrower coverage.
+-
+-## What this permits us to claim
+-
+-Relate can produce dependency witnesses for these scoped checks using real application artifacts. Seven scoped classifications agreed with returned original bytes and with the plain baseline. This is bounded functional evidence, not detection superiority or recovery certification. The plain checker reads SQLite and hashes files without Relate. No timing comparison was run.
+-
+-The graph UI's value remains a hypothesis. Before expanding the product, an engineer unfamiliar with the case must compare it with a readable plain report on a recovery task. Record correctness, missed scope, mistaken conclusions and task time; do not substitute subjective praise for those observations.
+-
+-## Reproduce
+-
+-Use Linux with Python 3.12, Git, uv, and Paperless's documented system dependencies. This command sequence assumes those prerequisites are installed. Run from the RestoreSet repository; the cloned upstream and virtual environment stay outside it:
+-
+-```sh
+-git clone --branch v2.20.15 --depth 1 https://github.com/paperless-ngx/paperless-ngx.git ../paperless-upstream
+-git -C ../paperless-upstream rev-parse HEAD
+-(cd ../paperless-upstream && uv sync --frozen --no-dev --no-default-groups)
+-uv pip install --python ../paperless-upstream/.venv/bin/python relate-db==1.5.0
+-../paperless-upstream/.venv/bin/python experiments/paperless_gate/run_gate.py --upstream ../paperless-upstream --output experiments/paperless_gate/runs/local-reproduction
+-```
+-
+-The runner checks the commit and refuses an existing output directory. Inspect [the protocol](PROTOCOL.md), [runner](run_gate.py), [full results](runs/2026-12-07/results.json), per-case logs and persisted `.rl` graphs. Input snapshots and generated application state are retained in the run directory. These contain only synthetic documents and an unusable-password synthetic account. Django probes create session records, so post-probe SQLite files can differ from the recorded pre-probe hashes; pre-probe DB snapshots remain under `snapshots/`.
+-
+-## Submission status
+-
+-Current challenge: Context, connected. Recovery analysis is our application area, not a named track. Rules: https://relate.devpost.com/rules . Deadline rechecked 7 December: 11 December 2026 at 18:00 PST = 12 December at 03:00 WAT. Internal target: 11 December at 18:00 WAT.
+-
+-Status update 10 December: public source/topics, installed CLI, fresh setup/CI, disclosure, desktop import guards and public demo access are available. Remaining: independent usefulness, real mobile coverage, representative operational validation, final eligibility confirmation and submission. Update 10 December: the current Site is public, the installed CLI and import guards are available, and the interactive examples include two manifests exported from this application experiment alongside the earlier controlled fixtures. The public repository is https://github.com/EdwinJdevops/restoreset . No final contest submission is claimed. A public checkout also carries a compressed raw-evidence archive for the complete run; extract `raw-evidence.zip` inside the run directory to inspect the raw snapshots, graphs and per-case logs described above.
+-
+-Devpost's published demo guidance emphasizes showing working functionality early, a clear user/problem, readable realistic content and reliable judge access. Those presentation choices do not establish usefulness or improve detection. Source: https://info.devpost.com/blog/6-tips-for-making-a-hackathon-demo-video .
+diff --git a/experiments/reference_resolution/README.md b/experiments/reference_resolution/README.md
+deleted file mode 100644
+index 9adac3e..0000000
+--- a/experiments/reference_resolution/README.md
++++ /dev/null
+@@ -1,43 +0,0 @@
+-# Offline reference-reconciliation probe
+-
+-**Research only; not a supported CLI feature.** This replays the existing synthetic Paperless archive without running or modifying Paperless. It joins original-file MD5 values with expected database references and records candidate SHA-256 values. The archive is a trusted repository fixture; this script is not an arbitrary ZIP ingestion service.
+-
+-```sh
+-.venv/bin/python experiments/reference_resolution/run_probe.py \
+-  --archive experiments/paperless_gate/runs/2026-12-07/raw-evidence.zip \
+-  --output /tmp/restoreset-reference-probe.json
+-```
+-
+-The output file must be new. The mixed-backup case links absent `invoice-a.txt` to a same-MD5 candidate `Invoice A renamed.txt`. The unlocated-document control remains unresolved. See the recorded JSON for all seven cases. No files are moved or restored. Candidate matching does not establish identity under adversarial inputs, unique identity among duplicates, completeness, an approved repair or product demand. Existing checksum matching is prior art; global originality is not claimed.
+-
+-## 11 December bounded research prototype
+-
+-`bounded_probe.py` reads trusted frozen Paperless SQLite metadata and enumerates a bounded originals tree. It is separate from the supported `restoreset` CLI. A result never authorizes repair or upgrades a broken reference to checks pass.
+-
+-Generate the synthetic operator kit first, then inspect one generated case:
+-
+-```sh
+-.venv/bin/python experiments/operator_trial/trial.py prepare --output operator-kit
+-.venv/bin/python experiments/reference_resolution/bounded_probe.py \
+-  --database operator-kit/case-A/db.sqlite3 \
+-  --originals operator-kit/case-A/originals \
+-  --output reference-research.json
+-```
+-
+-Both output paths must be new. The JSON report must be outside the originals tree. Exit 0 means the research report was written, not that a recovery or repair is approved. Exit 2 means collection/output failed; no successful conclusion is produced.
+-
+-Default budgets: 124 active documents, 256 original files, 512 inventory entries including directories, 16 path components, 64 MiB per file/database, 512 MiB database plus inventory bytes, and 1024 characters per relative path. These are declared research budgets, not scale or latency benchmarks. The underlying hash reader also enforces its 64 MiB bound. Enumeration is all-or-error within the supplied root; no candidate means none in that successfully enumerated root, not irretrievable loss.
+-
+-Candidates sharing MD5 but differing in SHA-256 are marked `ambiguous_content`; identical content at multiple paths is `ambiguous_paths`. A sole candidate remains `single_unverified_candidate`. An attacker-supplied MD5 and a single colliding object cannot be authenticated by that metadata: the report explicitly retains `authenticity: not_established` and `repair_authorized: false`. SHA-256 describes observed candidate bytes; it does not supply an independently trusted expected SHA-256.
+-
+-The gate checks symlinks, traversal/noncanonical paths, directory references, special files, unreadable inputs, document/entry/file/depth/byte budgets, live SQLite sidecars, unsupported storage, empty scope, certain concurrent mutations, unchanged input bytes, output separation and no-clobber/error behavior. It also uses a published real MD5 collision pair. The recorded final run passed 19 tests without skips and replayed all seven captured cases. See [results](runs/2026-12-11-release/results.json).
+-
+-```sh
+-.venv/bin/python experiments/reference_resolution/run_boundary_gate.py \
+-  --archive experiments/paperless_gate/runs/2026-12-07/raw-evidence.zip \
+-  --output /tmp/restoreset-reference-boundaries
+-```
+-
+-The output directory must be new. Archive replay consumes the trusted repository fixture, not arbitrary user ZIP files. This remains a synthetic/replay gate: no new application restore, representative customer backup or operator trial occurred. Parent-path races, hostile database engines, bind mounts, deliberate evidence forgery and atomic snapshot creation remain outside the threat model. Wall-clock completion on slow/network filesystems is not guaranteed. Use local frozen non-sensitive copies.
+-
+-Collision facts and vectors: Peter Selinger's published MD5 collision demo, https://www.mscs.dal.ca/~selinger/md5collision/ . MD5 security considerations: RFC 6151, https://www.rfc-editor.org/info/rfc6151/ . Retrieved 11 December 2026. The test uses only the raw 128-byte blocks and independently verifies equal MD5 and different SHA-256 values.
+diff --git a/experiments/rollback_gate/README.md b/experiments/rollback_gate/README.md
+deleted file mode 100644
+index 65c88f0..0000000
+--- a/experiments/rollback_gate/README.md
++++ /dev/null
+@@ -1,13 +0,0 @@
+-# Selective-undo proposal gate
+-
+-**Result: do not infer general selective undo from the current observation graph.** Five constructed checks passed, including failures of naive inverses and a positive control. This is a rejection test for a proposed capability, not a feature shipped in the CLI.
+-
+-After installing RestoreSet, run from the repository:
+-
+-```sh
+-.venv/bin/python experiments/rollback_gate/run_gate.py --output /tmp/restoreset-undo-review
+-```
+-
+-The output directory must be new. SQLite writes occur only in memory. The output contains a real Relate observation store and JSON results. No live agent, external database, production data, network call, performance benchmark or vendor evaluation is involved. Historical amounts and actor labels are constructed inputs, not observed incidents.
+-
+-A version guard catches the demonstrated later edits but does not compute a general safe compensation, discover derived reads, or reverse external side effects. Transaction and application semantics remain separate requirements.
+diff --git a/native/BUILD_DECISION.md b/native/BUILD_DECISION.md
+deleted file mode 100644
+index 8318d1b..0000000
+--- a/native/BUILD_DECISION.md
++++ /dev/null
+@@ -1,68 +0,0 @@
+-# RestoreSet build decision — 5 December 2026
+-
+-## Decision
+-
+-Build a local recovery-bundle checker for an engineer preparing a recovery exercise. Its job is to explain which declared application scopes conflict with supplied artifacts, what evidence is missing, and the dependency paths behind each result.
+-
+-This is the current product hypothesis. Customer demand, production usefulness and originality have not been established. Registration is confirmed by Edwin; no account-side registration verification was performed here.
+-
+-## Contest fit
+-
+-The published challenge is Context, connected, with no separately named submission tracks. Our project area is infrastructure recovery; that is our description, not an official track. The chosen store mode is single-file Relate.
+-
+-The current rubric assigns connected context 30 points, functionality 25, usefulness 20, reproducibility 15 and creativity 10. We prioritize a complete, inspectable core workflow. Rules require meaningful Relate use, a new contest-period project, a public GitHub repository with topic `relate`, setup instructions and disclosure of significant AI assistance. We plan both a working reproduction and a public video of at most two minutes.
+-
+-Sources: https://relate.devpost.com/ and https://relate.devpost.com/rules . Recheck before submission. The deadline is 11 December 2026 at 18:00 PST, which is 12 December at 03:00 WAT. Internal target: 11 December at 18:00 WAT.
+-
+-## Problem evidence and prior art
+-
+-- Velero documents that cluster backups are not strictly atomic: https://velero.io/docs/v1.19/how-velero-works/
+-- Kasten documents compatibility guardrails for data-only restores: https://docs.kasten.io/latest/usage/restore/
+-- PostgreSQL documents that WAL recovery does not restore manually edited configuration: https://www.postgresql.org/docs/17/continuous-archiving.html
+-
+-These establish relevant constraints and existing solutions. They do not establish incident frequency or a commercial gap. No Velero/Kasten/PostgreSQL integration is implemented in this checkpoint. Existing tools must be credited, not portrayed as incapable of dependency checks.
+-
+-## Core workflow and architecture
+-
+-| Component | Responsibility | Evidence boundary |
+-| --- | --- | --- |
+-| Importer | Read actual snapshot schema/references and supplied file digests | Supports controlled SQLite schema and flat regular files only |
+-| Persistent Relate graph | Store application scopes, snapshots and required object versions with dependency edges | Reopened after writes; graph is trusted local input, not an authenticated attestation |
+-| Cypher checks | Traverse dependencies and return compatible, contradicted or unknown with witness paths | Evaluates declared requirements, not all possible recovery failure modes |
+-| CLI and evidence export | Present a result engineers can reproduce and inspect | Current CLI runs experiments; a general user-bundle interface remains to be built |
+-
+-In the multi-application experiment, invoices and receipts share one actual local file; catalog uses another. Shared corruption should implicate exactly the first two. Changing the receipts database reference to the catalog artifact should change that result without changing the corrupted invoice bytes. Withholding shared inventory should yield unknown only for its dependents.
+-
+-The plain Python traversal is an independent execution baseline, but it uses the same importer. It does not validate importer correctness. The application-read oracle executes each tiny app's fixed read contract on the generated SQLite/file bundle. This is not an independently developed production application or a full disaster-recovery drill.
+-
+-## Engineering acceptance gates
+-
+-1. **Observed checkpoint:** verify simple failures, correct scope isolation, unknown evidence propagation, graph persistence, missing edges and malformed evidence. Record the actual results rather than declaring success in advance.
+-2. **Real application:** adapt to an application developed independently of the checker; restore into a fresh directory and run its real functional checks. Record every falsely compatible result and its cause.
+-3. **Useful explanation:** another engineer investigates unfamiliar failures with the graph output and a plain manifest report. Record findings and confusion; do not invent time savings or user feedback.
+-4. **Reproducibility:** clean environment setup, pinned dependency, inspectable data store, public code, attribution and AI disclosure.
+-5. **Submission:** complete description, runnable core, two-minute video and repository topic. Finish by the internal target, leaving time for submission issues.
+-
+-Gate 1 alone does not justify proceeding with a large interface. Gates 2 and 3 determine whether further product investment is warranted. If a simple manifest checker serves the intended user equally well, simplify the product or revise the hypothesis.
+-
+-## Solo scope and operating limits
+-
+-The initial user is a platform/operations engineer with an exported local bundle. There is no need for cloud credentials, a paid model API, a hosted service, autonomous remediation or production writes. No external messages were sent to prospective users.
+-
+-The graph engine must fit the data in memory and has one writing process per persistent store; choose a per-bundle snapshot and single-process analysis. See https://relatedb.ai/docs/reference/limitations/ . No production scale, latency improvement, security certification or restore guarantee is claimed.
+-
+-Importers will need explicit resource bounds, format validation and stable provenance before accepting arbitrary user data. The current trust assumptions exclude concurrent filesystem mutation, malicious SQLite files and hostile graph rewriting. Hashes detect differences under the stated assumptions; they do not authenticate whoever supplied the evidence.
+-
+-## Delivery order
+-
+-5 December: freeze the problem, run multi-application controls and publish the evidence checkpoint.
+-
+-6–7 December: independent application restore exercise and minimal CLI importer. These are proposed work targets, not completed work or scheduled automation.
+-
+-8–9 December: external user evaluation if a suitable engineer is available; use findings to refine the core output and limits.
+-
+-10 December: clean reproduction and demonstration recording.
+-
+-11 December: final review and submission by 18:00 WAT internal target.
+-
+-Resources currently needed: the available local execution environment and the installed Relate package. Additional access should be requested only when a concrete next experiment requires it. The personal eligibility exclusion declaration remains unconfirmed; registration alone does not override the official rules.
+diff --git a/native/README.md b/native/README.md
+index 5964963..ed655b1 100644
+--- a/native/README.md
++++ b/native/README.md
+@@ -1,77 +1,8 @@
+-# RestoreSet: first feasibility experiment
++# Native Relate commands
+ 
+-Historical feasibility record. The current Paperless scanner, public reproduction commands and validation status are documented in the top-level README, `SCOPE.md` and `docs/VALIDATION.md`. The original experiments below retain their narrower fixture scope.
+-
+-Started 5 December 2026 for the Relate by Neo4j Hackathon. Solo entrant: Edwin Jonathan Chibuike. AI assistance: ChatGPT/Codex designed, implemented and executed this checkpoint. No earlier project source was reused.
+-
+-This is a narrow local experiment, not a completed hackathon entry or production recovery tool. It asks whether a supplied application contract, SQLite snapshot and referenced files agree. It does not perform production restores, integrate with vendor backup products, prove backup consistency, or certify recoverability.
+-
+-## Reproduce
+-
+-Python 3.12 was used for the recorded run. From this directory:
++`python/restoreset_cli/` implements the installed `restoreset` command; `native/` retains import-compatible entry points used by `python -m unittest discover -s native -v`.
+ 
+ ```sh
+-python3 -m venv .venv
+-.venv/bin/python -m pip install -r requirements.txt
+-.venv/bin/python -m unittest -v
+-.venv/bin/python restoreset.py --output evidence/reproduction
+-.venv/bin/python multi_bundle.py --output evidence/multi-reproduction
++.venv/bin/python -m unittest discover -s native -v
++.venv/bin/python scripts/cli_smoke.py
+ ```
+-
+-The output directory must not already exist. Choose a new directory for another run. No credentials, model calls, cloud account or network access are required after installing the dependency.
+-
+-## How Relate is used
+-
+-The importer reads schema metadata and document references from actual SQLite files, and hashes the supplied local files. It builds `bundle -> database -> document requirement` relationships in the actual embedded Relate engine. A parameterized Cypher traversal returns each reachable requirement, its evidence, witness path and comparison result. Python aggregates those results. The graph is closed and reopened read-only before analysis; each case has a persistent `evidence.rl` file.
+-
+-The graph file includes an import-completion marker and expected node/edge counts. Incomplete imports, empty contracts, disconnected nodes, duplicate IDs/edges, cycles and dependency paths beyond 16 edges are rejected. These checks detect accidental incompleteness, not malicious rewriting by someone who can alter the whole graph.
+-
+-## Recorded outcomes
+-
+-| Case | Graph outcome | Application read contract |
+-| --- | --- | --- |
+-| Matching artifacts | compatible | succeeds |
+-| Correct filename, wrong bytes | contradicted | fails |
+-| Referenced file absent from supplied bundle | contradicted | fails |
+-| Object inventory withheld | unknown | succeeds, but the checker lacks that evidence |
+-| Wrong database schema | contradicted | fails |
+-
+-The Python traversal baseline agrees with Relate. There is no demonstrated speed, accuracy or commercial advantage over a plain checker. The graph's proposed value is inspectable dependency explanations; this still needs a user evaluation.
+-
+-## Multi-application checkpoint
+-
+-`multi_bundle.py` adds three controlled application scopes and a genuinely shared local file. Its four cases cover matching artifacts, shared corruption, withheld inventory and a changed database dependency. Each scope is checked against the plain Python baseline and the tiny application's actual read contract. `evidence/multi-run/results.json` records the results and witness paths.
+-
+-The missing-evidence flag must be an explicit boolean. A missing flag in a persisted graph is rejected instead of silently becoming a compatible result. Unknown application scopes are rejected.
+-
+-See `BUILD_DECISION.md` for the contest mapping, architecture, prior art, evidence boundaries and remaining gates.
+-
+-`compatible` means only that these declared schema and file-digest checks passed. An unknown or contradictory result never becomes compatible merely because a dependency lookup is empty. A recorded file digest is not an authenticated attestation.
+-
+-## Evidence and limits
+-
+-`evidence/first-run/results.json` contains raw results, witness paths, graph/database hashes and the independent application's observed read result. `test-results.txt` records the verification run. `environment.json` records the interpreter, package version and platform.
+-
+-The tiny application's schema requirement is explicit and fixed at version 2. The data is controlled and generated. There is no PostgreSQL, Kubernetes, Velero, Kasten, distributed transaction, recovery-point, encryption-key or production integration in this checkpoint. Do not infer support for them from the research links.
+-
+-The importer supports flat regular filenames only. It rejects traversal and symlinks in the objects directory. It has not been hardened for arbitrary untrusted database files, oversized input, concurrent mutation, hostile file systems or Internet exposure. Keep input and graph stores local and trusted.
+-
+-## Decision gates
+-
+-1. Interview an engineer who performs recovery exercises; determine whether the explanation saves useful investigation work.
+-2. Compare a multi-dependency case against a simple manifest checker, without hiding baseline results.
+-3. Add a real application restore drill and record what the declared checks miss.
+-4. Inspect further prior art and competing entries before any novelty claim.
+-5. Finish independent installation, usable presentation and the submission package before claiming readiness.
+-
+-## Sources
+-
+-- Registration: https://relate.devpost.com/
+-- Official rules: https://relate.devpost.com/rules
+-- Python API guide: https://relatedb.ai/docs/guides/embed/python/
+-- Limitations: https://relatedb.ai/docs/reference/limitations/
+-- Velero's documented non-atomic-backup caveat: https://velero.io/docs/v1.19/how-velero-works/
+-- Kasten's documented data-only restore guardrails: https://docs.kasten.io/latest/usage/restore/
+-- PostgreSQL 17's configuration/WAL distinction: https://www.postgresql.org/docs/17/continuous-archiving.html
+-
+-These sources establish relevant technical constraints and prior art. They do not establish incident frequency, customer demand, originality or winning odds.
+diff --git a/python/restoreset_cli/__init__.py b/python/restoreset_cli/__init__.py
+index 0188cdc..3c9673f 100644
+--- a/python/restoreset_cli/__init__.py
++++ b/python/restoreset_cli/__init__.py
+@@ -1,2 +1,2 @@
+-"""RestoreSet developer preview: bounded offline evidence inspection."""
+-__version__ = "0.1.0"
++"""Offline recovery-set evidence inspection for Paperless-ngx backups."""
++__version__ = "0.1.1"
+diff --git a/python/restoreset_cli/certificates.py b/python/restoreset_cli/certificates.py
+index b526c63..9fae5e0 100644
+--- a/python/restoreset_cli/certificates.py
++++ b/python/restoreset_cli/certificates.py
+@@ -5,6 +5,7 @@ import json
+ from pathlib import Path
+ import re
+ import subprocess
++import shutil
+ import tempfile
+ 
+ from .evidence import read_evidence, read_json
+@@ -14,11 +15,18 @@ NAMESPACE = "restoreset-evidence-v1"
+ ARTIFACTS = ("evidence.rl", "manifest.json", "findings.json", "report.html", "SHA256SUMS.json")
+ 
+ 
++def require_ssh_keygen():
++    if shutil.which("ssh-keygen") is None:
++        raise ValueError("ssh-keygen is missing; install OpenSSH client (Debian/Ubuntu: sudo apt-get install openssh-client).")
++
++
+ def canonical(value: dict) -> bytes:
+     return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode() + b"\n"
+ 
+ 
+ def execute(args: list[str], data: bytes) -> bytes:
++    if shutil.which("ssh-keygen") is None:
++        raise ValueError("ssh-keygen is missing; install OpenSSH client (Debian/Ubuntu: sudo apt-get install openssh-client).")
+     result = subprocess.run(args, input=data, capture_output=True, timeout=30)
+     if result.returncode:
+         raise ValueError(f"ssh-keygen failed: {result.stderr.decode(errors='replace').strip()}")
+@@ -60,6 +68,7 @@ def verify_signature(certificate: Path, allowed_signers: Path) -> dict:
+ 
+ 
+ def certify(evidence: Path, key: Path, identity: str, allowed_signers: Path, output: Path, previous: Path | None = None) -> dict:
++    require_ssh_keygen()
+     if output.exists() or output.is_symlink():
+         raise FileExistsError("refusing to overwrite certificate")
+     _, report, directory = read_evidence(evidence)
+@@ -86,6 +95,7 @@ def certify(evidence: Path, key: Path, identity: str, allowed_signers: Path, out
+ 
+ 
+ def verify_cert(certificate: Path, allowed_signers: Path, evidence: Path) -> dict:
++    require_ssh_keygen()
+     payload = verify_signature(certificate, allowed_signers)
+     _, report, directory = read_evidence(evidence)
+     for name, expected in payload["artifacts"].items():
+@@ -93,11 +103,11 @@ def verify_cert(certificate: Path, allowed_signers: Path, evidence: Path) -> dic
+             raise ValueError(f"certificate artifact mismatch: {name}")
+     if payload["result"] != report:
+         raise ValueError("signed result differs from persisted graph result")
+-    return {"verified": True, "certificate_sha256": regular_hashes(certificate)[1], "sequence": payload["sequence"],
+-            "meaning": "allowed signer signed these evidence bytes and computed comparisons; no recovery guarantee"}
++    return {"verified": True, "certificate_sha256": regular_hashes(certificate)[1], "sequence": payload["sequence"]}
+ 
+ 
+ def verify_ledger(certificates: list[Path], allowed_signers: Path, expected_head: str) -> dict:
++    require_ssh_keygen()
+     if not 1 <= len(certificates) <= 256 or not re.fullmatch("[0-9a-f]{64}", expected_head):
+         raise ValueError("supply 1–256 ordered certificates and a trusted SHA-256 head")
+     previous = None
+@@ -108,5 +118,4 @@ def verify_ledger(certificates: list[Path], allowed_signers: Path, expected_head
+         previous = regular_hashes(certificate)[1]
+     if previous != expected_head:
+         raise ValueError("ledger head differs from trusted expected head (possible truncation)")
+-    return {"verified": True, "certificates": len(certificates), "head_sha256": previous,
+-            "meaning": "signature/hash chain matches this external head; no global append-only or completeness guarantee"}
++    return {"verified": True, "certificates": len(certificates), "head_sha256": previous}
+diff --git a/python/restoreset_cli/cli.py b/python/restoreset_cli/cli.py
+index 89ccb1a..a0282a2 100644
+--- a/python/restoreset_cli/cli.py
++++ b/python/restoreset_cli/cli.py
+@@ -5,12 +5,12 @@ import argparse
+ import hashlib
+ import json
+ import sys
+-from importlib.resources import files
+ from pathlib import Path
+ 
+ from . import __version__
++from .demo import demo
+ from .collector import MAX_FILE, scan
+-from .core import build_store, graph_report
++from .core import graph_report
+ from .report import html_report, render
+ from .locate import locate, text_plan
+ from .certificates import certify, verify_cert, verify_ledger
+@@ -20,39 +20,19 @@ def inspect(store: Path, root: str) -> dict:
+     if store.is_symlink() or not store.is_file() or store.stat().st_size > MAX_FILE:
+         raise ValueError("supply a trusted regular Relate file of at most 64 MiB")
+     report = graph_report(store, root)
+-    report["scope"] = "declared graph comparisons only; inspect each source"
+     if not any(check["expected"] != "" for check in report["checks"]):
+         raise ValueError("scope has no comparable requirement")
+     return report
+ 
+ 
+-def demo(output: Path) -> dict:
+-    if output.exists():
+-        raise FileExistsError("refusing to overwrite an evidence directory")
+-    evidence = json.loads(files("restoreset_cli").joinpath("samples/paperless-conflict.json").read_text())
+-    output.mkdir(parents=True, exist_ok=False)
+-    store = output / "evidence.rl"
+-    build_store(store, evidence["nodes"], [tuple(edge) for edge in evidence["edges"]])
+-    report = inspect(store, "paperless")
+-    evidence["limits"] = "Synthetic ORM-seeded Paperless v2.20.15 example. " + evidence["limits"]
+-    evidence["native_graph_sha256"] = hashlib.sha256(store.read_bytes()).hexdigest()
+-    evidence["native_reference"] = {"paperless": graph_report(store, "paperless")}
+-    (output / "manifest.json").write_text(json.dumps(evidence, indent=2) + "\n")
+-    (output / "findings.json").write_text(render(report, "paperless", "json"))
+-    (output / "report.html").write_text(html_report(report, "paperless"))
+-    sums = {name: hashlib.sha256((output / name).read_bytes()).hexdigest()
+-            for name in ("evidence.rl", "manifest.json", "findings.json", "report.html")}
+-    (output / "SHA256SUMS.json").write_text(json.dumps(sums, indent=2) + "\n")
+-    return report
+-
+ 
+ def main(argv: list[str] | None = None) -> int:
+-    parser = argparse.ArgumentParser(prog="restoreset", description="Offline recovery-set evidence inspection. Developer preview; no recovery certification.")
++    parser = argparse.ArgumentParser(prog="restoreset", description="Offline recovery-set evidence inspection for Paperless-ngx backups.")
+     parser.add_argument("--version", action="version", version=f"restoreset {__version__}")
+     commands = parser.add_subparsers(dest="command", required=True)
+-    sample = commands.add_parser("demo", help="create a portable synthetic conflict example and offline HTML report")
++    sample = commands.add_parser("demo", help="write 12 SQLite document rows, original files and evidence.rl")
+     sample.add_argument("--output", required=True, type=Path, help="new directory; must not already exist")
+-    scanner = commands.add_parser("scan-paperless", help="read a frozen supported SQLite backup and original files")
++    scanner = commands.add_parser("scan-paperless", help="read Paperless SQLite rows and original-file MD5 values")
+     scanner.add_argument("--database", required=True, type=Path)
+     scanner.add_argument("--originals", required=True, type=Path)
+     scanner.add_argument("--output", required=True, type=Path, help="new evidence directory")
+@@ -98,7 +78,7 @@ def main(argv: list[str] | None = None) -> int:
+         if args.command == "demo":
+             report = demo(args.output)
+             print(render(report, "paperless", "text"), end="")
+-            print(f"Synthetic example created: {args.output.resolve()}\nOpen report.html offline or import manifest.json in the workbench.")
++            print(f"12-document example created: {args.output.resolve()}\nOpen report.html or import manifest.json in the workbench.")
+             return 0  # Successful example creation; the intentionally conflicting check is inspected separately.
+         if args.command == "scan-paperless":
+             report = scan(args.database, args.originals, args.output)
+diff --git a/python/restoreset_cli/core.py b/python/restoreset_cli/core.py
+index 1dc0e7c..f0e290e 100644
+--- a/python/restoreset_cli/core.py
++++ b/python/restoreset_cli/core.py
+@@ -120,7 +120,7 @@ def build_store(store: Path, nodes: list[dict], edges: list[tuple[str, str]]) ->
+         raise FileExistsError("refusing to overwrite a graph store")
+     with relate.connect(str(store)) as db:
+         for node in nodes:
+-            db.execute("CREATE (:Artifact {id:$id, expected:$expected, observed:$observed, known:$known, source:$source})", node)
++            db.execute("CREATE (:Artifact {id:$id, expected:$expected, observed:$observed, known:$known, source:$source, failure_class:$failure_class})", {**node, "failure_class": node.get("failure_class", "")})
+         for a, b in edges:
+             db.execute("MATCH (a:Artifact {id:$a}), (b:Artifact {id:$b}) CREATE (a)-[:REQUIRES]->(b)", {"a": a, "b": b})
+         db.execute("MATCH (r:Artifact {id:'bundle'}) SET r.import_complete = true, r.expected_nodes = $nodes, r.expected_edges = $edges",
+@@ -141,11 +141,12 @@ def graph_report(store: Path, root: str = "bundle") -> dict:
+         if root not in {node["id"] for node in nodes}:
+             raise ValueError("unknown application scope")
+         rows = [dict(row) for row in db.execute(REACHABLE, {"root": root})]
++        labels = {r["id"]: r["failure_class"] for r in db.execute("MATCH (a:Artifact) RETURN a.id AS id, a.failure_class AS failure_class") if r["failure_class"]}
+     if not rows:
+         raise ValueError("graph contains no reachable checks")
+     states = {row["status"] for row in rows}
+     status = "contradicted" if "contradicted" in states else "unknown" if "unknown" in states else "compatible"
+-    return {"status": status, "scope": "declared schema and referenced file digests only", "checks": rows}
++    return {"status": status, "scope": "declared schema and referenced file digests only", "checks": rows, **({"failure_classes": labels} if labels else {})}
+ 
+ 
+ def baseline_report(nodes: list[dict], edges: list[tuple[str, str]], root: str = "bundle") -> list[dict]:
+@@ -161,7 +162,7 @@ def baseline_report(nodes: list[dict], edges: list[tuple[str, str]], root: str =
+         if node_id != root:
+             node = by_id[node_id]
+             status = "unknown" if not node["known"] else "compatible" if node["expected"] == node["observed"] else "contradicted"
+-            result.append({**node, "status": status, "witness": witness})
++            result.append({**{field:node[field] for field in ("id","expected","observed","known","source")}, "status": status, "witness": witness})
+         for child in adjacency[node_id]:
+             stack.append((child, witness + [child]))
+     return sorted(result, key=lambda r: (r["id"], r["witness"]))
+diff --git a/python/restoreset_cli/demo.py b/python/restoreset_cli/demo.py
+new file mode 100644
+index 0000000..ac20885
+--- /dev/null
++++ b/python/restoreset_cli/demo.py
+@@ -0,0 +1,60 @@
++"""Generate the twelve-document SQLite/original-file example."""
++import hashlib
++import json
++from pathlib import Path
++import sqlite3
++
++from .collector import collect
++from .core import build_store, graph_report
++from .report import render, html_report
++
++
++def demo(output: Path) -> dict:
++    if output.exists():
++        raise FileExistsError('refusing to overwrite an evidence directory')
++    output.mkdir(parents=True)
++    originals=output/'originals'; originals.mkdir()
++    database=output/'database.sqlite3'
++    classes={10:'missing',11:'byte-flipped',12:'truncated'}
++    backup=output/'backups/2026-12-11';(backup/'originals').mkdir(parents=True)
++    (backup/'backup.json').write_text(json.dumps({'captured_at':'2026-12-11T00:00:00Z','originals':'originals'})+'\n')
++    with sqlite3.connect(database) as db:
++        db.execute('CREATE TABLE documents_document (id INTEGER PRIMARY KEY, filename TEXT, checksum TEXT, storage_type TEXT, deleted_at TEXT)')
++        for number in range(1,13):
++            name=f'document-{number:02}.txt'
++            expected=(f'Paperless document {number:02}: original bytes for recovery.\n').encode()
++            db.execute('INSERT INTO documents_document VALUES (?, ?, ?, ?, NULL)',(number,name,hashlib.md5(expected).hexdigest(),'unencrypted'))
++            (backup/'originals'/name).write_bytes(expected)
++            actual=expected
++            if number==10: continue
++            if number==11:
++                value=bytearray(expected);value[0]^=1;actual=bytes(value)
++            if number==12: actual=expected[:len(expected)//2]
++            (originals/name).write_bytes(actual)
++    evidence=collect(database,originals)
++    for node in evidence['nodes']:
++        if node['id'].startswith('document:'):
++            number=int(node['id'].split(':')[1])
++            node['failure_class']=classes.get(number,'')
++    evidence['title']='12 Paperless documents: 9 match, 3 fail'
++    evidence['example_failure_labels']='demo.py creates document:10 absent, document:11 with one flipped bit, document:12 with half the bytes; these labels are creation facts, not inference from MD5.'
++    store=output/'evidence.rl'
++    build_store(store,evidence['nodes'],[tuple(edge) for edge in evidence['edges']])
++    report=graph_report(store,'paperless')
++    evidence['native_reference']={'paperless':report}
++    evidence['native_graph_sha256']=hashlib.sha256(store.read_bytes()).hexdigest()
++    (output/'manifest.json').write_text(json.dumps(evidence,indent=2)+'\n')
++    from .locate import locate
++    plan=locate(output,[backup])
++    for item in plan['plan']:
++        for candidate in item.get('equally_new_candidates',[]):
++            candidate['backup']=Path(candidate['backup']).relative_to(output.resolve()).as_posix()
++        if item.get('selected'):
++            item['selected']['backup']=Path(item['selected']['backup']).relative_to(output.resolve()).as_posix() if Path(item['selected']['backup']).is_absolute() else item['selected']['backup']
++    evidence['matching_copies']=plan['plan']
++    (output/'manifest.json').write_text(json.dumps(evidence,indent=2)+'\n')
++    (output/'findings.json').write_text(render(report,'paperless','json'))
++    (output/'report.html').write_text(html_report(report,'paperless'))
++    sums={name:hashlib.sha256((output/name).read_bytes()).hexdigest() for name in ('evidence.rl','manifest.json','findings.json','report.html')}
++    (output/'SHA256SUMS.json').write_text(json.dumps(sums,indent=2)+'\n')
++    return report
+diff --git a/python/restoreset_cli/evidence.py b/python/restoreset_cli/evidence.py
+index 063fdd0..370a175 100644
+--- a/python/restoreset_cli/evidence.py
++++ b/python/restoreset_cli/evidence.py
+@@ -1,4 +1,4 @@
+-"""Read and cross-check a bounded persisted evidence bundle."""
++"""Read and cross-check a persisted evidence bundle."""
+ import json
+ from pathlib import Path
+ 
+@@ -8,7 +8,7 @@ from .files import regular_hashes
+ 
+ def read_json(path: Path, limit: int = 1024 * 1024) -> dict:
+     if path.is_symlink() or not path.is_file() or path.stat().st_size > limit:
+-        raise ValueError("expected a bounded regular JSON file")
++        raise ValueError("expected a regular JSON file within its byte limit")
+     data = path.read_bytes()
+     if len(data) > limit:
+         raise ValueError("JSON exceeded its byte budget")
+diff --git a/python/restoreset_cli/files.py b/python/restoreset_cli/files.py
+index 909499d..da6d418 100644
+--- a/python/restoreset_cli/files.py
++++ b/python/restoreset_cli/files.py
+@@ -1,4 +1,4 @@
+-"""Bounded local file reads shared by collectors and recovery plans."""
++"""Size-limited local file reads shared by collectors and recovery plans."""
+ import hashlib
+ import os
+ from pathlib import Path, PurePosixPath
+diff --git a/python/restoreset_cli/locate.py b/python/restoreset_cli/locate.py
+index 31868a3..c31fd26 100644
+--- a/python/restoreset_cli/locate.py
++++ b/python/restoreset_cli/locate.py
+@@ -55,7 +55,7 @@ def locate(evidence: Path, backups: list[Path]) -> dict:
+                       "comparison_basis": "supplied MD5 only; observed SHA-256 separates known differing candidates"})
+     return {"format": "restoreset-locate-v1", "read_only": True, "repair_authorized": False, "plan": plans,
+             "indexes": indexes, "input_bytes": total,
+-            "limits": "captured_at is supplied metadata; MD5 matches do not authenticate identity; no copy is performed; not_found is limited to the supplied bounded backups"}
++            "limits": "captured_at is supplied metadata; MD5 matches do not authenticate identity; no copy is performed; not_found is limited to the supplied backups"}
+ 
+ 
+ def text_plan(result: dict) -> str:
+diff --git a/python/restoreset_cli/report.py b/python/restoreset_cli/report.py
+index af3ce9c..3ca87c9 100644
+--- a/python/restoreset_cli/report.py
++++ b/python/restoreset_cli/report.py
+@@ -3,14 +3,24 @@ from __future__ import annotations
+ 
+ import html
+ import json
++import re
+ 
+ LABELS = {"compatible": "CHECKS PASS", "contradicted": "CONFLICT", "unknown": "UNKNOWN"}
+-LIMITS = "Declared comparisons only. No recovery guarantee, authenticated attestation or automatic repair."
++
++
++def comparison_scope(report):
++    checks=[row for row in report["checks"] if row["expected"]]
++    basis="stored MD5 vs actual file" if checks and all(re.fullmatch("[0-9a-f]{32}",c["expected"]) for c in checks) else "stored requirements vs observations"
++    return f"Scope: {len(checks)} checks, {basis}, read-only."
+ 
+ 
+ def text_report(report: dict, root: str) -> str:
+     checks = [row for row in report["checks"] if row["expected"] != ""]
+-    lines = ["RestoreSet | offline recovery evidence", f"Scope: {root}", f"Result: {LABELS[report['status']]}", LIMITS, ""]
++    lines = ["RestoreSet | offline recovery evidence", comparison_scope(report), f"Result: {LABELS[report['status']]}", ""]
++    passed=sum(row["status"]=="compatible" for row in checks)
++    lines.insert(3, f"{len(checks)} documents | {passed} match | {len(checks)-passed} fail")
++    if report.get("failure_classes"):
++        lines.insert(4, "Failure classes: " + ", ".join(dict.fromkeys(report["failure_classes"].values())))
+     for check in checks:
+         lines.extend([f"{LABELS[check['status']]}  {check['id']}", f"  required: {check['expected']}",
+                       f"  observed: {check['observed'] if check['known'] else 'unknown / withheld'}",
+@@ -42,12 +52,11 @@ def html_report(report: dict, root: str) -> str:
+             "border-radius:8px;padding:20px;margin:20px 0}h2{font-size:1.15rem}.status{font-weight:700;letter-spacing:.08em}"
+             "dt{font-weight:650}dd{margin:4px 0 16px;font:14px/1.7 ui-monospace,monospace;overflow-wrap:anywhere}"
+             "p{overflow-wrap:anywhere}@media print{body{background:white}article{break-inside:avoid}}</style><main>"
+-            f"<p>RESTORESET / OFFLINE EVIDENCE</p><h1>{esc(LABELS[report['status']])}</h1><p>Scope: {esc(root)}</p>"
+-            f"<p>{esc(LIMITS)} This report was computed from a supplied Relate store; it performs no live checks.</p>"
++            f"<p>RESTORESET / OFFLINE EVIDENCE</p><h1>{esc(LABELS[report['status']])}</h1><p>{esc(comparison_scope(report))}</p>"
+             + "".join(cards) + "</main></html>\n")
+ 
+ 
+ def render(report: dict, root: str, format: str) -> str:
+     if format == "json":
+-        return json.dumps({"format": "restoreset-inspection-v1", "root": root, **report, "limits": LIMITS}, indent=2) + "\n"
++        return json.dumps({"format": "restoreset-inspection-v1", "root": root, **report, "scope": comparison_scope(report)}, indent=2) + "\n"
+     return html_report(report, root) if format == "html" else text_report(report, root)
+diff --git a/python/restoreset_cli/samples/paperless-conflict.json b/python/restoreset_cli/samples/paperless-conflict.json
+index cec95de..c14f2c4 100644
+--- a/python/restoreset_cli/samples/paperless-conflict.json
++++ b/python/restoreset_cli/samples/paperless-conflict.json
+@@ -1,6 +1,6 @@
+ {
+   "schema_version": 1,
+-  "title": "Paperless original-file evidence",
++  "title": "12 Paperless documents: 9 match, 3 fail",
+   "evidence_kind": "paperless-sqlite",
+   "roots": [
+     "paperless"
+@@ -29,10 +29,99 @@
+     },
+     {
+       "id": "document:1",
+-      "expected": "78283c33375388ff12ec47691efeee4a",
++      "expected": "12330b28163d0ee6e613197051889b68",
++      "observed": "12330b28163d0ee6e613197051889b68",
++      "known": true,
++      "source": "documents_document:id=1 -> originals/document-01.txt; MD5 from supplied DB",
++      "failure_class": ""
++    },
++    {
++      "id": "document:2",
++      "expected": "2ca0a761359a0accf345d7dc8724a838",
++      "observed": "2ca0a761359a0accf345d7dc8724a838",
++      "known": true,
++      "source": "documents_document:id=2 -> originals/document-02.txt; MD5 from supplied DB",
++      "failure_class": ""
++    },
++    {
++      "id": "document:3",
++      "expected": "8e3ca8921e5fecd61ee79d217d9e6105",
++      "observed": "8e3ca8921e5fecd61ee79d217d9e6105",
++      "known": true,
++      "source": "documents_document:id=3 -> originals/document-03.txt; MD5 from supplied DB",
++      "failure_class": ""
++    },
++    {
++      "id": "document:4",
++      "expected": "e80e8a0127c6d1920e7817212b7ea7e7",
++      "observed": "e80e8a0127c6d1920e7817212b7ea7e7",
++      "known": true,
++      "source": "documents_document:id=4 -> originals/document-04.txt; MD5 from supplied DB",
++      "failure_class": ""
++    },
++    {
++      "id": "document:5",
++      "expected": "5a13d32990aa013a8a6dee5ae8b03d69",
++      "observed": "5a13d32990aa013a8a6dee5ae8b03d69",
++      "known": true,
++      "source": "documents_document:id=5 -> originals/document-05.txt; MD5 from supplied DB",
++      "failure_class": ""
++    },
++    {
++      "id": "document:6",
++      "expected": "cfef154f611fc357938e07f54b9a9813",
++      "observed": "cfef154f611fc357938e07f54b9a9813",
++      "known": true,
++      "source": "documents_document:id=6 -> originals/document-06.txt; MD5 from supplied DB",
++      "failure_class": ""
++    },
++    {
++      "id": "document:7",
++      "expected": "35dc1d573610cb0332f590babbee7a19",
++      "observed": "35dc1d573610cb0332f590babbee7a19",
++      "known": true,
++      "source": "documents_document:id=7 -> originals/document-07.txt; MD5 from supplied DB",
++      "failure_class": ""
++    },
++    {
++      "id": "document:8",
++      "expected": "557029a1902df74ea4db2282f43a97f8",
++      "observed": "557029a1902df74ea4db2282f43a97f8",
++      "known": true,
++      "source": "documents_document:id=8 -> originals/document-08.txt; MD5 from supplied DB",
++      "failure_class": ""
++    },
++    {
++      "id": "document:9",
++      "expected": "7f72c756ea057a227a999e83988df3ab",
++      "observed": "7f72c756ea057a227a999e83988df3ab",
++      "known": true,
++      "source": "documents_document:id=9 -> originals/document-09.txt; MD5 from supplied DB",
++      "failure_class": ""
++    },
++    {
++      "id": "document:10",
++      "expected": "7710c8b94d3165c779686bdb910b0b35",
+       "observed": "absent",
+       "known": true,
+-      "source": "documents_document:id=1 -> originals/invoice-a.txt; MD5 from supplied DB"
++      "source": "documents_document:id=10 -> originals/document-10.txt; MD5 from supplied DB",
++      "failure_class": "missing"
++    },
++    {
++      "id": "document:11",
++      "expected": "23b1ac575b8e0d49c47e444f4088738a",
++      "observed": "b87acbda04f9a358e07c55fbfe88e0c2",
++      "known": true,
++      "source": "documents_document:id=11 -> originals/document-11.txt; MD5 from supplied DB",
++      "failure_class": "byte-flipped"
++    },
++    {
++      "id": "document:12",
++      "expected": "5543ec84be4a34b10e96b24316cadc40",
++      "observed": "0f47c8ed46f8ebe4b14cfd9e43b06946",
++      "known": true,
++      "source": "documents_document:id=12 -> originals/document-12.txt; MD5 from supplied DB",
++      "failure_class": "truncated"
+     }
+   ],
+   "edges": [
+@@ -47,12 +136,78 @@
+     [
+       "database",
+       "document:1"
++    ],
++    [
++      "database",
++      "document:2"
++    ],
++    [
++      "database",
++      "document:3"
++    ],
++    [
++      "database",
++      "document:4"
++    ],
++    [
++      "database",
++      "document:5"
++    ],
++    [
++      "database",
++      "document:6"
++    ],
++    [
++      "database",
++      "document:7"
++    ],
++    [
++      "database",
++      "document:8"
++    ],
++    [
++      "database",
++      "document:9"
++    ],
++    [
++      "database",
++      "document:10"
++    ],
++    [
++      "database",
++      "document:11"
++    ],
++    [
++      "database",
++      "document:12"
+     ]
+   ],
+   "captured_artifacts": {
+-    "database.sqlite3": "dd7813988724e993067c72072bd65d6c2be367da0a869d520c3a3f54f87984e4"
++    "database.sqlite3": "35859b0324be0b55d6778ecef9502a22fca98bb6eaf8ead3be350fe1c0da9725",
++    "originals/document-01.txt": "20d96874cb2f42219650299c58f369429ee77ef97d13cf99ce5e8cf12bff53a3",
++    "originals/document-02.txt": "7db4d5225865937c4b6c9be1aa45663aa79ff38e3b020e35ef27060c5a2d94e5",
++    "originals/document-03.txt": "6a3c3783ce90e014f2b6607513a903cd95c3dee4bacfdc299497ab447b6dc385",
++    "originals/document-04.txt": "36f270e7080db9dc30ab4dc829db8f85216007c6dc2de2b3828e54f85ca7cab6",
++    "originals/document-05.txt": "3d95467dcf234a07eb1d65bb2d5f284b67d5ce1e265e58a3bd7fc73f404ae619",
++    "originals/document-06.txt": "f19592cb3d655a820e6311bcb59ed9b4be100ca3f59dd8baed36b3d0c85e1cfc",
++    "originals/document-07.txt": "42061aebd72f2a63708b84b1aca91d07e3fddc2102579af07a5a15f789dcbac2",
++    "originals/document-08.txt": "84c8f2db8bada8c4a8e756fd3df75547a2d401a849c3b8961309d52822c38e63",
++    "originals/document-09.txt": "e951ad26c28e365d77241b7e06c00502b11d6e302ff2e20bfa99e60d6897d7a6",
++    "originals/document-11.txt": "50fa435243c3516ef11a93753add8fbeb6b52b8543a1ee8cc10e8cea9c673687",
++    "originals/document-12.txt": "5dd400fecaf9e560e325cb72e6f9887bdc3c8a59080fcddea217fe2c05327d0f"
++  },
++  "limits": "Active unencrypted documents with explicit filenames only; original-file MD5 agreement with supplied database rows. No schema compatibility, thumbnails, archives, omitted-document discovery, recovery certification or authenticated attestation. Use trusted frozen local copies.",
++  "orphan_inventory": [],
++  "inventory_limits": {
++    "max_file": 67108864,
++    "max_total": 536870912,
++    "max_files": 256,
++    "max_entries": 512,
++    "max_depth": 16,
++    "max_documents": 124,
++    "max_reference_rows": 4096
+   },
+-  "limits": "Active unencrypted documents with explicit filenames only; original-file MD5 agreement with supplied database rows. No schema compatibility, thumbnails, archives, orphan inventory, omitted-document discovery, recovery certification or authenticated attestation. Use trusted frozen local copies.",
++  "example_failure_labels": "demo.py creates document:10 absent, document:11 with one flipped bit, document:12 with half the bytes; these labels are creation facts, not inference from MD5.",
+   "native_reference": {
+     "paperless": {
+       "status": "contradicted",
+@@ -72,19 +227,241 @@
+         },
+         {
+           "id": "document:1",
+-          "expected": "78283c33375388ff12ec47691efeee4a",
+-          "observed": "absent",
++          "expected": "12330b28163d0ee6e613197051889b68",
++          "observed": "12330b28163d0ee6e613197051889b68",
+           "known": true,
+-          "source": "documents_document:id=1 -> originals/invoice-a.txt; MD5 from supplied DB",
++          "source": "documents_document:id=1 -> originals/document-01.txt; MD5 from supplied DB",
+           "witness": [
+             "paperless",
+             "database",
+             "document:1"
+           ],
++          "status": "compatible"
++        },
++        {
++          "id": "document:10",
++          "expected": "7710c8b94d3165c779686bdb910b0b35",
++          "observed": "absent",
++          "known": true,
++          "source": "documents_document:id=10 -> originals/document-10.txt; MD5 from supplied DB",
++          "witness": [
++            "paperless",
++            "database",
++            "document:10"
++          ],
++          "status": "contradicted"
++        },
++        {
++          "id": "document:11",
++          "expected": "23b1ac575b8e0d49c47e444f4088738a",
++          "observed": "b87acbda04f9a358e07c55fbfe88e0c2",
++          "known": true,
++          "source": "documents_document:id=11 -> originals/document-11.txt; MD5 from supplied DB",
++          "witness": [
++            "paperless",
++            "database",
++            "document:11"
++          ],
+           "status": "contradicted"
++        },
++        {
++          "id": "document:12",
++          "expected": "5543ec84be4a34b10e96b24316cadc40",
++          "observed": "0f47c8ed46f8ebe4b14cfd9e43b06946",
++          "known": true,
++          "source": "documents_document:id=12 -> originals/document-12.txt; MD5 from supplied DB",
++          "witness": [
++            "paperless",
++            "database",
++            "document:12"
++          ],
++          "status": "contradicted"
++        },
++        {
++          "id": "document:2",
++          "expected": "2ca0a761359a0accf345d7dc8724a838",
++          "observed": "2ca0a761359a0accf345d7dc8724a838",
++          "known": true,
++          "source": "documents_document:id=2 -> originals/document-02.txt; MD5 from supplied DB",
++          "witness": [
++            "paperless",
++            "database",
++            "document:2"
++          ],
++          "status": "compatible"
++        },
++        {
++          "id": "document:3",
++          "expected": "8e3ca8921e5fecd61ee79d217d9e6105",
++          "observed": "8e3ca8921e5fecd61ee79d217d9e6105",
++          "known": true,
++          "source": "documents_document:id=3 -> originals/document-03.txt; MD5 from supplied DB",
++          "witness": [
++            "paperless",
++            "database",
++            "document:3"
++          ],
++          "status": "compatible"
++        },
++        {
++          "id": "document:4",
++          "expected": "e80e8a0127c6d1920e7817212b7ea7e7",
++          "observed": "e80e8a0127c6d1920e7817212b7ea7e7",
++          "known": true,
++          "source": "documents_document:id=4 -> originals/document-04.txt; MD5 from supplied DB",
++          "witness": [
++            "paperless",
++            "database",
++            "document:4"
++          ],
++          "status": "compatible"
++        },
++        {
++          "id": "document:5",
++          "expected": "5a13d32990aa013a8a6dee5ae8b03d69",
++          "observed": "5a13d32990aa013a8a6dee5ae8b03d69",
++          "known": true,
++          "source": "documents_document:id=5 -> originals/document-05.txt; MD5 from supplied DB",
++          "witness": [
++            "paperless",
++            "database",
++            "document:5"
++          ],
++          "status": "compatible"
++        },
++        {
++          "id": "document:6",
++          "expected": "cfef154f611fc357938e07f54b9a9813",
++          "observed": "cfef154f611fc357938e07f54b9a9813",
++          "known": true,
++          "source": "documents_document:id=6 -> originals/document-06.txt; MD5 from supplied DB",
++          "witness": [
++            "paperless",
++            "database",
++            "document:6"
++          ],
++          "status": "compatible"
++        },
++        {
++          "id": "document:7",
++          "expected": "35dc1d573610cb0332f590babbee7a19",
++          "observed": "35dc1d573610cb0332f590babbee7a19",
++          "known": true,
++          "source": "documents_document:id=7 -> originals/document-07.txt; MD5 from supplied DB",
++          "witness": [
++            "paperless",
++            "database",
++            "document:7"
++          ],
++          "status": "compatible"
++        },
++        {
++          "id": "document:8",
++          "expected": "557029a1902df74ea4db2282f43a97f8",
++          "observed": "557029a1902df74ea4db2282f43a97f8",
++          "known": true,
++          "source": "documents_document:id=8 -> originals/document-08.txt; MD5 from supplied DB",
++          "witness": [
++            "paperless",
++            "database",
++            "document:8"
++          ],
++          "status": "compatible"
++        },
++        {
++          "id": "document:9",
++          "expected": "7f72c756ea057a227a999e83988df3ab",
++          "observed": "7f72c756ea057a227a999e83988df3ab",
++          "known": true,
++          "source": "documents_document:id=9 -> originals/document-09.txt; MD5 from supplied DB",
++          "witness": [
++            "paperless",
++            "database",
++            "document:9"
++          ],
++          "status": "compatible"
+         }
+-      ]
++      ],
++      "failure_classes": {
++        "document:10": "missing",
++        "document:11": "byte-flipped",
++        "document:12": "truncated"
++      }
+     }
+   },
+-  "native_graph_sha256": "bf30bdc5913a90e9d9917dbd69eb0e9cd06159aa41a2f863af8596421f38e212"
++  "native_graph_sha256": "f3310cea455f755e8a7aa627421daee2550b7152753648661dcbe2a459a1ac34",
++  "matching_copies": [
++    {
++      "document": "document:10",
++      "status": "candidate",
++      "message": "newest checksum-matching candidate",
++      "selected": {
++        "backup": "backups/2026-12-11",
++        "captured_at": "2026-12-11T00:00:00+00:00",
++        "path": "originals/document-10.txt",
++        "md5": "7710c8b94d3165c779686bdb910b0b35",
++        "sha256": "8a67e462a094d29522c80fba052a01b7e9674f97829e0f24ffed521cf4a63846",
++        "size_bytes": 52
++      },
++      "equally_new_candidates": [
++        {
++          "backup": "backups/2026-12-11",
++          "captured_at": "2026-12-11T00:00:00+00:00",
++          "path": "originals/document-10.txt",
++          "md5": "7710c8b94d3165c779686bdb910b0b35",
++          "sha256": "8a67e462a094d29522c80fba052a01b7e9674f97829e0f24ffed521cf4a63846",
++          "size_bytes": 52
++        }
++      ],
++      "comparison_basis": "supplied MD5 only; observed SHA-256 separates known differing candidates"
++    },
++    {
++      "document": "document:11",
++      "status": "candidate",
++      "message": "newest checksum-matching candidate",
++      "selected": {
++        "backup": "backups/2026-12-11",
++        "captured_at": "2026-12-11T00:00:00+00:00",
++        "path": "originals/document-11.txt",
++        "md5": "23b1ac575b8e0d49c47e444f4088738a",
++        "sha256": "8230c808c204bae17a6e29f1603e3179dbcd1cfe4a8b58c124d31df60338362b",
++        "size_bytes": 52
++      },
++      "equally_new_candidates": [
++        {
++          "backup": "backups/2026-12-11",
++          "captured_at": "2026-12-11T00:00:00+00:00",
++          "path": "originals/document-11.txt",
++          "md5": "23b1ac575b8e0d49c47e444f4088738a",
++          "sha256": "8230c808c204bae17a6e29f1603e3179dbcd1cfe4a8b58c124d31df60338362b",
++          "size_bytes": 52
++        }
++      ],
++      "comparison_basis": "supplied MD5 only; observed SHA-256 separates known differing candidates"
++    },
++    {
++      "document": "document:12",
++      "status": "candidate",
++      "message": "newest checksum-matching candidate",
++      "selected": {
++        "backup": "backups/2026-12-11",
++        "captured_at": "2026-12-11T00:00:00+00:00",
++        "path": "originals/document-12.txt",
++        "md5": "5543ec84be4a34b10e96b24316cadc40",
++        "sha256": "857b5c27a39c40a26c2ab7a9de98e7717fd5598c15c8726a62cba60cc5d2510f",
++        "size_bytes": 52
++      },
++      "equally_new_candidates": [
++        {
++          "backup": "backups/2026-12-11",
++          "captured_at": "2026-12-11T00:00:00+00:00",
++          "path": "originals/document-12.txt",
++          "md5": "5543ec84be4a34b10e96b24316cadc40",
++          "sha256": "857b5c27a39c40a26c2ab7a9de98e7717fd5598c15c8726a62cba60cc5d2510f",
++          "size_bytes": 52
++        }
++      ],
++      "comparison_basis": "supplied MD5 only; observed SHA-256 separates known differing candidates"
++    }
++  ]
+ }
+diff --git a/src/app.mjs b/src/app.mjs
+index 9b2f505..560b28d 100644
+--- a/src/app.mjs
++++ b/src/app.mjs
+@@ -1,10 +1,11 @@
+ import {validateBundle} from './engine.mjs';
+ import {readManifestFile} from './files.mjs';
++import {documentSummary} from './presentation.mjs';
+ 
+ const $=id=>document.getElementById(id);
+ const label={contradicted:'Conflict',unknown:'Unknown',compatible:'Checks pass'};
+ const pretty=id=>id==='paperless'?'Paperless originals':id==='database'?'Document metadata':id.startsWith('document:')?`Document ${id.slice(9)}`:id==='invoices'?'Invoice service':id==='receipts'?'Receipt service':id==='catalog'?'Catalog service':id.startsWith('database:')?`${id.slice(9)}.sqlite`:id.startsWith('object:')?id.split(':')[1]:id;
+-let fixtures=[],bundle,worker,request=0,pendingTimer,activeApp,selectedNode,overrides=Object.create(null),result;
++let fixtures=[],bundle,worker,request=0,pendingTimer,activeApp,selectedNode,overrides=Object.create(null),result,graphObserver;
+ 
+ function textElement(tag,text,className) {
+   const el=document.createElement(tag); el.textContent=text;
+@@ -19,8 +20,9 @@ function clearAnalysis(title,summary,loading=false) {
+   $('apps').replaceChildren();$('graph').replaceChildren();$('witness').replaceChildren();
+   $('scope-title').textContent=title;setStatus($('scope-status'),loading?'Analyzing':'No result');
+   $('scope-summary').textContent=summary;
+-  $('graph').append(textElement('p',loading?'Reading declared dependencies in Relate…':'No analysis is displayed.','graph-placeholder'));
++  $('graph').append(textElement('p',loading?'Reading declared dependencies in Relate…':'No analysis is displayed.','graph-message'));
+   $('evidence-title').textContent=loading?'Waiting for analysis':'No verified result';setStatus($('evidence-status'),loading?'Analyzing':'No result');
++  $('matching-copy').hidden=true;$('dependency-impact').textContent='';$('document-summary').textContent='Reading document checks…';
+   $('source').textContent='';$('required').textContent='—';$('observed').textContent='—';$('observed-label').textContent='OBSERVED VALUE';
+   $('query').textContent='';$('captured').textContent='';$('hypothesis').hidden=true;
+ }
+@@ -58,20 +60,21 @@ function analyze() {
+ function load(next,fixtureId=null) {
+   validateBundle(next); bundle=structuredClone(next); overrides=Object.create(null);
+   $('error').hidden=true;
+-  const story=fixtureId==='paperless_old_db_new_media'
++  const story=fixtureId==='paperless_twelve'
++    ? ['12-DOCUMENT SAMPLE','12 documents. Three broken originals.','document-10.txt is missing; document-11.txt has one flipped bit; document-12.txt contains half its original bytes.']
++    : fixtureId==='paperless_old_db_new_media'
+     ? ['CAPTURED CASE / PAPERLESS-NGX','One rename. Two snapshots. A broken reference.','The older database names invoice-a.txt. The newer media stores Invoice A renamed.txt. Inspect the reference that no longer resolves.']
+     : fixtureId==='paperless_new_db_new_media'
+-    ? ['CAPTURED CASE / PAPERLESS-NGX','Matching metadata. Matching originals.','The newer metadata and media agree on both document originals. This does not verify thumbnails, omitted documents or a production restore.']
++    ? ['CAPTURED CASE / PAPERLESS-NGX','Matching metadata. Matching originals.','The newer metadata and media agree on both document originals. Both original-file checks match.']
+     : fixtureId==='shared_corruption'
+-    ? ['CONTROLLED SERVICE FIXTURE','One shared file. Two affected services.','The invoice and receipt services depend on the same conflicting file. Follow either declared path; the catalog has a different dependency.']
+-    : ['SUPPLIED REQUIREMENTS / LOCAL ANALYSIS',String(bundle.title??'Inspect supplied evidence').slice(0,160),'Choose an application scope, then inspect its required value, observation and source. A graph witness explains the declared comparison; it does not establish incident causality.'];
++    ? ['SHARED FILE EXAMPLE','One shared file. Two affected services.','The invoice and receipt services depend on the same conflicting file. Follow either declared path; the catalog has a different dependency.']
++    : ['SUPPLIED REQUIREMENTS / LOCAL ANALYSIS',String(bundle.title??'Inspect supplied evidence').slice(0,160),'Choose an application scope, then inspect its required value, observation and source. The witness lists the dependency IDs traversed by the Cypher query.'];
+   $('story-label').textContent=story[0];$('story-title').textContent=story[1];$('story-summary').textContent=story[2];
+-  $('story-scope').textContent=fixtureId?'Synthetic application data or controlled fixture · Developer preview':'Supplied evidence · Declared comparisons · Developer preview';
++
++  const count=bundle.nodes.filter(n=>n.expected!=='').length;
++  $('story-scope').textContent=bundle.evidence_kind==='paperless-sqlite'?`Scope: ${count} original-file MD5 checks, read-only; thumbnails and application startup excluded.`:`Scope: ${count} stored-value checks, read-only; hypothetical changes preserve source evidence.`;
+   activeApp=bundle.roots[0]; selectedNode=null;
+   for(const button of $('scenarios').children) button.setAttribute('aria-pressed',String(button.dataset.id===fixtureId));
+-  $('bundle-title').textContent=String(bundle.title??'Imported evidence').slice(0,160);
+-  $('bundle-kind').textContent=bundle.evidence_kind==='paperless-sqlite'?'Supplied Paperless SQLite + original files':bundle.evidence_kind==='controlled-fixture'?'Controlled example · declared schema and file requirements':'Imported manifest · supplied observations and declared requirements';
+-  $('bundle-limits').textContent=String(bundle.limits??'“Checks pass” covers declared requirements only. It does not certify recoverability.').slice(0,1200);
+   analyze();
+ }
+ function render() {
+@@ -93,9 +96,10 @@ function render() {
+   $('scope-summary').textContent=failed?`${failed} conflicting requirement${failed===1?'':'s'} in this application’s dependency paths.`:unknown?`${unknown} requirement${unknown===1?' has':'s have'} insufficient observation evidence.`:'All reachable declared requirements match the supplied observations.';
+   const checks=report.checks.filter(r=>r.expected!=='');
+   let selected=checks.find(r=>r.id===selectedNode);
+-  if(!selected) selected=checks.find(r=>r.status==='contradicted')??checks.find(r=>r.status==='unknown')??checks.at(-1);
++  if(!selected) selected=[...checks].sort((a,b)=>rank(a.status)-rank(b.status)||a.id.localeCompare(b.id,undefined,{numeric:true}))[0];
+   selectedNode=selected?.id;
+-  const choices=[...new Map(checks.map(check=>[check.id,check])).values()];
++  const choices=[...new Map(checks.map(check=>[check.id,check])).values()].sort((a,b)=>rank(a.status)-rank(b.status)||a.id.localeCompare(b.id,undefined,{numeric:true}));
++  $('document-summary').textContent=documentSummary(choices);
+   $('requirement-choice').replaceChildren(...choices.map(check=>{
+     const option=document.createElement('option');option.value=check.id;option.textContent=`${pretty(check.id)} · ${label[check.status]}`;return option;
+   }));
+@@ -112,46 +116,43 @@ function svgElement(tag,attrs={},text) {
+   if(text!==undefined)el.textContent=text;
+   return el;
+ }
++const rank=status=>status==='contradicted'?0:status==='unknown'?1:2;
++function impactOf(edges,id) {
++  const affected=new Set([id]),queue=[id];
++  while(queue.length){const current=queue.shift();for(const [parent,child] of edges)if(child===current&&!affected.has(parent)){affected.add(parent);queue.push(parent);}}
++  return affected;
++}
+ function drawGraph(visible,witness) {
+-  const nodes=new Map(visible.nodes.map(n=>[n.id,n]));
++  const checks=visible.reports.flatMap(r=>r.checks),byId=new Map(visible.nodes.map(n=>[n.id,n]));
+   const levels=new Map([['bundle',-1]]),queue=['bundle'];
+-  while(queue.length) {
+-    const current=queue.shift();
+-    for(const [parent,child] of visible.edges) if(parent===current&&!levels.has(child)) { levels.set(child,levels.get(parent)+1);queue.push(child); }
+-  }
+-  const groups=new Map();
+-  for(const [id,level] of levels) if(level>=0) { if(!groups.has(level))groups.set(level,[]);groups.get(level).push(id); }
+-  const rows=Math.max(...[...groups.values()].map(v=>v.length));
+-  const height=Math.max(310,rows*100+35),width=Math.max(870,groups.size*280+30),positions=new Map();
+-  for(const [level,ids] of groups) ids.forEach((id,i)=>positions.set(id,{x:25+level*280,y:(i+1)*height/(ids.length+1)-30}));
+-  const svg=svgElement('svg',{viewBox:`0 0 ${width} ${height}`,role:'img','aria-label':'Application, database and object dependency graph'});
+-  const pathEdges=new Set(witness.slice(1).map((id,i)=>JSON.stringify([witness[i],id])));
+-  for(const [a,b] of visible.edges) {
+-    if(!positions.has(a)||!positions.has(b))continue;
+-    const start=positions.get(a),end=positions.get(b),highlighted=pathEdges.has(JSON.stringify([a,b]));
+-    svg.append(svgElement('path',{d:`M${start.x+220} ${start.y+30} C${start.x+250} ${start.y+30}, ${end.x-30} ${end.y+30}, ${end.x} ${end.y+30}`,fill:'none',stroke:highlighted?'#88e4d4':'#394b65','stroke-width':highlighted?2.5:1.4,opacity:highlighted?1:.7}));
+-  }
+-  const allChecks=visible.reports.flatMap(r=>r.checks);
+-  for(const [id,pos] of positions) {
+-    const node=nodes.get(id),appReport=visible.reports.find(r=>r.root===id);
+-    const status=appReport?.status??allChecks.find(r=>r.id===id)?.status??'compatible';
+-    const interactive=Boolean(appReport||node.expected!=='');
+-    const color=!interactive?'#a6b5c8':status==='contradicted'?'#ff9d9e':status==='unknown'?'#f3ce86':'#9cd8c0';
+-    const focused=id===selectedNode||id===activeApp,group=svgElement('g',{role:interactive?'button':'group',...(interactive?{tabindex:0}:{}),'aria-label':`${pretty(id)}: ${interactive?label[status]:'Declared dependency'}`,style:interactive?'cursor:pointer':'cursor:default'});
+-    group.append(svgElement('rect',{x:pos.x,y:pos.y,width:220,height:62,rx:7,fill:focused?'#23374b':'#132033',stroke:focused?'#88e4d4':'#3a4c65','stroke-width':focused?2:1}));
+-    group.append(svgElement('text',{x:pos.x+13,y:pos.y+25,fill:'#eef5fc','font-size':15,'font-family':'system-ui','font-weight':600},pretty(id).slice(0,25)));
+-    const localLabel=appReport?label[status]:node.expected===''?'Declared dependency':status==='compatible'?(id.startsWith('database:')?'Schema matches':id.startsWith('object:')||id.startsWith('document:')?'Digest matches':'Value matches'):label[status];
+-    group.append(svgElement('text',{x:pos.x+13,y:pos.y+46,fill:color,'font-size':13,'font-family':'system-ui'},localLabel));
+-    const activate=()=>{
+-      if(bundle.roots.includes(id)){activeApp=id;selectedNode=null;render();return;}
+-      if(node.expected==='')return;
+-      const owning=visible.reports.find(r=>r.root===activeApp&&r.checks.some(c=>c.id===id))??visible.reports.find(r=>r.checks.some(c=>c.id===id));
+-      if(owning){activeApp=owning.root;selectedNode=id;render();}
+-    };
+-    group.addEventListener('click',activate);group.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate();}});
+-    svg.append(group);
++  while(queue.length){const id=queue.shift();for(const [a,b] of visible.edges)if(a===id&&!levels.has(b)){levels.set(b,levels.get(a)+1);queue.push(b);}}
++  const statusOf=id=>visible.reports.find(r=>r.root===id)?.status??checks.find(r=>r.id===id)?.status??'compatible';
++  const impact=impactOf(visible.edges,selectedNode),path=new Set(witness);
++  const canvas=textElement('div','','dependency-graph');canvas.setAttribute('role','group');canvas.setAttribute('aria-label','Layered dependency graph');
++  const groups=new Map();for(const [id,level] of levels)if(level>=0){if(!groups.has(level))groups.set(level,[]);groups.get(level).push(id);}
++  for(const [level,ids] of groups){
++    const layer=textElement('div','',`graph-layer layer-${level}`);
++    ids.sort((a,b)=>rank(statusOf(a))-rank(statusOf(b))||a.localeCompare(b,undefined,{numeric:true}));
++    for(const id of ids){
++      const node=byId.get(id),status=statusOf(id),interactive=bundle.roots.includes(id)||node.expected!=='';
++      const item=textElement(interactive?'button':'div','',`graph-node ${status}${path.has(id)?' witness-node':''}${impact.has(id)?' impact-node':''}`);
++      item.dataset.node=id;item.dataset.level=String(level);item.setAttribute('aria-label',`${pretty(id)}: ${label[status]}`);
++      if(interactive)item.setAttribute('aria-pressed',String(id===selectedNode||id===activeApp));
++      item.append(textElement('strong',pretty(id)),textElement('span',bundle.nodes.find(n=>n.id===id)?.failure_class|| (node.expected?label[status]:'Metadata dependency')));
++      item.onclick=()=>{if(bundle.roots.includes(id)){activeApp=id;selectedNode=null;render();return;}if(!node.expected)return;const owner=visible.reports.find(r=>r.root===activeApp&&r.checks.some(c=>c.id===id))??visible.reports.find(r=>r.checks.some(c=>c.id===id));if(owner){activeApp=owner.root;selectedNode=id;render();}};
++      layer.append(item);
++    }
++    canvas.append(layer);
+   }
+-  $('graph').replaceChildren(svg);
++  graphObserver?.disconnect();$('graph').replaceChildren(canvas);
++  const edges=svgElement('svg',{'aria-hidden':'true',class:'graph-connections'});canvas.prepend(edges);
++  const paint=()=>{
++    if(!canvas.isConnected)return;const box=canvas.getBoundingClientRect();edges.setAttribute('viewBox',`0 0 ${box.width} ${box.height}`);edges.replaceChildren();
++    const items=new Map([...canvas.querySelectorAll('[data-node]')].map(el=>[el.dataset.node,el]));
++    const highlighted=new Set(witness.slice(1).map((id,i)=>JSON.stringify([witness[i],id])));
++    for(const [a,b] of visible.edges){if(!items.has(a)||!items.has(b))continue;const start=items.get(a).getBoundingClientRect(),end=items.get(b).getBoundingClientRect();const x1=start.left+start.width/2-box.left,y1=start.bottom-box.top,x2=end.left+end.width/2-box.left,y2=end.top-box.top;edges.append(svgElement('path',{d:`M${x1} ${y1} C${x1} ${(y1+y2)/2},${x2} ${(y1+y2)/2},${x2} ${y2}`,class:highlighted.has(JSON.stringify([a,b]))?'witness-edge':'dependency-edge'}));}
++  };requestAnimationFrame(paint);graphObserver=new ResizeObserver(paint);graphObserver.observe(canvas);
++  $('dependency-impact').textContent='Dependency impact: '+[...impact].filter(id=>id!=='bundle').map(pretty).join(', ');
+ }
+ function renderEvidence(check) {
+   $('evidence-title').textContent=pretty(check.id);setStatus($('evidence-status'),check.status);
+@@ -159,6 +160,11 @@ function renderEvidence(check) {
+   $('witness').replaceChildren(...check.witness.map(id=>textElement('span',pretty(id))));
+   $('required').textContent=check.expected;$('observed').textContent=check.known?check.observed:'Observation withheld / unknown';
+   $('observed-label').textContent=overrides[check.id]?'HYPOTHETICAL OBSERVATION':'OBSERVED VALUE';
++  const copies=Array.isArray(bundle.matching_copies)?bundle.matching_copies:[];
++  const copy=copies.find(item=>item.document===check.id&&item.status==='candidate'&&item.selected?.md5===check.expected)?.selected;
++  const valid=copy&&typeof copy.backup==='string'&&typeof copy.path==='string'&&/^[0-9a-f]{64}$/.test(copy.sha256??'');
++  $('matching-copy').hidden=!valid;
++  $('matching-copy').textContent=valid?`Matching copy found: ${copy.backup}/${copy.path}`:'';
+   $('match').disabled=false;$('withhold').disabled=false;
+   $('match').onclick=()=>{overrides[check.id]={known:true,observed:check.expected};analyze();};
+   $('withhold').onclick=()=>{overrides[check.id]={known:false,observed:'withheld'};analyze();};
+@@ -189,13 +195,15 @@ $('file').onchange=async event=>{
+ };
+ $('export').onclick=()=>{
+   if(!result)return;
+-  const exportData={format:'restoreset-findings-v1',engine_version:result.version,evidence:bundle,original:result.original,hypothetical_observations:overrides,hypothetical:result.hypothetical,limits:'Declared schema and file-digest checks only; does not certify recoverability. Hypothetical observations are not actual repairs.'};
++  const exportData={format:'restoreset-findings-v1',engine_version:result.version,evidence:bundle,original:result.original,hypothetical_observations:overrides,hypothetical:result.hypothetical,scope:'SQLite references and original-file digests; hypothetical observations are separate from original evidence.'};
+   downloadJson('restoreset-findings.json',exportData);
+ };
+ try {
+   startWorker();
+   const response=await fetch('./data/fixtures.json');if(!response.ok)throw Error('Could not load the example evidence.');
+   fixtures=await response.json();
++  $('case-count').textContent=`Explore ${fixtures.length} captured cases`;
++  $('explore').onclick=()=>{load(fixtures[0].bundle,fixtures[0].id);$('workbench').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});};
+   for(const item of fixtures){
+     const button=textElement('button',item.label);button.dataset.id=item.id;button.setAttribute('aria-pressed','false');
+     button.onclick=()=>{try{load(item.bundle,item.id);}catch(error){showError(error.message);}};$('scenarios').append(button);
+diff --git a/src/engine.mjs b/src/engine.mjs
+index b06e881..7fe54d6 100644
+--- a/src/engine.mjs
++++ b/src/engine.mjs
+@@ -15,7 +15,7 @@ export function validateBundle(bundle) {
+   for(const node of bundle.nodes) {
+     if(!node || typeof node.known !== 'boolean') throw Error('Every observation needs an explicit boolean known flag.');
+     for(const field of ['id','expected','observed','source']) {
+-      if(typeof node[field] !== 'string' || node[field].length > 2048) throw Error(`Invalid ${field}: bounded text is required.`);
++      if(typeof node[field] !== 'string' || node[field].length > 2048) throw Error(`Invalid ${field}: text must contain at most 2048 characters.`);
+     }
+     if(!node.id || nodes.has(node.id)) throw Error('Node IDs must be nonempty and unique.');
+     nodes.set(node.id, node);
+diff --git a/src/gate.html b/src/gate.html
+index 45655ac..014ef53 100644
+--- a/src/gate.html
++++ b/src/gate.html
+@@ -1 +1 @@
+-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RestoreSet — Decision gate</title><link rel="stylesheet" href="./style.css"><style>.report{max-width:1080px}.report h1{font-size:clamp(2.1rem,5vw,3.4rem)}.report section{margin:28px 0;padding:26px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}.report p,.report li{color:var(--muted);line-height:1.7}.report strong{color:var(--text)}.decision{border-left:4px solid var(--amber)!important}.report ul{padding-left:22px}.table-wrap{overflow:auto;margin-top:20px}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);line-height:1.5}thead th{color:var(--accent);font-weight:550}tbody th{font-weight:500}td{color:var(--muted)}.report code{overflow-wrap:anywhere}.report .report-link{display:inline-block;padding:12px 0}</style></head><body><header class="topbar"><a class="brand" href="./">RestoreSet<span>Decision gate</span></a><a href="./">Open workbench</a></header><main class="report"><div class="intro"><div><p class="eyebrow">7 DECEMBER 2026 / EXPERIMENT RESULTS</p><h1>Working checks.<br>Unproven advantage.</h1><p class="lede">Seven recovery combinations on unpatched Paperless-ngx. The same original-file decisions from Relate and a plain checker.</p></div></div><section class="decision"><h2>Hold feature expansion</h2><p>The scoped technical gate passed. The differentiation gate failed. <strong>No detection advantage, customer demand or operator benefit is established.</strong> The built-in application checker also detected thumbnail and orphan-file problems outside our scope.</p></section><section><h2>What the evidence says</h2><p>“Compatible” covers declared schema and referenced original-file digests. The newer target contains two documents. These columns compare different scopes; they are not an accuracy ranking.</p><div class="table-wrap" role="region" aria-label="Seven recovery cases" tabindex="0"><table><thead><tr><th scope="col">Restored candidate</th><th scope="col">Relate: originals</th><th scope="col">Plain: originals</th><th scope="col">Paperless checker</th><th scope="col">Newer originals recovered</th></tr></thead><tbody><tr><th scope="row">Old DB / old media</th><td>compatible</td><td>compatible</td><td>Clean</td><td>1/2</td></tr><tr><th scope="row">Old DB / new media</th><td>contradicted</td><td>contradicted</td><td>Error + warning</td><td>0/2</td></tr><tr><th scope="row">New DB / old media</th><td>contradicted</td><td>contradicted</td><td>Error + warning</td><td>0/2</td></tr><tr><th scope="row">New DB / new media</th><td>compatible</td><td>compatible</td><td>Clean</td><td>2/2</td></tr><tr><th scope="row">Old DB / new media, old paths retained</th><td>compatible</td><td>compatible</td><td>Warning</td><td>1/2</td></tr><tr><th scope="row">Corrupt original at expected path</th><td>contradicted</td><td>contradicted</td><td>Error</td><td>1/2</td></tr><tr><th scope="row">Missing thumbnail</th><td>compatible</td><td>compatible</td><td>Error</td><td>2/2</td></tr></tbody></table></div></section><section><h2>Three distinctions that matter</h2><ul><li><strong>Consistency is not completeness.</strong> An old coherent backup recovered one of two newer originals.</li><li><strong>HTTP 200 is not integrity.</strong> The corrupted original downloaded successfully with the wrong bytes.</li><li><strong>Original files are not the whole application.</strong> A missing thumbnail passed our original-file checks but returned 404 and failed Paperless's built-in checker.</li></ul></section><section><h2>Method and limits</h2><p>Paperless-ngx v2.20.15, commit <code>05e48b23166df7c7afe6f329b460b0511a89496c</code>. Real migrations, ORM, rename signal, built-in checker and authenticated Django test-client routes. Synthetic data and SQLite; no OCR ingestion, PostgreSQL, production crash or deployed HTTP server. Upstream tracked source was unchanged.</p><p>The interactive workbench now includes two manifests exported from this application experiment, alongside its earlier controlled service fixtures. There was no operator study or timing benchmark.</p><a class="report-link" href="./gate-results.json" download>Download full measured results (JSON)</a></section><section><h2>What must happen next</h2><p>Compare an unfamiliar engineer's recovery investigation against a readable plain report. Record correct decisions, missed scope, mistaken conclusions and task time. Continue product expansion only if a concrete benefit emerges. A more polished graph alone does not answer that question.</p><p>Public source, the installed CLI, desktop import guards and public judge access are available. Independent operator usefulness, real mobile coverage, personal eligibility confirmation and final submission remain open.</p></section><footer><span>RestoreSet · Bounded evidence, explicit limits</span><a href="./">Return to workbench</a></footer></main></body></html>
+\ No newline at end of file
++<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RestoreSet — Measured outputs</title><link rel="stylesheet" href="./style.css"><style>.results{max-width:1150px}.results h1{font-size:clamp(28px,4vw,44px);margin-top:32px}.results p{color:var(--muted);line-height:1.7}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:8px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:14px 12px;border-bottom:1px solid var(--line);text-align:left}thead{color:var(--accent)}code{overflow-wrap:anywhere}</style></head><body><header class="topbar"><a class="brand" href="./">RestoreSet<span>Measured outputs</span></a><a href="./">Explore the sample</a></header><main class="results"><h1>A consistent old backup recovered 1 of 2 newer originals.</h1><p><code>gate-results.json</code> records the independently specified two-document target in the Paperless v2.20.15 application experiment. The table below shows a separate four-command comparison, captured with RestoreSet v0.1.0.</p><h2 id="case-count">Reading captured cases…</h2><div class="table-wrap"><table><thead><tr><th>Case</th><th>Referenced originals / exit</th><th>Orphans</th><th>Paperless exit / errors / warnings</th><th>sha256sum exit</th><th>restic check exit</th></tr></thead><tbody id="cases"></tbody></table></div><p><code>missing_thumbnail</code>: RestoreSet reports compatible originals; Paperless logs one error and <code>sha256sum -c</code> exits 1. Each restic repository was populated after its case mutation; <code>check --read-data</code> checks repository integrity.</p><p><a href="https://github.com/EdwinJdevops/restoreset/tree/main/experiments/comparison/runs/v0.1.0">Raw command records and outputs</a> · <a href="./gate-results.json" download>Application results JSON</a></p><footer><span>RestoreSet v0.1.1</span><a href="./">Return to workbench</a></footer></main><script type="module">const response=await fetch('./data/comparison.json');if(!response.ok)throw Error('Comparison data unavailable');const data=await response.json();document.getElementById('case-count').textContent=`${data.rows.length} cases, four commands`;for(const row of data.rows){const tr=document.createElement('tr');for(const value of row){const td=document.createElement('td');td.textContent=value;tr.append(td);}document.getElementById('cases').append(tr);}</script></body></html>
+diff --git a/src/index.html b/src/index.html
+index a46b1de..caaca83 100644
+--- a/src/index.html
++++ b/src/index.html
+@@ -1,33 +1,14 @@
+-<!doctype html>
+-<html lang="en">
+-<head>
+-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+-  <meta name="description" content="Inspect frozen Paperless recovery artifacts with a local CLI, portable Relate evidence and a source-level workbench.">
+-  <title>RestoreSet — Offline recovery evidence</title><link rel="stylesheet" href="./style.css">
+-</head>
+-<body>
+-  <header class="topbar"><a class="brand" href="./" aria-label="RestoreSet home"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M5 7h20v6H5zM5 17h20v6H5zM10 13v4M20 13v4"/></svg>RestoreSet<span>Offline recovery evidence</span></a><nav aria-label="Project"><a href="#terminal">Terminal</a><a href="./gate.html">Measured results</a><a href="https://github.com/EdwinJdevops/restoreset">Source</a></nav><span id="engine" class="engine">Loading Relate…</span></header>
+-  <main>
+-    <section class="intro"><div><p id="story-label" class="eyebrow">CAPTURED CASE / PAPERLESS-NGX</p><h1 id="story-title">One rename. Two snapshots.<br>A broken reference.</h1><p id="story-summary" class="lede">The older database names invoice-a.txt. The newer media stores Invoice A renamed.txt. Inspect the reference that no longer resolves.</p><p id="story-scope" class="scope-line">Synthetic application data · Frozen SQLite + originals · Developer preview</p></div><div class="intro-actions"><button id="open">Open your evidence</button><input id="file" type="file" accept="application/json,.json" hidden><button id="export" class="secondary" disabled>Export findings</button><a id="sample-download" href="./data/sample.json" download>Try the sample manifest</a></div></section>
+-    <details class="case-library"><summary>Switch captured case <span>Paperless snapshots and controlled service fixtures</span></summary><section class="scenario-strip" aria-label="Captured examples"><div id="scenarios" class="scenario-buttons"></div></section></details>
+-    <div id="error" class="error" role="alert" hidden></div>
+-    <div id="hypothesis" class="hypothesis" hidden><strong>Hypothetical observations</strong><span>Original evidence is preserved. No files or applications are repaired.</span><button id="reset">Reset what-if</button></div>
+-    <div class="investigation-layout">
+-      <section id="workbench" class="workbench" aria-label="Recovery analysis" aria-busy="true">
+-        <aside class="applications"><div class="section-label">APPLICATION SCOPES</div><div id="apps" aria-label="Application scopes"></div><div class="scope-note"><p class="scope-contract">Checks pass covers declared requirements only.</p><details class="scope-limits"><summary>Evidence scope and exclusions</summary><strong id="bundle-title">Reading evidence…</strong><p id="bundle-kind">Choose a case or import a manifest.</p><p id="bundle-limits">It does not certify recoverability.</p></details></div></aside>
+-        <div class="analysis"><div class="analysis-head"><div><p class="eyebrow">DEPENDENCY WITNESS</p><h2 id="scope-title">Loading the graph</h2></div><span id="scope-status" class="status">Analyzing</span></div><p id="scope-summary" class="scope-summary" aria-live="polite">The Relate engine runs in this browser.</p><div id="graph" class="graph" aria-label="Interactive dependency graph"></div><div class="graph-legend"><span><i class="legend conflict"></i>Conflict</span><span><i class="legend unknown"></i>Unknown</span><span><i class="legend pass"></i>Checks pass</span><span>Choose a node or use the requirement picker</span></div></div>
+-      </section>
+-      <section id="evidence-panel" class="evidence" aria-label="Selected evidence" aria-busy="true"><div class="evidence-title"><div><p class="eyebrow">SOURCE INSPECTOR</p><h2 id="evidence-title">Select a requirement</h2></div><span id="evidence-status" class="status">Evidence</span></div><label class="requirement-picker" for="requirement-choice">Inspect a requirement<span class="picker-wrap"><select id="requirement-choice" disabled></select></span></label><p id="source" class="source"></p><div id="witness" class="witness"></div><div class="values"><div><span>REQUIRED VALUE</span><code id="required">—</code></div><div><span id="observed-label">OBSERVED VALUE</span><code id="observed">—</code></div></div><div class="evidence-actions"><strong>Test an observation</strong><p>Explore the declared effect. The captured bundle stays unchanged.</p><button id="match" class="secondary" disabled>Simulate matching value</button><button id="withhold" class="secondary" disabled>Withhold observation</button></div></section>
+-    </div>
+-    <section class="measured-note" aria-label="Measured scope distinction"><div><strong>A passing check can still miss the recovery goal.</strong><p>In the separate seven-case experiment, a coherent old backup recovered <b>1 of 2</b> newer originals. That two-document target was independently known; the current scanner does not discover omitted documents.</p></div><a href="./gate.html">Compare all seven cases</a></section>
+-    <section id="terminal" class="terminal"><div><p class="eyebrow">TERMINAL / LINUX AND WSL</p><h2>Run it where your evidence lives.</h2><p>Install from the repository in a Python 3.12 virtual environment. Linux was tested. WSL setup is documented but unverified. The CLI needs no Node.js, model key or cloud account.</p><p><code>demo</code> creates a synthetic example, a persistent <code>.rl</code> store and an offline HTML report. Its conflict is intentional; <code>inspect</code> exits 1 for that result.</p><a href="https://github.com/EdwinJdevops/restoreset">Installation, scanner inputs and exit codes</a></div><pre><code>git clone https://github.com/EdwinJdevops/restoreset.git
+-cd restoreset
+-python3 -m venv .venv
+-.venv/bin/python -m pip install .
+-.venv/bin/restoreset demo --output demo-evidence
+-.venv/bin/restoreset inspect demo-evidence/evidence.rl</code></pre></section>
+-    <details class="method"><summary>Query, input digests and method</summary><div class="method-grid"><div><h3>What is evaluated</h3><p>Relate traverses declared requirements and compares their values. A conflict takes precedence over an unknown. Findings carry a dependency witness, not a causal root-cause claim.</p><p>Imported manifests are supplied evidence, not authenticated attestations. Omitted dependencies cannot be discovered by this workbench. The seven-case report records parity with a plain checker and gaps versus the application's built-in checker.</p></div><div><h3>Executable Cypher</h3><pre id="query"></pre></div><div><h3>Captured input digests</h3><pre id="captured"></pre><p>The native tool reopens persisted Relate stores read-only. This browser builds an in-memory graph from a manifest. Digests do not authenticate the collector.</p></div></div></details>
+-    <footer><span>RestoreSet · Developer preview · Edwin Jonathan Chibuike</span><span><a href="./gate.html">Seven-case decision gate</a> · <a href="https://github.com/EdwinJdevops/restoreset">Code, tests and limitations</a></span></footer>
+-  </main><script type="module" src="./app.mjs"></script>
+-</body>
+-</html>
++<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Paperless-ngx backup references, file digests, matching-copy evidence and Relate dependency paths."><title>RestoreSet — Paperless backup evidence</title><link rel="stylesheet" href="./style.css"></head><body>
++<header class="topbar"><a class="brand" href="./">RestoreSet<span>Paperless backup evidence</span></a><nav aria-label="Project"><a href="#terminal">Terminal</a><a href="./gate.html">Measured results</a><a href="https://github.com/EdwinJdevops/restoreset">Source</a></nav><span id="engine" class="engine">Loading Relate…</span></header>
++<main><section class="intro"><div><p class="eyebrow">PAPERLESS-NGX / RECOVERY SET</p><h1>Verify a Paperless backup: which documents break, why, and where a good copy lives.</h1><p id="story-scope" class="scope-line">Scope: SQLite references and original-file MD5, read-only; thumbnails and application startup excluded.</p></div><div class="intro-actions"><button id="explore">Explore the sample</button><button id="open" class="secondary">Open your evidence</button><input id="file" type="file" accept="application/json,.json" hidden><button id="export" class="secondary" disabled>Export findings</button><a id="sample-download" href="./data/sample.json" download>Download sample manifest</a></div></section>
++<section class="case-heading"><p id="story-label" class="eyebrow">12-DOCUMENT SAMPLE</p><h2 id="story-title">12 documents. Three broken originals.</h2><p id="story-summary">document-10.txt is missing; document-11.txt has one flipped bit; document-12.txt contains half its original bytes.</p><div id="document-summary" class="document-summary" role="status">Reading document checks…</div></section>
++<details class="case-library"><summary id="case-count">Other captured cases</summary><section class="scenario-strip" aria-label="Captured examples"><div id="scenarios" class="scenario-buttons"></div></section></details>
++<div id="error" class="error" role="alert" hidden></div><div id="hypothesis" class="hypothesis" hidden><strong>Hypothetical observations</strong><span>Original evidence stays unchanged.</span><button id="reset">Reset what-if</button></div>
++<div class="investigation-layout"><section id="workbench" class="workbench" aria-label="Recovery analysis" aria-busy="true"><aside class="applications"><div class="section-label">APPLICATIONS</div><div id="apps" aria-label="Applications"></div></aside><div class="analysis"><div class="analysis-head"><div><p class="eyebrow">DEPENDENCY WITNESS</p><h2 id="scope-title">Loading the graph</h2></div><span id="scope-status" class="status">Analyzing</span></div><p id="scope-summary" class="scope-summary" aria-live="polite">Reading evidence in Relate 1.5.0…</p><div id="graph" class="graph" aria-label="Interactive dependency graph"></div><div class="graph-legend"><span><i class="legend conflict"></i>Fail</span><span><i class="legend unknown"></i>Unknown</span><span><i class="legend pass"></i>Match</span><span>Selected witness and affected dependencies are highlighted.</span></div></div></section>
++<section id="evidence-panel" class="evidence" aria-label="Selected evidence" aria-busy="true"><div class="evidence-title"><div><p class="eyebrow">SOURCE INSPECTOR</p><h2 id="evidence-title">Select a document</h2></div><span id="evidence-status" class="status">Evidence</span></div><label class="requirement-picker" for="requirement-choice">Inspect a requirement<span class="picker-wrap"><select id="requirement-choice" disabled></select></span></label><p id="source" class="source"></p><div id="witness" class="witness"></div><div class="values"><div><span>STORED VALUE</span><code id="required">—</code></div><div><span id="observed-label">ACTUAL VALUE</span><code id="observed">—</code></div></div><div id="matching-copy" class="matching-copy" hidden></div><p id="dependency-impact" class="source"></p><div class="evidence-actions"><strong>Test this observation</strong><button id="match" class="secondary" disabled>Simulate matching value</button><button id="withhold" class="secondary" disabled>Withhold observation</button></div></section></div>
++<section class="measured-note"><div><strong>An old, consistent backup recovered 1 of 2 newer originals.</strong><p>experiments/paperless_gate/runs/2026-12-07/results.json records the two-document recovery target separately from file consistency.</p></div><a href="./gate.html">Inspect measured outputs</a></section>
++<section id="terminal" class="terminal"><div><p class="eyebrow">TERMINAL / PYTHON 3.12</p><h2>The same 12 documents in your terminal.</h2><p><code>demo</code> writes SQLite rows, original files, backup copies and <code>evidence.rl</code>. <code>inspect</code> exits 1 with three failure classes.</p><a href="https://github.com/EdwinJdevops/restoreset">CLI commands and eight-case comparison</a></div><pre><code>python3 -m venv .venv
++.venv/bin/python -m pip install https://github.com/EdwinJdevops/restoreset/releases/download/v0.1.1/restoreset_evidence-0.1.1-py3-none-any.whl
++.venv/bin/restoreset demo --output evidence
++.venv/bin/restoreset inspect evidence/evidence.rl</code></pre></section>
++<details class="method"><summary>Cypher and input SHA-256</summary><div class="method-grid"><div><h3>Executable Cypher</h3><pre id="query"></pre></div><div><h3>Captured input digests</h3><pre id="captured"></pre></div></div></details><footer><span>RestoreSet v0.1.1 · Edwin Jonathan Chibuike</span><a href="https://github.com/EdwinJdevops/restoreset">Code and test outputs</a></footer></main><script type="module" src="./app.mjs"></script></body></html>
+diff --git a/src/presentation.mjs b/src/presentation.mjs
+new file mode 100644
+index 0000000..a19b0b6
+--- /dev/null
++++ b/src/presentation.mjs
+@@ -0,0 +1,7 @@
++export function documentSummary(checks) {
++  const documents=[...new Map(checks.filter(c=>c.id.startsWith('document:')).map(c=>[c.id,c])).values()];
++  const matches=documents.filter(c=>c.status==='compatible').length;
++  const failures=documents.filter(c=>c.status==='contradicted').length;
++  const unknown=documents.filter(c=>c.status==='unknown').length;
++  return documents.length?`${documents.length} documents | ${matches} match | ${failures} fail${unknown?` | ${unknown} unknown`:''}`:`${checks.filter(c=>c.expected).length} requirements`;
++}
+diff --git a/src/style.css b/src/style.css
+index 2c9b9c4..6b27ba8 100644
+--- a/src/style.css
++++ b/src/style.css
+@@ -1,7 +1,7 @@
+ :root{color-scheme:dark;--bg:#0d1117;--panel:#151c25;--line:#303b49;--text:#edf2f7;--muted:#aab7c6;--accent:#8cdecc;--red:#ffa4a5;--amber:#edcd8d;--green:#9cd8bf;font:16px/1.55 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+ *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text)}a{color:var(--accent);text-underline-offset:4px}button,input,select{font:inherit}button{min-height:44px;border:1px solid var(--accent);border-radius:6px;padding:10px 15px;background:var(--accent);color:#112923;font-weight:650;cursor:pointer}.secondary{background:transparent;border-color:#526170;color:var(--text)}button:hover:not(:disabled){filter:brightness(1.13)}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible,svg [role=button]:focus-visible{outline:3px solid var(--accent);outline-offset:4px}[hidden]{display:none!important}
+ .topbar{min-height:76px;border-bottom:1px solid var(--line);padding:16px max(24px,calc((100vw - 1440px)/2));display:flex;align-items:center;gap:24px}.brand{display:flex;align-items:center;gap:11px;color:var(--text);text-decoration:none;font-size:21px;font-weight:750;letter-spacing:-.04em}.brand svg{width:28px;fill:none;stroke:var(--accent);stroke-width:1.7}.brand span{font-size:14px;color:var(--muted);letter-spacing:0;font-weight:450;margin-left:7px}.topbar nav{display:flex;gap:22px;margin-left:auto;font-size:14px}.topbar nav a{color:var(--muted);text-decoration:none}.engine{font-size:13px;color:var(--accent);white-space:nowrap}main{max-width:1440px;padding:0 24px;margin:auto}.intro{display:flex;justify-content:space-between;gap:42px;align-items:center;padding:32px 0 26px}.eyebrow,.section-label{font-size:14px;letter-spacing:.08em;font-weight:650;color:var(--accent);margin:0 0 10px}h1{font-size:clamp(30px,3.4vw,46px);line-height:1.15;letter-spacing:-.045em;margin:0 0 13px;font-weight:650}h2{font-size:21px;line-height:1.3;letter-spacing:-.025em;margin:0}h3{font-size:16px}.lede{max-width:720px;color:var(--muted);margin:0;font-size:17px}.scope-line{color:var(--muted);font-size:14px;margin:12px 0 0}.intro-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-width:340px}.intro-actions a{grid-column:1/-1;text-align:right;font-size:14px}.scenario-strip{display:flex;align-items:center;gap:20px;padding:17px 20px;border:1px solid var(--line);border-radius:8px;margin-bottom:20px;background:#111821}.strip-label{display:grid;gap:4px;min-width:245px;max-width:270px;font-size:14px}.strip-label span{color:var(--muted)}.scenario-buttons{display:flex;gap:8px;flex-wrap:wrap}.scenario-buttons button{font-size:14px;color:var(--muted);background:transparent;border-color:#3d4b5b;min-height:40px;padding:8px 11px}.scenario-buttons button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:#1b302e}
+-.investigation-layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;align-items:start}.workbench,.evidence{min-width:0;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--panel)}.applications{padding:18px 20px;border-bottom:1px solid var(--line);background:#111923}.section-label{font-size:13px;color:var(--muted);margin-bottom:12px}#apps{display:flex;gap:8px;flex-wrap:wrap}.app-button{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:16px;min-width:190px;max-width:100%;font-size:14px;border-color:transparent;background:transparent;color:var(--text);padding:10px 12px}.app-button[aria-pressed=true]{background:#22313e;border-color:#596f81}.app-values{font-size:14px;text-align:right;display:grid;gap:3px;font-weight:500}.app-values small{font-size:12px;color:var(--muted)}.scope-note{margin-top:14px;font-size:14px;color:var(--muted);display:grid;gap:4px}.scope-note strong{color:var(--text)}.scope-note p{margin:0}.scope-contract{color:var(--text)}.scope-limits summary{cursor:pointer;color:var(--accent);padding:6px 0}.scope-limits p{margin:6px 0;overflow-wrap:anywhere}.analysis{padding:22px}.analysis-head,.evidence-title{display:flex;justify-content:space-between;align-items:start;gap:16px}.analysis-head .eyebrow,.evidence-title .eyebrow{margin-bottom:7px}.status{font-size:14px;white-space:nowrap;padding:5px 8px;border:1px solid #485465;border-radius:4px}.contradicted{color:var(--red)}.unknown{color:var(--amber)}.compatible{color:var(--green)}.status.contradicted{background:#35232b;border-color:#77515b}.status.unknown{background:#332e20;border-color:#74603b}.status.compatible{background:#20342d;border-color:#436959}.scope-summary{color:var(--muted);font-size:15px;line-height:1.6;min-height:24px}.graph{overflow:auto;min-height:300px;background:#101720;border:1px solid #293747;border-radius:7px}.graph svg{display:block;width:100%;min-width:670px;height:auto;min-height:300px}.graph-placeholder{color:var(--muted);padding:30px}.graph-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-top:14px}.graph-legend span{display:flex;gap:6px;align-items:center}.graph-legend span:last-child{width:100%;font-size:13px}.legend{display:inline-block;width:8px;height:8px;border-radius:2px}.legend.conflict{background:var(--red)}.legend.unknown{background:var(--amber)}.legend.pass{background:var(--green)}
++.investigation-layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;align-items:start}.workbench,.evidence{min-width:0;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--panel)}.applications{padding:18px 20px;border-bottom:1px solid var(--line);background:#111923}.section-label{font-size:13px;color:var(--muted);margin-bottom:12px}#apps{display:flex;gap:8px;flex-wrap:wrap}.app-button{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:16px;min-width:190px;max-width:100%;font-size:14px;border-color:transparent;background:transparent;color:var(--text);padding:10px 12px}.app-button[aria-pressed=true]{background:#22313e;border-color:#596f81}.app-values{font-size:14px;text-align:right;display:grid;gap:3px;font-weight:500}.app-values small{font-size:12px;color:var(--muted)}.scope-note{margin-top:14px;font-size:14px;color:var(--muted);display:grid;gap:4px}.scope-note strong{color:var(--text)}.scope-note p{margin:0}.scope-contract{color:var(--text)}.scope-limits summary{cursor:pointer;color:var(--accent);padding:6px 0}.scope-limits p{margin:6px 0;overflow-wrap:anywhere}.analysis{padding:22px}.analysis-head,.evidence-title{display:flex;justify-content:space-between;align-items:start;gap:16px}.analysis-head .eyebrow,.evidence-title .eyebrow{margin-bottom:7px}.status{font-size:14px;white-space:nowrap;padding:5px 8px;border:1px solid #485465;border-radius:4px}.contradicted{color:var(--red)}.unknown{color:var(--amber)}.compatible{color:var(--green)}.status.contradicted{background:#35232b;border-color:#77515b}.status.unknown{background:#332e20;border-color:#74603b}.status.compatible{background:#20342d;border-color:#436959}.scope-summary{color:var(--muted);font-size:15px;line-height:1.6;min-height:24px}.graph{overflow:auto;min-height:300px;background:#101720;border:1px solid #293747;border-radius:7px}.graph svg{display:block;width:100%;min-width:670px;height:auto;min-height:300px}.graph-message{color:var(--muted);padding:30px}.graph-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-top:14px}.graph-legend span{display:flex;gap:6px;align-items:center}.graph-legend span:last-child{width:100%;font-size:13px}.legend{display:inline-block;width:8px;height:8px;border-radius:2px}.legend.conflict{background:var(--red)}.legend.unknown{background:var(--amber)}.legend.pass{background:var(--green)}
+ .evidence{padding:22px;position:sticky;top:18px}.evidence-title h2{font-size:20px;overflow-wrap:anywhere}.evidence-title .status{font-size:13px}.requirement-picker{display:grid;gap:8px;color:var(--muted);font-size:14px;margin-top:20px}.picker-wrap{position:relative;display:block}.picker-wrap:after{content:"";position:absolute;right:15px;top:16px;width:8px;height:8px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg);pointer-events:none}.requirement-picker select{width:100%;min-height:44px;appearance:none;color:var(--text);border:1px solid #526170;border-radius:5px;background:#101720;padding:9px 36px 9px 11px;font-size:16px}.source{font-size:14px;color:var(--muted);line-height:1.7;overflow-wrap:anywhere}.witness{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}.witness span{font-size:13px;max-width:100%;overflow-wrap:anywhere;border:1px solid #394859;border-radius:4px;padding:4px 7px;color:#d4e0eb}.values{display:grid;gap:12px}.values>div{padding:13px;border:1px solid var(--line);border-radius:5px;background:#101720;min-width:0}.values span{display:block;font-size:13px;letter-spacing:.06em;color:var(--muted);margin-bottom:8px}.values code{font:14px/1.65 ui-monospace,monospace;overflow-wrap:anywhere}.evidence-actions{border-top:1px solid var(--line);margin-top:20px;padding-top:18px;display:grid;gap:9px;font-size:14px}.evidence-actions p{margin:0 0 4px;color:var(--muted)}.evidence-actions button{font-size:14px;width:100%}.error{border:1px solid #875661;border-left:4px solid var(--red);background:#302129;border-radius:6px;padding:15px 18px;margin-bottom:18px;font-size:15px;overflow-wrap:anywhere}.hypothesis{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border:1px solid #77643f;background:#2d2a20;padding:14px 18px;border-radius:6px;margin-bottom:18px;font-size:14px;color:var(--amber)}.hypothesis button{margin-left:auto;color:var(--amber);background:transparent;border-color:#8b7852;font-size:14px}
+ .terminal{display:grid;grid-template-columns:1fr 1.2fr;gap:32px;padding:27px;margin:28px 0;border:1px solid var(--line);border-radius:8px;background:#111821}.terminal p{color:var(--muted);font-size:15px}.terminal pre{margin:0;align-self:center}.terminal a{font-size:14px}.terminal code{font-size:14px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0b1017;border:1px solid #2e3c4c;border-radius:6px;padding:18px;font:14px/1.8 ui-monospace,monospace}.method{font-size:15px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted)}summary{cursor:pointer}summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.method summary{color:var(--text)}.method-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.method-grid>div:last-child{grid-column:1/-1}.method h3{color:var(--text)}footer{display:flex;justify-content:space-between;gap:20px;padding:24px 0;color:var(--muted);font-size:13px}
+ @media(max-width:1120px){.investigation-layout{grid-template-columns:1fr}.evidence{position:static}.values{grid-template-columns:1fr 1fr}.evidence-actions{grid-template-columns:1fr 1fr}.evidence-actions strong,.evidence-actions p{grid-column:1/-1}.brand span{display:none}.scenario-strip{align-items:start;flex-direction:column}.strip-label{max-width:none}.topbar{flex-wrap:wrap}.engine{margin-left:auto}}
+@@ -11,3 +11,7 @@
+ .topbar{min-height:62px;padding-top:12px;padding-bottom:12px}.intro{padding:22px 0 17px;gap:30px;align-items:center}.intro h1{max-width:780px;font-size:clamp(28px,2.6vw,37px);line-height:1.14;letter-spacing:-.04em;margin-bottom:9px}.intro .lede{font-size:16px;max-width:820px;line-height:1.6}.intro .scope-line{margin-top:8px;font-size:13px}.intro-actions{min-width:318px}.case-library{border-top:1px solid var(--line);margin-bottom:15px}.case-library>summary{font-size:14px;padding:11px 0;color:var(--text);list-style-position:inside}.case-library>summary span{color:var(--muted);margin-left:15px;font-size:13px}.case-library .scenario-strip{padding:12px;margin-bottom:12px}.applications{padding:14px 18px}.scope-note{margin-top:9px}.scope-note strong{font-size:14px}.scope-note p{font-size:13px}.scope-note .scope-contract{font-size:14px}.analysis{padding:18px}.analysis .scope-summary{margin:10px 0 15px}.section-label{margin-bottom:8px}.evidence{padding:18px}.requirement-picker{margin-top:15px}.measured-note{display:flex;align-items:center;gap:32px;border-left:3px solid var(--accent);padding:15px 19px;margin:22px 0;background:#111b24}.measured-note strong{font-size:16px}.measured-note p{font-size:14px;color:var(--muted);margin:6px 0 0;max-width:900px}.measured-note a{font-size:14px;white-space:nowrap}.terminal{margin-top:22px}.scope-note .scope-limits summary{font-size:14px}
+ @media(max-width:1120px){.case-library>summary span{display:none}.intro{gap:20px}.intro-actions{min-width:285px}.measured-note{align-items:start}}
+ @media(max-width:700px){.intro{padding-top:20px}.intro-actions{min-width:0;margin-top:16px}.intro .scope-line{font-size:14px}.measured-note{display:block;padding:14px}.measured-note a{display:inline-block;margin-top:10px}.brand span{display:none}.case-library .scenario-strip{padding:10px}.source{font-size:14px}.graph{min-height:250px}}
++/* 12-document dependency layers */
++.case-heading{padding:12px 0 18px}.case-heading h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.025em}.case-heading p{color:var(--muted);font-size:15px;margin:8px 0}.document-summary{font:600 16px/1.5 ui-monospace,monospace;padding:13px 16px;background:#172a28;border:1px solid #436959;border-radius:6px;margin-top:16px;color:#c5f3e0}.intro h1{max-width:900px;font-size:clamp(27px,3.1vw,43px)}.intro-actions{align-self:start}.intro-actions #explore{grid-column:1/-1}.intro-actions a{text-align:left}.graph{overflow:hidden;min-height:0;padding:18px 12px}.dependency-graph{position:relative;display:grid;gap:28px;width:100%;isolation:isolate}.graph-layer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;z-index:1}.layer-0,.layer-1{display:flex;justify-content:center;flex-wrap:wrap}.graph-node{display:grid;gap:6px;align-content:center;padding:12px 10px;min-height:78px;min-width:0;border:1px solid #3a4c65;background:#132033;color:#eef5fc;border-radius:7px;text-align:left;transition:background-color 200ms,border-color 200ms,opacity 200ms,box-shadow 200ms}.layer-0 .graph-node,.layer-1 .graph-node{min-width:190px}.graph-node strong{font-size:14px;overflow-wrap:anywhere}.graph-node span{font-size:13px;font-weight:500}.graph-node.contradicted{background:#35232b;border-color:#ba6c7b}.graph-node.contradicted span{color:#ffb3b5}.graph-node.compatible span{color:#b5e9d0}.graph-node.unknown span{color:#ffe0a3}.graph-node.impact-node{border-width:2px}.graph-node.witness-node{box-shadow:0 0 0 2px #88e4d4}.graph-node[aria-pressed=true]{outline:2px solid #88e4d4;outline-offset:2px}.graph-connections{position:absolute;inset:0;width:100%!important;min-width:0!important;height:100%!important;min-height:0!important;z-index:0;pointer-events:none}.graph-connections path{fill:none;stroke-width:1.3;transition:stroke 200ms,opacity 200ms}.dependency-edge{stroke:#3b5167;opacity:.7}.witness-edge{stroke:#88e4d4;stroke-width:2.4!important;opacity:1}.matching-copy{margin-top:16px;padding:14px;background:#20342d;border:1px solid #436959;border-radius:6px;color:#b5e9d0;font:14px/1.6 ui-monospace,monospace;overflow-wrap:anywhere}.matching-copy[hidden]{display:none}.intro .scope-line{font-size:14px}.status.contradicted{color:#ffb3b5;background:#35232b}.status.unknown{color:#ffe0a3;background:#332e20}.status.compatible{color:#b5e9d0;background:#20342d}
++@media(max-width:700px){.graph-layer{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.graph{padding:16px 10px}.graph-node{padding:10px 8px;min-height:76px}.graph-node strong{font-size:14px}.graph-node span{font-size:13px}.case-heading{padding-top:0}.intro .scope-line{line-height:1.6}.document-summary{font-size:14px}.intro-actions{grid-template-columns:1fr 1fr}.intro-actions #explore{grid-column:1/-1}}
++@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}

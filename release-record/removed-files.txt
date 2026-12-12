@@ -1,0 +1,13 @@
+SCOPE.md
+native/BUILD_DECISION.md
+docs/GATES_2026-12-11.md
+docs/TASK_REPORT_v0.1.0.md
+docs/REVIEW.md
+docs/DEMO.md
+docs/VALIDATION.md
+docs/RELEASE_v0.1.0.md
+experiments/paperless_gate/REPORT.md
+experiments/paperless_gate/PROTOCOL.md
+experiments/reference_resolution/README.md
+experiments/rollback_gate/README.md
+experiments/operator_trial/README.md

@@ -1,0 +1,29 @@
+{
+  "commit": "07ea5d3eee4deded2fd271818073a649ac7ac8e0",
+  "ci_run": 48902138262,
+  "ci_url": "https://github.com/EdwinJdevops/restoreset/actions/runs/48902138262",
+  "release": "https://github.com/EdwinJdevops/restoreset/releases/tag/v0.1.1",
+  "tag": "v0.1.1",
+  "release_commit": "07ea5d3eee4deded2fd271818073a649ac7ac8e0",
+  "assets": [
+    {
+      "name": "restoreset_evidence-0.1.1-py3-none-any.whl",
+      "digest": "sha256:3fa3b416e92c4e6ccecf887bd9218e5245fc067267c094f26855ca42b7101411",
+      "size": 28745,
+      "url": "https://github.com/EdwinJdevops/restoreset/releases/download/v0.1.1/restoreset_evidence-0.1.1-py3-none-any.whl"
+    }
+  ],
+  "check_output": [
+    "2026-12-11T23:58:17.0562480Z # tests 11",
+    "2026-12-11T23:58:17.0562844Z # pass 11",
+    "2026-12-11T23:58:17.0563028Z # fail 0",
+    "2026-12-11T23:58:18.2893709Z Ran 35 tests in 0.849s",
+    "2026-12-11T23:58:20.0740625Z 11 installed commands matched expected exit codes; test private key discarded.",
+    "2026-12-11T23:58:44.0823076Z {\"headless\":true,\"viewports\":[390,1280],\"horizontalOverflow\":false,\"contrast\":[{\"status\":\"contradicted\",\"ratio\":8.67},{\"status\":\"unknown\",\"ratio\":10.59},{\"status\":\"compatible\",\"ratio\":9.76}],\"checks\":\"passed\",\"output\":\"/tmp/restoreset-browser\"}",
+    "2026-12-11T23:58:49.0517425Z {\"headless\":true,\"viewports\":[390,1280],\"horizontalOverflow\":false,\"contrast\":[{\"status\":\"contradicted\",\"ratio\":8.67},{\"status\":\"unknown\",\"ratio\":10.59},{\"status\":\"compatible\",\"ratio\":9.76}],\"checks\":\"passed\",\"output\":\"/tmp/restoreset-live-browser\"}",
+    "2026-12-11T23:58:50.5145226Z Ran 19 tests in 0.367s"
+  ],
+  "release_output": [
+    "2026-12-11T23:59:14.3855721Z {\"release\": \"https://github.com/EdwinJdevops/restoreset/releases/tag/v0.1.1\", \"commit\": \"07ea5d3eee4deded2fd271818073a649ac7ac8e0\", \"wheel_sha256\": \"sha256:3fa3b416e92c4e6ccecf887bd9218e5245fc067267c094f26855ca42b7101411\"}"
+  ]
+}

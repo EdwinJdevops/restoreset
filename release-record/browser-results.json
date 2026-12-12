@@ -1,0 +1,108 @@
+{
+  "browser": "160.0.8195.19",
+  "headless": true,
+  "results": [
+    {
+      "url": "https://restoreset-workbench-edwin.shadyloom6.chatgpt.site/",
+      "width": 390,
+      "layout": {
+        "viewport": 390,
+        "document": 390,
+        "graph": {
+          "left": 35,
+          "right": 355
+        },
+        "fits": true
+      },
+      "summary": "12 documents | 9 match | 3 fail",
+      "failureOrder": [
+        "document:10",
+        "document:11",
+        "document:12"
+      ],
+      "matchingCopy": "Matching copy found: backups/2026-12-11/originals/document-10.txt",
+      "copyAbsentPanelHidden": true,
+      "normalTransitionMs": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "reducedMotionTransition": "0s",
+      "contrast": [
+        {
+          "status": "contradicted",
+          "foreground": "rgb(255, 179, 181)",
+          "background": "rgb(53, 35, 43)",
+          "ratio": 8.668614342196562
+        },
+        {
+          "status": "unknown",
+          "foreground": "rgb(255, 224, 163)",
+          "background": "rgb(51, 46, 32)",
+          "ratio": 10.59195872850768
+        },
+        {
+          "status": "compatible",
+          "foreground": "rgb(181, 233, 208)",
+          "background": "rgb(32, 52, 45)",
+          "ratio": 9.764910160842033
+        }
+      ],
+      "screenshot": "workbench-390.png",
+      "sha256": "963ff1f1fe6364a32a038b333b9a245213df494e95b45d5fcff443a2ee3e8161",
+      "pageErrors": []
+    },
+    {
+      "url": "https://restoreset-workbench-edwin.shadyloom6.chatgpt.site/",
+      "width": 1280,
+      "layout": {
+        "viewport": 1280,
+        "document": 1280,
+        "graph": {
+          "left": 43,
+          "right": 859
+        },
+        "fits": true
+      },
+      "summary": "12 documents | 9 match | 3 fail",
+      "failureOrder": [
+        "document:10",
+        "document:11",
+        "document:12"
+      ],
+      "matchingCopy": "Matching copy found: backups/2026-12-11/originals/document-10.txt",
+      "copyAbsentPanelHidden": true,
+      "normalTransitionMs": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "reducedMotionTransition": "0s",
+      "contrast": [
+        {
+          "status": "contradicted",
+          "foreground": "rgb(255, 179, 181)",
+          "background": "rgb(53, 35, 43)",
+          "ratio": 8.668614342196562
+        },
+        {
+          "status": "unknown",
+          "foreground": "rgb(255, 224, 163)",
+          "background": "rgb(51, 46, 32)",
+          "ratio": 10.59195872850768
+        },
+        {
+          "status": "compatible",
+          "foreground": "rgb(181, 233, 208)",
+          "background": "rgb(32, 52, 45)",
+          "ratio": 9.764910160842033
+        }
+      ],
+      "screenshot": "workbench-1280.png",
+      "sha256": "954dd40366f83ec4fdfc2a0044137f30dc25508a626683db3e788704e773afb6",
+      "pageErrors": []
+    }
+  ]
+}

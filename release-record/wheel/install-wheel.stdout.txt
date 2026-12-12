@@ -1,0 +1,7 @@
+Processing /workspace/scratch/1e6ae47c5616/restoreset-release-verification/restoreset_evidence-0.1.1-py3-none-any.whl
+Collecting relate-db==1.5.0 (from restoreset-evidence==0.1.1)
+  Using cached relate_db-1.5.0-cp39-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (8.1 kB)
+Using cached relate_db-1.5.0-cp39-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (11.0 MB)
+Installing collected packages: relate-db, restoreset-evidence
+
+Successfully installed relate-db-1.5.0 restoreset-evidence-0.1.1
