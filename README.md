@@ -1,96 +1,85 @@
-# RestoreSet v0.1.1
+# RestoreSet
+RestoreSet helps Paperless-ngx operators inspect backup references, find checksum-matching copies and sign evidence using Relate.
+[![CI](https://github.com/EdwinJdevops/restoreset/actions/workflows/ci.yml/badge.svg)](https://github.com/EdwinJdevops/restoreset/actions/workflows/ci.yml) [![Release v0.1.1](docs/assets/release-v0.1.1.svg)](https://github.com/EdwinJdevops/restoreset/releases/tag/v0.1.1)
 
-**A consistent old backup recovered 1 of 2 newer originals.** [Application result](experiments/paperless_gate/runs/2026-12-07/results.json).
+## Quickstart
+Prerequisites: Python 3.12 on Linux; WSL execution has not been tested; OpenSSH is required for signing.
 
-`old_db_new_media` passed its component SHA-256 checks while its database reference failed; `scan-paperless` identifies the document and its dependency witness. [Raw comparison](experiments/comparison/runs/v0.1.0/old_db_new_media/).
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install https://github.com/EdwinJdevops/restoreset/releases/download/v0.1.1/restoreset_evidence-0.1.1-py3-none-any.whl
+.venv/bin/restoreset demo --output evidence > demo.txt
+.venv/bin/restoreset inspect evidence/evidence.rl > inspection.txt
+head -n 5 inspection.txt
+```
 
-The 12-document `demo` writes nine matching originals, one missing original, one bit flip and one truncation; `inspect` exits `1`:
+`inspect` exits `1` for the sample's three failing documents; `head` prints these exact lines ([capture](docs/evidence/docs-v0.1.1/quickstart.stdout.txt)):
 
 ```text
+RestoreSet | offline recovery evidence
 Scope: 12 checks, stored MD5 vs actual file, read-only.
 Result: CONFLICT
 12 documents | 9 match | 3 fail
 Failure classes: missing, byte-flipped, truncated
 ```
 
-[Explore the live workbench](https://restoreset-workbench-edwin.shadyloom6.chatgpt.site/) · [Full terminal output](docs/evidence/v0.1.1/inspect.stdout.txt)
+[Live workbench](https://restoreset-workbench-edwin.shadyloom6.chatgpt.site/) · [CLI reference](docs/COMMANDS.md) · [Agent prompt and JSON contract](docs/AGENT.md)
 
-![12-document workbench at 1280px](docs/assets/workbench-1280.png)
+## Result
+In the **seven-case application experiment**, the independent newer recovery target was documents `1` and `2`; `old_db_old_media` served the expected bytes for document `1`, while document `2`, added after that snapshot, returned HTTP `404`.
+That snapshot passed its stored-reference checks and recovered one of its one stored originals, but only **one of the two newer-target originals** ([raw states, downloads and target](experiments/paperless_gate/runs/2026-12-07/results.json)).
 
-[![Evidence checks](https://github.com/EdwinJdevops/restoreset/actions/workflows/ci.yml/badge.svg)](https://github.com/EdwinJdevops/restoreset/actions/workflows/ci.yml)
-
-## Run the 12-document example
-
-```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install https://github.com/EdwinJdevops/restoreset/releases/download/v0.1.1/restoreset_evidence-0.1.1-py3-none-any.whl
-.venv/bin/restoreset demo --output evidence
-.venv/bin/restoreset inspect evidence/evidence.rl
-.venv/bin/restoreset locate --evidence evidence --backups evidence/backups/2026-12-11
+## How it works
+```mermaid
+flowchart TD
+  A["Frozen SQLite + originals"] --> B["collector"]
+  B --> C["Relate evidence.rl graph"]
+  B --> M["manifest.json"]
+  C --> T["inspect / locate / certify"]
+  M --> T
+  M --> W["Browser WebAssembly workbench"]
 ```
 
-`demo.py` generates the SQLite rows and actual files used by `data/sample.json`; `scripts/generate_demo_sample.py --check` compares their nodes, edges, MD5/SHA-256 inventory and matching-copy records.
+The [collector](python/restoreset_cli/collector.py) reads Paperless rows and original-file digests into `Artifact` nodes and `REQUIRES` edges.
+`inspect` reopens `evidence.rl`; `locate` and `certify` also cross-check `manifest.json` against the graph ([implementation](python/restoreset_cli/evidence.py)).
+The browser runs the [same Cypher traversal](docs/QUERIES.md) in Relate WebAssembly and displays supplied matching-copy records ([native/browser tests](tests/engine.test.mjs), [display code](src/app.mjs)).
 
-`locate` indexes supplied originals by MD5 and SHA-256, chooses the latest supplied `backup.json:captured_at` with matching bytes, and prints the copy path; `native/test_release.py` covers missing, flipped and absent-everywhere inputs without writes.
+## Commands
+Flags below come from the [captured v0.1.1 help](docs/COMMANDS.md); `2` means input, dependency or verification error.
 
-## Why
+| Command | Purpose | Key flags / arguments | Exit codes |
+|---|---|---|---|
+| `demo` | Write 12-document SQLite/files and evidence | `--output` | `0` created; `2` error |
+| `scan-paperless` | Read database references and original files | `--database`, `--originals`, `--output` | `0` match; `1` conflict; `2` error |
+| `inspect` | Query a persisted graph | `store`, `--root`, `--format`, `--output` | `0` match; `1` conflict/unknown; `2` error |
+| `locate` | Print latest supplied checksum-matching copies | `--evidence`, `--backups`, `--format` | `0` candidates/no failures; `1` missing/ambiguous; `2` error |
+| `certify` | Sign evidence and link a preceding certificate | `--evidence`, `--key`, `--identity`, `--allowed-signers`, `--output`, `--previous` | `0` signed; `2` error |
+| `verify-cert` | Verify signature, evidence hashes and graph result | `certificate`, `--evidence`, `--allowed-signers` | `0` verified; `2` error |
+| `verify-ledger` | Verify ordered certificates against an external head | `certificates`, `--allowed-signers`, `--expected-head` | `0` verified; `2` error |
 
-The seven-case Paperless experiment recovered only 1 of 2 newer originals from a coherent old backup, despite passing its original-file consistency checks. In `old_db_new_media`, component checksums passed while `documents_document` still referenced the renamed original's old path. RestoreSet puts that reference, the actual digest, its Relate witness and any supplied matching-copy evidence together; the 12-document sample is generated by `demo.py`.
+## Measured against existing tools
+The **eight-case tool comparison** adds an unreferenced original to the seven application cases; [raw exit codes, logs and setup](docs/MEASUREMENTS.md) retain the original v0.1.0 captures.
+“Caught” means a fault was reported, including advisory orphan output; “clean” means no fault was reported for that tool's checks.
 
-## Eight cases, four commands
+| Case | RestoreSet | Paperless sanity checker | `sha256sum -c` | `restic check --read-data` |
+|---|---|---|---|---|
+| Old DB + old media | Clean references | Clean | Hashes match | Repository intact |
+| Old DB + new media | Caught missing reference | Caught missing reference | Not designed for cross-file references | Repository intact |
+| New DB + old media | Caught missing originals | Caught missing originals/thumbnail | Not designed for cross-file references | Repository intact |
+| New DB + new media | Clean references | Clean | Hashes match | Repository intact |
+| Old DB + retained old paths | Caught unreferenced originals | Caught unreferenced files | Not designed for unlisted files | Repository intact |
+| Corrupt original | Caught wrong digest | Caught wrong digest | Caught changed bytes | Repository intact |
+| Missing thumbnail | Missed thumbnail | Caught missing thumbnail | Caught missing file | Repository intact |
+| Extra unreferenced original | Caught orphan, advisory | Caught orphan, warning | Not designed for unlisted files | Repository intact |
 
-The table is generated from `experiments/comparison/runs/v0.1.0/` command records and stdout/stderr; every row retains the original capture version.
-
-<!-- comparison:start -->
-| Case | RestoreSet referenced originals | Orphan originals | Paperless exit / errors / warnings | sha256sum -c exit | restic check --read-data exit |
-|---|---|---:|---:|---:|---:|
-| old_db_old_media | compatible / 0 | 0 | 0 / 0 / 0 | 0 | 0 |
-| old_db_new_media | contradicted / 1 | 2 | 0 / 1 / 3 | 0 | 0 |
-| new_db_old_media | contradicted / 1 | 1 | 0 / 3 / 1 | 0 | 0 |
-| new_db_new_media | compatible / 0 | 0 | 0 / 0 / 0 | 0 | 0 |
-| old_db_retained_old_paths | compatible / 0 | 2 | 0 / 0 / 3 | 0 | 0 |
-| corrupt_original | contradicted / 1 | 0 | 0 / 1 / 0 | 1 | 0 |
-| missing_thumbnail | compatible / 0 | 0 | 0 / 1 / 0 | 1 | 0 |
-| orphan_original | compatible / 0 | 1 | 0 / 0 / 1 | 0 | 0 |
-<!-- comparison:end -->
-
-`missing_thumbnail` is a miss: RestoreSet passes referenced originals, Paperless logs `1` error and `sha256sum -c` exits `1`; [raw outputs](experiments/comparison/runs/v0.1.0/missing_thumbnail/).
-
-Paperless's `document_sanity_checker` exits `0` even when logging errors; the middle column counts `[ERROR]` and `[WARNING]` log lines. Each restic 0.18.1 repository was populated after the case mutation; `check --read-data` returning `0` establishes repository integrity. [Comparison commands and setup](experiments/comparison/README.md).
-
-## Signed evidence
-
-```sh
-ssh-keygen -q -t ed25519 -N '' -f signing-key
-printf 'operator ' > allowed_signers
-cat signing-key.pub >> allowed_signers
-.venv/bin/restoreset certify --evidence evidence --key signing-key --identity operator --allowed-signers allowed_signers --output cert-1.json
-.venv/bin/restoreset certify --evidence evidence --key signing-key --identity operator --allowed-signers allowed_signers --output cert-2.json --previous cert-1.json
-.venv/bin/restoreset verify-cert cert-2.json --evidence evidence --allowed-signers allowed_signers
-head_sha=$(sha256sum cert-2.json | cut -d ' ' -f 1)
-.venv/bin/restoreset verify-ledger cert-1.json cert-2.json --allowed-signers allowed_signers --expected-head "$head_sha"
-```
-
-`ssh-keygen -Y` signs namespace `restoreset-evidence-v1`; each subsequent certificate embeds the preceding certificate file's SHA-256. `native/test_release.py` rejects wrong keys, artifact/signature/payload edits, reordered chains and truncation against the external head; `native/test_cli.py` checks the missing-OpenSSH hint and exit `2`.
+`restic check` measured **repository integrity only** after each case was backed up; these results do not score it as an application-consistency miss.
+Paperless's checker also flags both path-mismatch cases and catches the thumbnail RestoreSet misses; its command exits `0` even when its log reports errors ([raw logs](experiments/comparison/runs/v0.1.0/)).
+Inspection names the database row in `checks[].source` and the dependency path in `checks[].witness`; `locate` adds document-linked matching copies in `plan[].selected` ([JSON captures](docs/AGENT.md#json-field-contract)), without establishing superior fault detection.
 
 ## Scope
+**Covered:** Paperless v2.20.15 SQLite active unencrypted originals with explicit filenames; MD5 references, SHA-256 inventory, orphans, read-only copy plans and signed evidence; 124 active rows, 4096 references, 256 files, 512 entries, depth 16, 64 MiB/file, 512 MiB total, 1–16 backup roots; browser 1 MiB manifests, 128 nodes, 256 edges, 16 roots, 2048 traversal visits and a 15-second timeout ([limits](docs/ARCHITECTURE.md#input-limits)).
+**Not covered:** thumbnails, archives, omitted recovery targets, startup, atomic snapshots, hostile filesystems, automatic repair, authenticated identity from MD5, production recovery, independent operator/adoption evidence or tested WSL/macOS support; signatures bind evidence bytes to supplied trust inputs ([details](SECURITY.md)).
 
-**Covered:** Paperless v2.20.15 SQLite active unencrypted originals with explicit filenames; MD5 references, SHA-256 inventory, orphan originals, read-only locate plans and signed evidence; 124 active rows, 4096 filename references, 256 files, 512 entries, depth 16, 64 MiB/file, 512 MiB total, 1–16 backup roots; browser 1 MiB manifests, 128 nodes, 256 edges, 16 roots, 2048 traversal visits and a 15-second timeout; Linux/Python 3.12/Relate 1.5.0; [implementation](python/restoreset_cli/inventory.py).
-
-**Not covered:** thumbnails, archives, omitted recovery targets, application startup, atomic snapshots, hostile filesystems, automatic repairs, authenticated identity from MD5, production recovery guarantees, independent operator/adoption results or macOS/WSL support; signatures authenticate evidence bytes against supplied trust inputs; [missing-thumbnail output](experiments/comparison/runs/v0.1.0/missing_thumbnail/), [collision tests](experiments/reference_resolution/test_bounded_probe.py), [signing contracts](SECURITY.md).
-
-## Reproduce
-
-```sh
-git clone https://github.com/EdwinJdevops/restoreset.git
-cd restoreset
-python3 -m venv .venv
-.venv/bin/python -m pip install .
-RESTORESET_PYTHON="$PWD/.venv/bin/python" bash scripts/check.sh
-.venv/bin/python scripts/cli_smoke.py
-.venv/bin/python scripts/release_smoke.py --output /tmp/restoreset-release-proof
-.venv/bin/python scripts/generate_demo_sample.py --check
-.venv/bin/python scripts/generate_readme.py --check
-```
-
-`LICENSE` covers original code; [third-party licenses](THIRD_PARTY_NOTICES.md), [tools](docs/TOOLS.md) and [Cypher](docs/QUERIES.md) identify the sources used by the runnable commands.
+Security: [input and signing contracts](SECURITY.md).
+Contributing: [reproduction commands](docs/CONTRIBUTING.md).
+License: [MIT](LICENSE); [third-party notices](THIRD_PARTY_NOTICES.md); [tool disclosure](docs/TOOLS.md).

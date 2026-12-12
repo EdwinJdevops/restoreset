@@ -1,0 +1,5 @@
+RestoreSet | offline recovery evidence
+Scope: 12 checks, stored MD5 vs actual file, read-only.
+Result: CONFLICT
+12 documents | 9 match | 3 fail
+Failure classes: missing, byte-flipped, truncated

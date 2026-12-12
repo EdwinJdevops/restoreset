@@ -1,0 +1,39 @@
+{
+  "commands": [
+    {
+      "command": "python3 -m venv .venv",
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": ".venv/bin/python -m pip install https://github.com/EdwinJdevops/restoreset/releases/download/v0.1.1/restoreset_evidence-0.1.1-py3-none-any.whl",
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "Collecting restoreset-evidence==0.1.1\n  Downloading restoreset_evidence-0.1.1-py3-none-any.whl (28 kB)\nCollecting relate-db==1.5.0 (from restoreset-evidence==0.1.1)\n  Using cached relate_db-1.5.0-cp39-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (8.1 kB)\nUsing cached relate_db-1.5.0-cp39-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (11.0 MB)\nInstalling collected packages: relate-db, restoreset-evidence\n\nSuccessfully installed relate-db-1.5.0 restoreset-evidence-0.1.1\n",
+      "stderr": ""
+    },
+    {
+      "command": ".venv/bin/restoreset demo --output evidence > demo.txt",
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": ".venv/bin/restoreset inspect evidence/evidence.rl > inspection.txt",
+      "expected_exit": 1,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "head -n 5 inspection.txt",
+      "expected_exit": 0,
+      "exit_code": 0,
+      "stdout": "RestoreSet | offline recovery evidence\nScope: 12 checks, stored MD5 vs actual file, read-only.\nResult: CONFLICT\n12 documents | 9 match | 3 fail\nFailure classes: missing, byte-flipped, truncated\n",
+      "stderr": ""
+    }
+  ]
+}
