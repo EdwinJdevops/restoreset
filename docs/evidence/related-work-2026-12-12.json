@@ -1,0 +1,47 @@
+{
+  "review_date": "2026-12-12",
+  "purpose": "Documented capabilities and a reported incident; not an executed cross-product benchmark.",
+  "sources": [
+    {
+      "project": "Paperless-ngx",
+      "url": "https://github.com/paperless-ngx/paperless-ngx/blob/dev/docs/administration.md",
+      "source_type": "official documentation",
+      "observation": "The sanity checker documents missing/corrupt originals and archives, inaccessible files, missing thumbnails and orphaned media. Exporter/importer provide the application's backup and migration path.",
+      "local_experiment": "experiments/comparison/runs/v0.1.0/ uses pinned Paperless-ngx v2.20.15; the linked development documentation is not that pinned execution."
+    },
+    {
+      "project": "restic",
+      "url": "https://restic.readthedocs.io/en/stable/045_working_with_repos.html",
+      "source_type": "official documentation",
+      "observation": "check verifies repository structure; --read-data additionally reads and verifies backed-up pack data. find searches snapshot paths and supports JSON.",
+      "local_experiment": "experiments/comparison/runs/v0.1.0/ uses restic 0.18.1 repositories populated after each mutation; repository integrity only."
+    },
+    {
+      "project": "Borg",
+      "url": "https://borgbackup.readthedocs.io/en/stable/usage/extract.html",
+      "source_type": "official documentation",
+      "observation": "extract --dry-run reads metadata and data chunks, verifies hash/HMAC, decrypts and decompresses without writing extracted files.",
+      "local_experiment": "Not executed. No detection, speed or workflow comparison is claimed."
+    },
+    {
+      "project": "Kopia",
+      "url": "https://kopia.io/docs/reference/command-line/common/snapshot-verify/",
+      "source_type": "official documentation",
+      "observation": "snapshot verify verifies stored snapshots, supports JSON output and --verify-files-percent to download a selected percentage of files.",
+      "local_experiment": "Not executed. No detection, speed or workflow comparison is claimed."
+    },
+    {
+      "project": "Paperless-ngx support discussion 13148",
+      "url": "https://github.com/paperless-ngx/paperless-ngx/discussions/13148",
+      "source_type": "first-party incident report and project discussion",
+      "observation": "The reporter describes an older restored PostgreSQL database and newer intact media. A reply points to the sanity checker for files unknown to the database.",
+      "local_experiment": "The production incident was not independently reproduced. It does not establish demand for, or adoption of, RestoreSet. Version 0.1.1 accepts SQLite, not PostgreSQL dumps."
+    }
+  ],
+  "distribution": {
+    "url": "https://neo4j.com/developer/contribute/",
+    "source_type": "official contributor guide",
+    "observation": "The guide identifies the community forum's Projects & Collaboration and Community Content & Blogs categories as story submission routes for consideration for online meetups and the developer newsletter.",
+    "outcome": "No post, editorial acceptance, endorsement, sponsorship or payment is recorded."
+  }
+}

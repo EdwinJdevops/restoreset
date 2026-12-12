@@ -1,0 +1,340 @@
+{
+  "relative_links": [
+    {
+      "from": "README.md",
+      "target": "docs/assets/release-v0.1.1.svg",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "README.md",
+      "target": "docs/evidence/docs-v0.1.1/quickstart.stdout.txt",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "README.md",
+      "target": "docs/COMMANDS.md",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "README.md",
+      "target": "docs/guides/reference-consistency.md",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "README.md",
+      "target": "docs/assets/workbench-1280.png",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "README.md",
+      "target": "experiments/paperless_gate/runs/2026-12-07/results.json",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "README.md",
+      "target": "python/restoreset_cli/collector.py",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "README.md",
+      "target": "python/restoreset_cli/evidence.py",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "README.md",
+      "target": "docs/QUERIES.md",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "README.md",
+      "target": "tests/engine.test.mjs",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "README.md",
+      "target": "src/app.mjs",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "README.md",
+      "target": "docs/COMMANDS.md",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "README.md",
+      "target": "docs/MEASUREMENTS.md",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "README.md",
+      "target": "experiments/comparison/runs/v0.1.0/",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "README.md",
+      "target": "docs/AGENT.md#json-field-contract",
+      "exists": true,
+      "anchor_checked": true
+    },
+    {
+      "from": "README.md",
+      "target": "docs/ARCHITECTURE.md#input-limits",
+      "exists": true,
+      "anchor_checked": true
+    },
+    {
+      "from": "README.md",
+      "target": "SECURITY.md",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "README.md",
+      "target": "SECURITY.md",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "README.md",
+      "target": "docs/CONTRIBUTING.md",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "README.md",
+      "target": "experiments/operator_trial/README.md",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "README.md",
+      "target": "LICENSE",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "README.md",
+      "target": "THIRD_PARTY_NOTICES.md",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "README.md",
+      "target": "docs/TOOLS.md",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "docs/guides/README.md",
+      "target": "reference-consistency.md",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "docs/guides/README.md",
+      "target": "../ARCHITECTURE.md",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "docs/guides/README.md",
+      "target": "../QUERIES.md",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "docs/guides/README.md",
+      "target": "../COMMANDS.md",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "docs/guides/README.md",
+      "target": "../../SECURITY.md",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "docs/guides/README.md",
+      "target": "../../experiments/operator_trial/README.md",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "docs/guides/README.md",
+      "target": "../MEASUREMENTS.md",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "docs/guides/README.md",
+      "target": "../ARCHITECTURE.md#input-limits",
+      "exists": true,
+      "anchor_checked": true
+    },
+    {
+      "from": "docs/guides/reference-consistency.md",
+      "target": "../../experiments/comparison/runs/v0.1.0/old_db_new_media/",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "docs/guides/reference-consistency.md",
+      "target": "../../experiments/comparison/runs/v0.1.0/old_db_new_media/restoreset.stdout.txt",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "docs/guides/reference-consistency.md",
+      "target": "../../experiments/comparison/runs/v0.1.0/old_db_new_media/paperless.stderr.txt",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "docs/guides/reference-consistency.md",
+      "target": "../../python/restoreset_cli/collector.py",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "docs/guides/reference-consistency.md",
+      "target": "../../python/restoreset_cli/cli.py",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "docs/guides/reference-consistency.md",
+      "target": "../../python/restoreset_cli/locate.py",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "docs/guides/reference-consistency.md",
+      "target": "../../src/worker.mjs",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "docs/guides/reference-consistency.md",
+      "target": "../../src/app.mjs",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "docs/guides/reference-consistency.md",
+      "target": "../QUERIES.md",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "docs/guides/reference-consistency.md",
+      "target": "../COMMANDS.md",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "docs/guides/reference-consistency.md",
+      "target": "../evidence/v0.1.1/inspect.stdout.txt",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "docs/guides/reference-consistency.md",
+      "target": "../../python/restoreset_cli/demo.py",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "docs/guides/reference-consistency.md",
+      "target": "../../native/test_cli.py",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "docs/guides/reference-consistency.md",
+      "target": "../evidence/docs-v0.1.1/locate.json",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "docs/guides/reference-consistency.md",
+      "target": "../MEASUREMENTS.md",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "docs/guides/reference-consistency.md",
+      "target": "../evidence/related-work-2026-12-12.json",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "docs/guides/reference-consistency.md",
+      "target": "../ARCHITECTURE.md#input-limits",
+      "exists": true,
+      "anchor_checked": true
+    },
+    {
+      "from": "docs/guides/reference-consistency.md",
+      "target": "../../experiments/operator_trial/README.md",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "docs/guides/reference-consistency.md",
+      "target": "README.md",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "docs/guides/reference-consistency.md",
+      "target": "../../README.md",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "docs/guides/reference-consistency.md",
+      "target": "../../LICENSE",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "docs/guides/reference-consistency.md",
+      "target": "../TOOLS.md",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "experiments/operator_trial/README.md",
+      "target": "trial.py",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "experiments/operator_trial/README.md",
+      "target": "../comparison/README.md",
+      "exists": true,
+      "anchor_checked": false
+    },
+    {
+      "from": "experiments/operator_trial/README.md",
+      "target": "../../docs/CONTRIBUTING.md",
+      "exists": true,
+      "anchor_checked": false
+    }
+  ]
+}

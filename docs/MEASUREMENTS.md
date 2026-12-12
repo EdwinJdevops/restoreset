@@ -19,6 +19,7 @@ The [eight-case four-command comparison](../experiments/comparison/runs/v0.1.0/)
 
 ## Raw numbers
 
+<!-- restoreset:raw-comparison:start -->
 | Case | RestoreSet referenced originals | Orphan originals | Paperless exit / errors / warnings | sha256sum -c exit | restic check --read-data exit |
 |---|---|---:|---:|---:|---:|
 | old_db_old_media | compatible / 0 | 0 | 0 / 0 / 0 | 0 | 0 |
@@ -29,6 +30,7 @@ The [eight-case four-command comparison](../experiments/comparison/runs/v0.1.0/)
 | corrupt_original | contradicted / 1 | 0 | 0 / 1 / 0 | 1 | 0 |
 | missing_thumbnail | compatible / 0 | 0 | 0 / 1 / 0 | 1 | 0 |
 | orphan_original | compatible / 0 | 1 | 0 / 0 / 1 | 0 | 0 |
+<!-- restoreset:raw-comparison:end -->
 
 `document_sanity_checker` logged errors for both path-mismatch cases and the missing-thumbnail case while returning exit `0`; the Paperless column counts `[ERROR]`/`[WARNING]` log lines, not distinct documents ([path-mismatch log](../experiments/comparison/runs/v0.1.0/old_db_new_media/paperless.stderr.txt), [missing-thumbnail log](../experiments/comparison/runs/v0.1.0/missing_thumbnail/paperless.stderr.txt)).
 

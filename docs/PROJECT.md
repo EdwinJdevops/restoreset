@@ -6,7 +6,7 @@ RestoreSet reads Paperless SQLite references and original-file MD5 values, write
 
 `locate` prints the newest supplied backup copy matching the expected MD5 and its observed SHA-256; [tests](../native/test_release.py) cover missing, flipped and absent-everywhere originals without copying files. `certify`, `verify-cert` and `verify-ledger` use `ssh-keygen -Y`, predecessor hashes and external signing trust inputs; the same tests reject tampering and truncated chains.
 
-Relate 1.5.0 executes the [Cypher traversal](QUERIES.md) in native persistent stores and browser WebAssembly. The [browser tests](../tests/engine.test.mjs) compare classifications and witness rows with the captured native results. The [eight-case matrix](../README.md#eight-cases-four-commands) retains the missing-thumbnail case that RestoreSet does not detect.
+Relate 1.5.0 executes the [Cypher traversal](QUERIES.md) in native persistent stores and browser WebAssembly. The [browser tests](../tests/engine.test.mjs) compare classifications and witness rows with the captured native results. The [eight-case matrix](MEASUREMENTS.md) retains the missing-thumbnail case that RestoreSet does not detect.
 
 [Working demo](https://restoreset-workbench-edwin.shadyloom6.chatgpt.site/) · [Source and installation](../README.md) · [1280px screenshot](assets/workbench-1280.png) · [390px screenshot](assets/workbench-390.png).
 
