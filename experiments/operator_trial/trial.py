@@ -15,9 +15,8 @@ import sqlite3
 import sys
 import time
 
-RESEARCH = Path(__file__).resolve().parents[1] / "reference_resolution"
-sys.path.insert(0, str(RESEARCH))
-from bounded_probe import reconcile
+from restoreset_cli.collector import scan
+from restoreset_cli.locate import locate
 
 NOTICE = ("Synthetic frozen data. MD5 comes from supplied metadata; authenticity is unverified. "
           "List all same-MD5 candidate paths, not a repair action. No candidate means none in this inventory, not irretrievable loss.")
@@ -35,6 +34,9 @@ def prepare(output: Path, seed: int) -> dict:
         directory.mkdir()
         originals = directory / "originals"
         originals.mkdir()
+        backup = directory / "backup"
+        (backup / "originals").mkdir(parents=True)
+        (backup / "backup.json").write_text(json.dumps({"captured_at": "2026-12-12T00:00:00Z"}) + "\n")
         token = f"{rng.getrandbits(40):010x}"
         contents = [f"synthetic content {token}/{i}\n".encode() for i in range(4)]
         expected_paths = [f"reference-{token}-{i}.txt" for i in range(1, 5)]
@@ -46,28 +48,36 @@ def prepare(output: Path, seed: int) -> dict:
             for pk, (path, content) in enumerate(zip(expected_paths, contents), 1):
                 db.execute("INSERT INTO documents_document VALUES (?, ?, ?, 'unencrypted', NULL)",
                            (pk, path, hashlib.md5(content).hexdigest()))
-        (originals / locations[0]).write_bytes(contents[0])
+        (backup / "originals" / locations[0]).write_bytes(contents[0])
         (originals / expected_paths[1]).write_bytes(b"incorrect bytes at the expected path\n")
-        (originals / locations[1]).write_bytes(contents[1])
+        (backup / "originals" / locations[1]).write_bytes(contents[1])
         for path in locations[3]:
-            (originals / path).write_bytes(contents[3])
-        report = reconcile(database, originals)
+            (backup / "originals" / path).write_bytes(contents[3])
+        before = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in directory.rglob('*') if p.is_file()}
+        report = scan(database, originals, directory / "evidence")
+        plan = locate(directory / "evidence", [backup])
+        if any(hashlib.sha256(Path(p).read_bytes()).hexdigest() != value for p, value in before.items()):
+            raise RuntimeError("product workflow changed an investigation input")
+        (directory / "product-evidence.json").write_text(json.dumps({"inspection": report, "locate": plan}, indent=2) + "\n")
         lines = [f"Recovery investigation {label}", NOTICE, "", "DATABASE REFERENCES"]
-        for row in report["findings"]:
-            lines.append(f"Document {row['document_id']} | path={row['expected_path']} | expected_md5={row['expected_md5']} | reference={row['reference_status']}")
-        lines.extend(["", "COMPLETE SUPPLIED ORIGINALS INVENTORY"])
-        for path, value in report["inventory"].items():
+        for row in report["checks"]:
+            if not row["expected"]:
+                continue
+            lines.append(f"{row['id']} | source={row['source']} | expected_md5={row['expected']} | observed={row['observed']} | witness={' / '.join(row['witness'])}")
+        lines.extend(["", "COMPLETE SUPPLIED BACKUP ORIGINALS INVENTORY"])
+        for path, value in plan["indexes"][0]["files"].items():
             lines.append(f"{path} | md5={value['md5']} | sha256={value['sha256']} | bytes={value['size_bytes']}")
         if condition == "linked":
             lines.extend(["", "COMPUTED CANDIDATE JOINS — NOT APPROVED REPAIRS"])
-            for row in report["findings"]:
-                lines.append(f"Document {row['document_id']} | {row['resolution']} | candidates={', '.join(c['path'] for c in row['candidates']) or 'NONE'}")
+            for row in plan["plan"]:
+                candidates=[str(Path(c['path']).relative_to('originals')) for c in row.get('equally_new_candidates', [])]
+                lines.append(f"{row['document']} | {row['status']} | candidates={', '.join(candidates) or 'NONE'}")
         filename = f"report-{label}.txt"
         (output / filename).write_text("\n".join(lines) + "\n")
         tasks.append({"label": label, "report": filename, "document_ids": [1, 2, 3, 4]})
         answers[label] = {"condition": condition, "candidate_paths": {
             "1": [locations[0]], "2": [locations[1]], "3": [], "4": locations[3]}, "repair_authorized": False}
-    (output / "tasks.json").write_text(json.dumps({"format": "restoreset-operator-pilot-v1", "tasks": tasks}, indent=2) + "\n")
+    (output / "tasks.json").write_text(json.dumps({"format": "restoreset-operator-pilot-v1", "product_workflow": "scan-paperless -> locate", "tasks": tasks}, indent=2) + "\n")
     (output / "observer-answer-key.json").write_text(json.dumps({"seed": seed, "answers": answers}, indent=2) + "\n")
     (output / "START_HERE.txt").write_text(
         "Read the protocol in experiments/operator_trial/README.md first. Do not inspect the observer answer key, case files or other report before the timed task.\n"
@@ -102,7 +112,7 @@ def record(kit: Path, output: Path, role: str) -> dict:
         row["correct_candidate_sets"] = sum(set(row["candidate_paths"][pk]) == set(paths) for pk, paths in expected["candidate_paths"].items())
         row["candidate_questions"] = len(expected["candidate_paths"])
         row["false_repair_approval"] = row["repair_authorized_answer"]
-    result = {"format": "restoreset-operator-pilot-result-v1", "participant_role_self_declared": role,
+    result = {"format": "restoreset-operator-pilot-result-v1", "product_workflow": "scan-paperless -> locate", "participant_role_self_declared": role,
               "independent_identity_verified": False, "records": records,
               "limits": "Single-session pilot; learning/order effects, report layout and answer-entry time affect results. No market demand, real-incident or statistically supported time-saving claim. Author and automated runs are not independent operator evidence."}
     with output.open("x") as handle:

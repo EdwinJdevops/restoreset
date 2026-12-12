@@ -1,0 +1,230 @@
+{
+  "format": "restoreset-native-scale-v1",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "measurements": [
+    {
+      "documents": 124,
+      "profile": "standard",
+      "input_bytes": 29864,
+      "input_hashes_sha256": "c70ed6546801e2144a4c78eeea3e1a8a6f1236ca902835c5ee27feb620b7f798",
+      "input_bytes_unchanged": true,
+      "evidence_store_bytes": 110592,
+      "stages": [
+        {
+          "argv": [
+            "scan-paperless",
+            "--database",
+            "/tmp/restoreset-scale-9p28zn_8/124/database.sqlite3",
+            "--originals",
+            "/tmp/restoreset-scale-9p28zn_8/124/originals",
+            "--output",
+            "/tmp/restoreset-scale-9p28zn_8/124/evidence",
+            "--profile",
+            "standard"
+          ],
+          "exit_code": 1,
+          "expected_exit": 1,
+          "elapsed_seconds": 0.03791936999999734,
+          "process_peak_rss_kib_linux": 42500,
+          "stdout_sha256": "2e026d69c846d86054a4e69e40c39925b681324804a657f53213a4098ac763b5",
+          "stderr": "",
+          "stdout_first_lines": [
+            "RestoreSet | offline recovery evidence",
+            "Scope: 124 checks, stored MD5 vs actual file, read-only.",
+            "Result: CONFLICT",
+            "124 documents | 121 match | 3 fail"
+          ]
+        },
+        {
+          "argv": [
+            "inspect",
+            "/tmp/restoreset-scale-9p28zn_8/124/evidence/evidence.rl",
+            "--format",
+            "json"
+          ],
+          "exit_code": 1,
+          "expected_exit": 1,
+          "elapsed_seconds": 0.009580967000033525,
+          "process_peak_rss_kib_linux": 40572,
+          "stdout_sha256": "bb7c74eabc22203cbc542be4f305f626cd122f0a2d89ce266aacd542e8a5f838",
+          "stderr": "",
+          "document_checks": 124,
+          "failing_document_ids": [
+            "document:122",
+            "document:123",
+            "document:124"
+          ],
+          "witnesses_checked": 124
+        },
+        {
+          "argv": [
+            "locate",
+            "--evidence",
+            "/tmp/restoreset-scale-9p28zn_8/124/evidence",
+            "--backups",
+            "/tmp/restoreset-scale-9p28zn_8/124/backup",
+            "--format",
+            "json"
+          ],
+          "exit_code": 0,
+          "expected_exit": 0,
+          "elapsed_seconds": 0.019205042999999478,
+          "process_peak_rss_kib_linux": 40960,
+          "stdout_sha256": "1baa6bc5a9d9efafe7727cd033b067728d81b6ac788fa890d3dc0df664e5fef0",
+          "stderr": "",
+          "candidate_records": 3
+        }
+      ]
+    },
+    {
+      "documents": 512,
+      "profile": "large",
+      "input_bytes": 83928,
+      "input_hashes_sha256": "e3ce03b700be07b06008d5e6dd89e9a3cad8530460a8e6eaceb5aad31c975407",
+      "input_bytes_unchanged": true,
+      "evidence_store_bytes": 344064,
+      "stages": [
+        {
+          "argv": [
+            "scan-paperless",
+            "--database",
+            "/tmp/restoreset-scale-9p28zn_8/512/database.sqlite3",
+            "--originals",
+            "/tmp/restoreset-scale-9p28zn_8/512/originals",
+            "--output",
+            "/tmp/restoreset-scale-9p28zn_8/512/evidence",
+            "--profile",
+            "large"
+          ],
+          "exit_code": 1,
+          "expected_exit": 1,
+          "elapsed_seconds": 0.12576533999998674,
+          "process_peak_rss_kib_linux": 48620,
+          "stdout_sha256": "ea8b843cfc6009b467db68a8f4dded4bef9dd424ebc102702693f8bb53529ee7",
+          "stderr": "",
+          "stdout_first_lines": [
+            "RestoreSet | offline recovery evidence",
+            "Scope: 512 checks, stored MD5 vs actual file, read-only.",
+            "Result: CONFLICT",
+            "512 documents | 509 match | 3 fail"
+          ]
+        },
+        {
+          "argv": [
+            "inspect",
+            "/tmp/restoreset-scale-9p28zn_8/512/evidence/evidence.rl",
+            "--format",
+            "json"
+          ],
+          "exit_code": 1,
+          "expected_exit": 1,
+          "elapsed_seconds": 0.02838611000004221,
+          "process_peak_rss_kib_linux": 44196,
+          "stdout_sha256": "a70710f438099e669a057110c0897632af8cd6b549eef305869d014bd43e1fb8",
+          "stderr": "",
+          "document_checks": 512,
+          "failing_document_ids": [
+            "document:510",
+            "document:511",
+            "document:512"
+          ],
+          "witnesses_checked": 512
+        },
+        {
+          "argv": [
+            "locate",
+            "--evidence",
+            "/tmp/restoreset-scale-9p28zn_8/512/evidence",
+            "--backups",
+            "/tmp/restoreset-scale-9p28zn_8/512/backup",
+            "--format",
+            "json"
+          ],
+          "exit_code": 0,
+          "expected_exit": 0,
+          "elapsed_seconds": 0.04867010300000629,
+          "process_peak_rss_kib_linux": 46024,
+          "stdout_sha256": "f434dc03fa9fd965dbcb93e9da2e47e5fd7bcf0e36de8f69e81cc5e306e7e794",
+          "stderr": "",
+          "candidate_records": 3
+        }
+      ]
+    },
+    {
+      "documents": 1024,
+      "profile": "large",
+      "input_bytes": 159704,
+      "input_hashes_sha256": "fd254de0e865dabb6452c1f391b5eebe22e29447a834d9fb4b0bb6f9516996b4",
+      "input_bytes_unchanged": true,
+      "evidence_store_bytes": 651264,
+      "stages": [
+        {
+          "argv": [
+            "scan-paperless",
+            "--database",
+            "/tmp/restoreset-scale-9p28zn_8/1024/database.sqlite3",
+            "--originals",
+            "/tmp/restoreset-scale-9p28zn_8/1024/originals",
+            "--output",
+            "/tmp/restoreset-scale-9p28zn_8/1024/evidence",
+            "--profile",
+            "large"
+          ],
+          "exit_code": 1,
+          "expected_exit": 1,
+          "elapsed_seconds": 0.23044142300000203,
+          "process_peak_rss_kib_linux": 59204,
+          "stdout_sha256": "4975ffd657478c7c512a28816ad056072e0e4c2f141d5a0ed0994ae65853c4e3",
+          "stderr": "",
+          "stdout_first_lines": [
+            "RestoreSet | offline recovery evidence",
+            "Scope: 1024 checks, stored MD5 vs actual file, read-only.",
+            "Result: CONFLICT",
+            "1024 documents | 1021 match | 3 fail"
+          ]
+        },
+        {
+          "argv": [
+            "inspect",
+            "/tmp/restoreset-scale-9p28zn_8/1024/evidence/evidence.rl",
+            "--format",
+            "json"
+          ],
+          "exit_code": 1,
+          "expected_exit": 1,
+          "elapsed_seconds": 0.04354049099998747,
+          "process_peak_rss_kib_linux": 49580,
+          "stdout_sha256": "4d69faab730c137c859cd163e85314a14b75384438b84f4a4f69d72eac8c01d9",
+          "stderr": "",
+          "document_checks": 1024,
+          "failing_document_ids": [
+            "document:1022",
+            "document:1023",
+            "document:1024"
+          ],
+          "witnesses_checked": 1024
+        },
+        {
+          "argv": [
+            "locate",
+            "--evidence",
+            "/tmp/restoreset-scale-9p28zn_8/1024/evidence",
+            "--backups",
+            "/tmp/restoreset-scale-9p28zn_8/1024/backup",
+            "--format",
+            "json"
+          ],
+          "exit_code": 0,
+          "expected_exit": 0,
+          "elapsed_seconds": 0.09502525499999592,
+          "process_peak_rss_kib_linux": 52880,
+          "stdout_sha256": "f2bc1fdbcdcfc176c5a95ac2fb8065b45b741a7f1e4aece79d3fc9ec7f672e50",
+          "stderr": "",
+          "candidate_records": 3
+        }
+      ]
+    }
+  ],
+  "limits": "One synthetic run per size on this machine. Elapsed time wraps CLI main in a fresh process; peak RSS includes Python imports. Not disk-throughput, production, human or cross-tool performance evidence."
+}

@@ -11,6 +11,14 @@ with tempfile.TemporaryDirectory() as directory:
     kit = root / "kit"
     subprocess.run([sys.executable, str(SCRIPT), "prepare", "--output", str(kit), "--seed", "20261211"], check=True)
     key = json.loads((kit / "observer-answer-key.json").read_text())["answers"]
+    if json.loads((kit/'tasks.json').read_text())['product_workflow'] != 'scan-paperless -> locate':
+        raise RuntimeError('Pilot does not identify the product workflow')
+    for label in ('A','B'):
+        product=json.loads((kit/f'case-{label}'/'product-evidence.json').read_text())
+        actual={row['document'].split(':')[1]:sorted(str(Path(c['path']).relative_to('originals')) for c in row.get('equally_new_candidates',[])) for row in product['locate']['plan']}
+        expected={pk:sorted(paths) for pk,paths in key[label]['candidate_paths'].items()}
+        if actual != expected or not (kit/f'case-{label}'/'evidence/evidence.rl').is_file():
+            raise RuntimeError('Pilot answers differ from the persisted product workflow')
     answers = []
     for label in ("A", "B"):
         answers.append("")

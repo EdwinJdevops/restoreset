@@ -1,6 +1,6 @@
-# RestoreSet v0.1.1 commands
+# RestoreSet commands
 
-The [help transcript](evidence/docs-v0.1.1/help.json) records `restoreset --help` and each of its seven subcommands' `--help` output; [`cli.py`](../python/restoreset_cli/cli.py) defines the parser and exit decisions.
+The released v0.1.1 [help transcript](evidence/docs-v0.1.1/help.json) records seven subcommands; [current source help](evidence/compatibility-scale/source-help.json) records eight; [`cli.py`](../python/restoreset_cli/cli.py) defines the parser and exit decisions.
 
 ## Quickstart
 Prerequisites: Python 3.12 on Linux; WSL execution has not been tested; OpenSSH is required for signing.
@@ -25,12 +25,15 @@ Failure classes: missing, byte-flipped, truncated
 
 [Live workbench](https://restoreset-workbench-edwin.shadyloom6.chatgpt.site/) · [CLI reference](COMMANDS.md) · [Agent prompt and JSON contract](AGENT.md)
 
-## Subcommands
+## Source-checkout subcommands
+
+The current source adds `scan-export` and `--profile standard/large`; these are not in the released v0.1.1 wheel. [Install and reproduce the source additions](COMPATIBILITY.md).
 
 | Subcommand | Required inputs | Additional flags | Success / non-passing / error |
 |---|---|---|---|
 | `demo` | `--output` | none | `0` created; `2` error |
-| `scan-paperless` | `--database`, `--originals`, `--output` | none | `0` match; `1` conflict; `2` error |
+| `scan-paperless` | `--database`, `--originals`, `--output` | `--profile standard/large` | `0` match; `1` conflict; `2` error |
+| `scan-export` | `--export`, `--output` | `--profile standard/large` | `0` match; `1` conflict; `2` error |
 | `inspect` | `store` | `--root`, `--format text/json/html`, `--output` | `0` match; `1` conflict/unknown; `2` error |
 | `locate` | `--evidence`, `--backups DIR...` | `--format text/json` | `0` candidates/no failures; `1` missing/ambiguous; `2` error |
 | `certify` | `--evidence`, `--key`, `--identity`, `--allowed-signers`, `--output` | `--previous` | `0` signed; `2` error |

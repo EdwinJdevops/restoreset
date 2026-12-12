@@ -65,6 +65,8 @@ def write_evidence(evidence: dict, output: Path) -> dict:
 def scan(database: Path, originals: Path, output: Path, profile: str = "standard") -> dict:
     if output.exists() or output.is_symlink():
         raise FileExistsError("refusing to overwrite an evidence directory")
+    if output.resolve().is_relative_to(originals.resolve()):
+        raise ValueError("evidence output must be outside the frozen originals directory")
     return write_evidence(collect(database, originals, profile), output)
 
 

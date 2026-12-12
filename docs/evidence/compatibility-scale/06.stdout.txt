@@ -1,0 +1,2 @@
+Synthetic pilot kit prepared: /tmp/tmpwrbwjs7v/kit
+Automated recorder check passed; no human usefulness or timing result was produced.

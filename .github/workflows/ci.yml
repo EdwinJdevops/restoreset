@@ -39,6 +39,19 @@ jobs:
         run: python scripts/copy_contract.py
       - name: Verify shared twelve-document sample
         run: python scripts/generate_demo_sample.py --check
+      - name: Verify captured Paperless export files
+        run: python experiments/export_compatibility/check_capture.py
+      - name: Verify installed export commands
+        run: python scripts/compatibility_smoke.py
+      - name: Measure native document profiles
+        run: python experiments/scale/run.py --output /tmp/restoreset-native-scale --sizes 124 512 1024
+      - name: Downloadable native profile measurements
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: restoreset-native-scale
+          path: /tmp/restoreset-native-scale/
+          if-no-files-found: error
+          retention-days: 14
       - name: Install headless Chromium
         run: npx playwright install --with-deps chromium
       - name: Verify workbench at 390px and 1280px

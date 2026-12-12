@@ -1,0 +1,1 @@
+Export capture: two unmodified-exporter layouts, six adapter cases, stored file hashes agree.

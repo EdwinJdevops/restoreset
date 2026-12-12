@@ -46,6 +46,12 @@ class PaperlessScannerTests(unittest.TestCase):
         (self.originals / "a.txt").write_bytes(b"wrong bytes")
         self.assertEqual(scan(self.database, self.originals, self.root / "corrupt")["status"], "contradicted")
 
+    def test_output_inside_frozen_originals_is_rejected(self):
+        output=self.originals/'evidence'
+        with self.assertRaisesRegex(ValueError,'outside'):
+            scan(self.database,self.originals,output)
+        self.assertFalse(output.exists())
+
     def test_traversal_and_symlink_are_rejected(self):
         self.update("filename", "../outside.txt")
         with self.assertRaisesRegex(ValueError, "traversal"):
