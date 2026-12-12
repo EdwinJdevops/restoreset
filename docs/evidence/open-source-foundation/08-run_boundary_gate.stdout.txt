@@ -1,0 +1,6 @@
+{
+  "assertions": "passed",
+  "constructed_boundary_tests": 19,
+  "skipped": 0,
+  "archived_cases_replayed": 7
+}

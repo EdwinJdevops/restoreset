@@ -1,104 +1,104 @@
-"""Generate the README from recorded application, demo and comparison outputs."""
+"""Check measured Markdown sections against recorded commands; preserve prose."""
 import argparse
 import importlib.util
 import json
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[1]
-spec=importlib.util.spec_from_file_location('comparison',ROOT/'experiments/comparison/run.py')
-comparison=importlib.util.module_from_spec(spec);spec.loader.exec_module(comparison)
+import re
+
+ROOT = Path(__file__).resolve().parents[1]
+CAPTURES = ROOT / "experiments/comparison/runs/v0.1.0"
+spec = importlib.util.spec_from_file_location("comparison", ROOT / "experiments/comparison/run.py")
+comparison = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(comparison)
+
+# Labels describe the mutations in comparison.CASES; verdicts use the captures.
+LABELS = {
+    "old_db_old_media": ("Old DB + old media", "reference", "reference", "bytes"),
+    "old_db_new_media": ("Old DB + new media", "missing reference", "missing reference", "references"),
+    "new_db_old_media": ("New DB + old media", "missing originals", "missing originals/thumbnail", "references"),
+    "new_db_new_media": ("New DB + new media", "reference", "reference", "bytes"),
+    "old_db_retained_old_paths": ("Old DB + retained old paths", "unreferenced originals", "unreferenced files", "unlisted"),
+    "corrupt_original": ("Corrupt original", "wrong digest", "wrong digest", "bytes"),
+    "missing_thumbnail": ("Missing thumbnail", "thumbnail", "missing thumbnail", "bytes"),
+    "orphan_original": ("Extra unreferenced original", "orphan, advisory", "orphan, warning", "unlisted"),
+}
+PAPERLESS_SIGNALS = {
+    "old_db_new_media": ("Original of document does not exist.",),
+    "new_db_old_media": ("Original of document does not exist.", "Thumbnail of document does not exist."),
+    "old_db_retained_old_paths": ("Orphaned file in media dir:",),
+    "corrupt_original": ("Checksum mismatch.",),
+    "missing_thumbnail": ("Thumbnail of document does not exist.",),
+    "orphan_original": ("Orphaned file in media dir:",),
+}
+
+
+def replace_block(text, name, value):
+    start, end = f"<!-- restoreset:{name}:start -->", f"<!-- restoreset:{name}:end -->"
+    if text.count(start) != 1 or text.count(end) != 1:
+        raise ValueError(f"expected exactly one {name} evidence block")
+    prefix, remainder = text.split(start)
+    if end not in remainder:
+        raise ValueError(f"reversed {name} evidence block")
+    _, suffix = remainder.split(end)
+    return prefix + start + "\n" + value + "\n" + end + suffix
+
+
+def human_matrix(captures=CAPTURES):
+    lines = ["| Case | RestoreSet | Paperless sanity checker | `sha256sum -c` | `restic check --read-data` |",
+             "|---|---|---|---|---|"]
+    for name, _, _ in comparison.CASES:
+        directory = captures / name
+        label, restore_issue, paperless_issue, checksum_scope = LABELS[name]
+        findings = json.loads((directory / "restoreset-findings.json").read_text())
+        records = {tool: json.loads((directory / f"{tool}.command.json").read_text())
+                   for tool in ("paperless", "sha256sum", "restic-check")}
+        app = (directory / "paperless.stdout.txt").read_text() + (directory / "paperless.stderr.txt").read_text()
+        signals = bool(re.search(r"\[(?:ERROR|WARNING)\]", app))
+        restore = ("Unknown references" if findings["status"] == "unknown" else
+                   f"Caught {restore_issue}" if findings["status"] == "contradicted" or findings["orphan_inventory"]
+                   else "Missed thumbnail" if name == "missing_thumbnail" else "Clean references")
+        expected_signals = PAPERLESS_SIGNALS.get(name, ())
+        paperless = ("Execution error" if records["paperless"]["exit_code"] else
+                     f"Caught {paperless_issue}" if expected_signals and all(signal in app for signal in expected_signals) else
+                     "Reported other diagnostic" if signals else "Clean")
+        code = records["sha256sum"]["exit_code"]
+        checksum = ("Check failed" if code not in (0, 1) else
+                    "Caught missing file" if code == 1 and name == "missing_thumbnail" else
+                    "Caught changed bytes" if code == 1 and name == "corrupt_original" else
+                    "Check failed" if code else
+                    "Not designed for cross-file references" if checksum_scope == "references" else
+                    "Not designed for unlisted files" if checksum_scope == "unlisted" else "Hashes match")
+        restic = "Repository intact" if records["restic-check"]["exit_code"] == 0 else "Repository check failed"
+        lines.append(f"| {label} | {restore} | {paperless} | {checksum} | {restic} |")
+    return "\n".join(lines)
+
+
+def render_targets():
+    raw = comparison.generate_matrix(CAPTURES)
+    readme = (ROOT / "README.md").read_text()
+    output = (ROOT / "docs/evidence/docs-v0.1.1/quickstart.stdout.txt").read_text().rstrip()
+    readme = replace_block(readme, "demo", f"```text\n{output}\n```")
+    readme = replace_block(readme, "comparison", human_matrix())
+    measurements = ROOT / "docs/MEASUREMENTS.md"
+    measured = replace_block(measurements.read_text(), "raw-comparison", raw)
+    return {ROOT / "README.md": readme, measurements: measured}
+
 
 def render():
-    matrix=comparison.generate_matrix(ROOT/'experiments/comparison/runs/v0.1.0')
-    output='\n'.join((ROOT/'docs/evidence/v0.1.1/inspect.stdout.txt').read_text().splitlines()[1:5])
-    return '''# RestoreSet v0.1.1
+    return render_targets()[ROOT / "README.md"]
 
-**A consistent old backup recovered 1 of 2 newer originals.** [Application result](experiments/paperless_gate/runs/2026-12-07/results.json).
 
-`old_db_new_media` passed its component SHA-256 checks while its database reference failed; `scan-paperless` identifies the document and its dependency witness. [Raw comparison](experiments/comparison/runs/v0.1.0/old_db_new_media/).
-
-The 12-document `demo` writes nine matching originals, one missing original, one bit flip and one truncation; `inspect` exits `1`:
-
-```text
-'''+output+'''
-```
-
-[Explore the live workbench](https://restoreset-workbench-edwin.shadyloom6.chatgpt.site/) · [Full terminal output](docs/evidence/v0.1.1/inspect.stdout.txt)
-
-![12-document workbench at 1280px](docs/assets/workbench-1280.png)
-
-[![Evidence checks](https://github.com/EdwinJdevops/restoreset/actions/workflows/ci.yml/badge.svg)](https://github.com/EdwinJdevops/restoreset/actions/workflows/ci.yml)
-
-## Run the 12-document example
-
-```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install https://github.com/EdwinJdevops/restoreset/releases/download/v0.1.1/restoreset_evidence-0.1.1-py3-none-any.whl
-.venv/bin/restoreset demo --output evidence
-.venv/bin/restoreset inspect evidence/evidence.rl
-.venv/bin/restoreset locate --evidence evidence --backups evidence/backups/2026-12-11
-```
-
-`demo.py` generates the SQLite rows and actual files used by `data/sample.json`; `scripts/generate_demo_sample.py --check` compares their nodes, edges, MD5/SHA-256 inventory and matching-copy records.
-
-`locate` indexes supplied originals by MD5 and SHA-256, chooses the latest supplied `backup.json:captured_at` with matching bytes, and prints the copy path; `native/test_release.py` covers missing, flipped and absent-everywhere inputs without writes.
-
-## Why
-
-The seven-case Paperless experiment recovered only 1 of 2 newer originals from a coherent old backup, despite passing its original-file consistency checks. In `old_db_new_media`, component checksums passed while `documents_document` still referenced the renamed original's old path. RestoreSet puts that reference, the actual digest, its Relate witness and any supplied matching-copy evidence together; the 12-document sample is generated by `demo.py`.
-
-## Eight cases, four commands
-
-The table is generated from `experiments/comparison/runs/v0.1.0/` command records and stdout/stderr; every row retains the original capture version.
-
-<!-- comparison:start -->
-'''+matrix+'''
-<!-- comparison:end -->
-
-`missing_thumbnail` is a miss: RestoreSet passes referenced originals, Paperless logs `1` error and `sha256sum -c` exits `1`; [raw outputs](experiments/comparison/runs/v0.1.0/missing_thumbnail/).
-
-Paperless's `document_sanity_checker` exits `0` even when logging errors; the middle column counts `[ERROR]` and `[WARNING]` log lines. Each restic 0.18.1 repository was populated after the case mutation; `check --read-data` returning `0` establishes repository integrity. [Comparison commands and setup](experiments/comparison/README.md).
-
-## Signed evidence
-
-```sh
-ssh-keygen -q -t ed25519 -N '' -f signing-key
-printf 'operator ' > allowed_signers
-cat signing-key.pub >> allowed_signers
-.venv/bin/restoreset certify --evidence evidence --key signing-key --identity operator --allowed-signers allowed_signers --output cert-1.json
-.venv/bin/restoreset certify --evidence evidence --key signing-key --identity operator --allowed-signers allowed_signers --output cert-2.json --previous cert-1.json
-.venv/bin/restoreset verify-cert cert-2.json --evidence evidence --allowed-signers allowed_signers
-head_sha=$(sha256sum cert-2.json | cut -d ' ' -f 1)
-.venv/bin/restoreset verify-ledger cert-1.json cert-2.json --allowed-signers allowed_signers --expected-head "$head_sha"
-```
-
-`ssh-keygen -Y` signs namespace `restoreset-evidence-v1`; each subsequent certificate embeds the preceding certificate file's SHA-256. `native/test_release.py` rejects wrong keys, artifact/signature/payload edits, reordered chains and truncation against the external head; `native/test_cli.py` checks the missing-OpenSSH hint and exit `2`.
-
-## Scope
-
-**Covered:** Paperless v2.20.15 SQLite active unencrypted originals with explicit filenames; MD5 references, SHA-256 inventory, orphan originals, read-only locate plans and signed evidence; 124 active rows, 4096 filename references, 256 files, 512 entries, depth 16, 64 MiB/file, 512 MiB total, 1–16 backup roots; browser 1 MiB manifests, 128 nodes, 256 edges, 16 roots, 2048 traversal visits and a 15-second timeout; Linux/Python 3.12/Relate 1.5.0; [implementation](python/restoreset_cli/inventory.py).
-
-**Not covered:** thumbnails, archives, omitted recovery targets, application startup, atomic snapshots, hostile filesystems, automatic repairs, authenticated identity from MD5, production recovery guarantees, independent operator/adoption results or macOS/WSL support; signatures authenticate evidence bytes against supplied trust inputs; [missing-thumbnail output](experiments/comparison/runs/v0.1.0/missing_thumbnail/), [collision tests](experiments/reference_resolution/test_bounded_probe.py), [signing contracts](SECURITY.md).
-
-## Reproduce
-
-```sh
-git clone https://github.com/EdwinJdevops/restoreset.git
-cd restoreset
-python3 -m venv .venv
-.venv/bin/python -m pip install .
-RESTORESET_PYTHON="$PWD/.venv/bin/python" bash scripts/check.sh
-.venv/bin/python scripts/cli_smoke.py
-.venv/bin/python scripts/release_smoke.py --output /tmp/restoreset-release-proof
-.venv/bin/python scripts/generate_demo_sample.py --check
-.venv/bin/python scripts/generate_readme.py --check
-```
-
-`LICENSE` covers original code; [third-party licenses](THIRD_PARTY_NOTICES.md), [tools](docs/TOOLS.md) and [Cypher](docs/QUERIES.md) identify the sources used by the runnable commands.
-'''
-
-if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--check',action='store_true');args=p.parse_args();value=render()
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    targets = render_targets()
     if args.check:
-        if (ROOT/'README.md').read_text()!=value:raise SystemExit('README differs from recorded outputs')
-        print('README matches recorded demo and eight-case outputs.')
-    else:(ROOT/'README.md').write_text(value);print('README generated from recorded outputs.')
+        stale = [str(path.relative_to(ROOT)) for path, value in targets.items() if path.read_text() != value]
+        if stale:
+            raise SystemExit("Recorded evidence sections differ: " + ", ".join(stale))
+        print("Recorded evidence sections match: README demo, eight-case verdicts and raw comparison matrix.")
+    else:
+        for path, value in targets.items():
+            path.write_text(value)
+        print("Recorded evidence sections updated; surrounding Markdown preserved.")

@@ -1,0 +1,116 @@
+{
+  "base_commit": "84b27985b55f97360a18f2f3dbc8730a4f620a60",
+  "records": [
+    {
+      "argv": [
+        "bash",
+        "scripts/check.sh"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "01-check.stdout.txt",
+      "stderr": "01-check.stderr.txt"
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "scripts/generate_readme.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "02-generate_readme.stdout.txt",
+      "stderr": "02-generate_readme.stderr.txt"
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "scripts/copy_contract.py"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "03-copy_contract.stdout.txt",
+      "stderr": "03-copy_contract.stderr.txt"
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "scripts/generate_demo_sample.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "04-generate_demo_sample.stdout.txt",
+      "stderr": "04-generate_demo_sample.stderr.txt"
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "scripts/cli_smoke.py"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "05-cli_smoke.stdout.txt",
+      "stderr": "05-cli_smoke.stderr.txt"
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "scripts/release_smoke.py",
+        "--output",
+        "/tmp/restoreset-foundation-release-proof"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "06-release_smoke.stdout.txt",
+      "stderr": "06-release_smoke.stderr.txt"
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "experiments/rollback_gate/run_gate.py",
+        "--output",
+        "/tmp/restoreset-foundation-rollback"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "07-run_gate.stdout.txt",
+      "stderr": "07-run_gate.stderr.txt"
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "experiments/reference_resolution/run_boundary_gate.py",
+        "--archive",
+        "experiments/paperless_gate/runs/2026-12-07/raw-evidence.zip",
+        "--output",
+        "/tmp/restoreset-foundation-reference"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "08-run_boundary_gate.stdout.txt",
+      "stderr": "08-run_boundary_gate.stderr.txt"
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "experiments/operator_trial/smoke.py"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "09-smoke.stdout.txt",
+      "stderr": "09-smoke.stderr.txt"
+    }
+  ],
+  "changed_source_sha256": {
+    "README.md": "45049f9442fb5881702e8b5d372cb7f2ba523cabc7978e612254bfe7d17587e8",
+    "docs/MEASUREMENTS.md": "7b4ef4af73a6a046015dd75af71450fc35b30e24a4fc471c5f21c8988f19093b",
+    "docs/PROJECT.md": "9494641c12f15a69c2e8be2104b4a8173a059abc9ddf1abf48e9714d267f8ae6",
+    "native/test_comparison.py": "d15f01e992c9ebbe938c19fb1ec00d9fe5db0ac687a8156f753b6a454711d989",
+    "scripts/generate_readme.py": "7cf12b6876b9da4e2e81f04f973b41cab12b7870adab5f1ae12ff489b30a9e30",
+    "docs/evidence/related-work-2026-12-12.json": "2bd421279f49301cd8a6ba84b3bb6d0a17d1bfe62a325d8d9d2424cdadf948b2",
+    "docs/guides/README.md": "2e9a937c0e2b667051bebe2745aabbcc35238a7a62c8b206d81c580cb7f2b795",
+    "docs/guides/reference-consistency.md": "d9cdbd7ac55d424dce86de75bd5c5ae86d979c3b88da4c40e1c7ed27d9a84846",
+    "experiments/operator_trial/README.md": "3df8e0ed8bb48407f68d1daf7542ab94d425a8b3796d99c325838cde3c717111"
+  }
+}

@@ -1,0 +1,24 @@
+test_bad_expected_path_keeps_conflict_when_candidate_exists (test_bounded_probe.ReferenceBoundaryTests.test_bad_expected_path_keeps_conflict_when_candidate_exists) ... ok
+test_byte_budget_boundary_and_excess (test_bounded_probe.ReferenceBoundaryTests.test_byte_budget_boundary_and_excess) ... ok
+test_depth_and_entry_budgets (test_bounded_probe.ReferenceBoundaryTests.test_depth_and_entry_budgets) ... ok
+test_empty_and_oversized_document_scopes_do_not_succeed (test_bounded_probe.ReferenceBoundaryTests.test_empty_and_oversized_document_scopes_do_not_succeed) ... ok
+test_fifo_stops_without_a_blocking_read (test_bounded_probe.ReferenceBoundaryTests.test_fifo_stops_without_a_blocking_read) ... ok
+test_file_budget_boundary_and_excess (test_bounded_probe.ReferenceBoundaryTests.test_file_budget_boundary_and_excess) ... ok
+test_identical_duplicate_paths_stay_ambiguous (test_bounded_probe.ReferenceBoundaryTests.test_identical_duplicate_paths_stay_ambiguous) ... ok
+test_inventory_symlinks_and_symlink_root_are_rejected (test_bounded_probe.ReferenceBoundaryTests.test_inventory_symlinks_and_symlink_root_are_rejected) ... ok
+test_live_and_unsupported_metadata_stop_collection (test_bounded_probe.ReferenceBoundaryTests.test_live_and_unsupported_metadata_stop_collection) ... ok
+test_mutation_during_other_file_read_is_detected (test_bounded_probe.ReferenceBoundaryTests.test_mutation_during_other_file_read_is_detected) ... ok
+test_noncanonical_reference_paths_are_rejected (test_bounded_probe.ReferenceBoundaryTests.test_noncanonical_reference_paths_are_rejected) ... ok
+test_real_md5_collision_is_content_ambiguity (test_bounded_probe.ReferenceBoundaryTests.test_real_md5_collision_is_content_ambiguity) ... ok
+test_reference_to_a_directory_is_not_a_missing_file (test_bounded_probe.ReferenceBoundaryTests.test_reference_to_a_directory_is_not_a_missing_file) ... ok
+test_renamed_and_unlocated_are_distinct_and_inputs_unchanged (test_bounded_probe.ReferenceBoundaryTests.test_renamed_and_unlocated_are_distinct_and_inputs_unchanged) ... ok
+test_research_command_errors_no_clobber_and_output_separation (test_bounded_probe.ReferenceBoundaryTests.test_research_command_errors_no_clobber_and_output_separation) ... ok
+test_single_colliding_candidate_does_not_establish_identity (test_bounded_probe.ReferenceBoundaryTests.test_single_colliding_candidate_does_not_establish_identity) ... ok
+test_single_file_limit (test_bounded_probe.ReferenceBoundaryTests.test_single_file_limit) ... ok
+test_traversal_absolute_and_backslash_references_are_rejected (test_bounded_probe.ReferenceBoundaryTests.test_traversal_absolute_and_backslash_references_are_rejected) ... ok
+test_unreadable_inventory_is_not_reported_as_missing (test_bounded_probe.ReferenceBoundaryTests.test_unreadable_inventory_is_not_reported_as_missing) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.398s
+
+OK

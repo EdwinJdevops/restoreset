@@ -1,0 +1,5 @@
+{
+  "assertions": "passed",
+  "checks": 5,
+  "verdict": "The current observation graph is insufficient for general selective undo. Do not ship automatic rollback from this evidence."
+}

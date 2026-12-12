@@ -1,0 +1,30 @@
+
+added 4 packages in 551ms
+
+> restoreset-workbench@0.1.1 build
+> node scripts/build.mjs
+
+Built static workbench with the pinned Relate engine.
+
+> restoreset-workbench@0.1.1 test
+> node --test tests/*.test.mjs
+
+✔ WASM matches native Relate results and witness paths in every captured case (127.712617ms)
+✔ hypothetical matching observation repairs only its dependents and preserves original evidence (9.232292ms)
+✔ withholding evidence propagates unknown only to dependent applications (4.567579ms)
+✔ missing boolean evidence is rejected before it can produce a pass (0.733702ms)
+✔ disconnected dependencies and cycles are rejected (0.400181ms)
+✔ what-if cannot change a requirement or an unknown artifact (0.213992ms)
+✔ a supported file preserves its complete evidence contract (2.773805ms)
+✔ oversized files are rejected before their contents are read (0.694062ms)
+✔ malformed JSON never enters the graph analyzer (0.370756ms)
+✔ valid JSON with incomplete or unsupported evidence is rejected (1.807164ms)
+✔ twelve document summary counts matches, failures and unknowns separately (1.382215ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 541.235055

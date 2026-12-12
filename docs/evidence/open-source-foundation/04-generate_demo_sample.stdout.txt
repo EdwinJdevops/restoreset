@@ -1,0 +1,1 @@
+CLI/sample manifest agree: 12 documents, 9 match, 3 fail; 3 matching-copy records.
