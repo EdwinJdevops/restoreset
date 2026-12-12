@@ -1,0 +1,81 @@
+[
+  {
+    "argv": [
+      "/workspace/scratch/1e6ae47c5616/restoreset-docs-v011/.venv/bin/restoreset",
+      "--help"
+    ],
+    "exit_code": 0,
+    "stdout": "usage: restoreset [-h] [--version]\n                  {demo,scan-paperless,inspect,locate,certify,verify-cert,verify-ledger}\n                  ...\n\nOffline recovery-set evidence inspection for Paperless-ngx backups.\n\npositional arguments:\n  {demo,scan-paperless,inspect,locate,certify,verify-cert,verify-ledger}\n    demo                write 12 SQLite document rows, original files and\n                        evidence.rl\n    scan-paperless      read Paperless SQLite rows and original-file MD5\n                        values\n    inspect             query a persisted evidence store read-only\n    locate              print a read-only matching-copy plan\n    certify             sign evidence bytes and link a predecessor certificate\n    verify-cert         verify an allowed signature and bound evidence\n    verify-ledger       verify an ordered signature chain against a trusted\n                        head\n\noptions:\n  -h, --help            show this help message and exit\n  --version             show program's version number and exit\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/workspace/scratch/1e6ae47c5616/restoreset-docs-v011/.venv/bin/restoreset",
+      "demo",
+      "--help"
+    ],
+    "exit_code": 0,
+    "stdout": "usage: restoreset demo [-h] --output OUTPUT\n\noptions:\n  -h, --help       show this help message and exit\n  --output OUTPUT  new directory; must not already exist\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/workspace/scratch/1e6ae47c5616/restoreset-docs-v011/.venv/bin/restoreset",
+      "scan-paperless",
+      "--help"
+    ],
+    "exit_code": 0,
+    "stdout": "usage: restoreset scan-paperless [-h] --database DATABASE --originals\n                                 ORIGINALS --output OUTPUT\n\noptions:\n  -h, --help            show this help message and exit\n  --database DATABASE\n  --originals ORIGINALS\n  --output OUTPUT       new evidence directory\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/workspace/scratch/1e6ae47c5616/restoreset-docs-v011/.venv/bin/restoreset",
+      "inspect",
+      "--help"
+    ],
+    "exit_code": 0,
+    "stdout": "usage: restoreset inspect [-h] [--root ROOT] [--format {text,json,html}]\n                          [--output OUTPUT]\n                          store\n\npositional arguments:\n  store\n\noptions:\n  -h, --help            show this help message and exit\n  --root ROOT\n  --format {text,json,html}\n  --output OUTPUT       new report file; default is stdout\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/workspace/scratch/1e6ae47c5616/restoreset-docs-v011/.venv/bin/restoreset",
+      "locate",
+      "--help"
+    ],
+    "exit_code": 0,
+    "stdout": "usage: restoreset locate [-h] --evidence EVIDENCE --backups BACKUPS\n                         [BACKUPS ...] [--format {text,json}]\n\noptions:\n  -h, --help            show this help message and exit\n  --evidence EVIDENCE\n  --backups BACKUPS [BACKUPS ...]\n  --format {text,json}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/workspace/scratch/1e6ae47c5616/restoreset-docs-v011/.venv/bin/restoreset",
+      "certify",
+      "--help"
+    ],
+    "exit_code": 0,
+    "stdout": "usage: restoreset certify [-h] --evidence EVIDENCE --key KEY --identity\n                          IDENTITY --allowed-signers ALLOWED_SIGNERS --output\n                          OUTPUT [--previous PREVIOUS]\n\noptions:\n  -h, --help            show this help message and exit\n  --evidence EVIDENCE\n  --key KEY\n  --identity IDENTITY\n  --allowed-signers ALLOWED_SIGNERS\n  --output OUTPUT\n  --previous PREVIOUS\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/workspace/scratch/1e6ae47c5616/restoreset-docs-v011/.venv/bin/restoreset",
+      "verify-cert",
+      "--help"
+    ],
+    "exit_code": 0,
+    "stdout": "usage: restoreset verify-cert [-h] --evidence EVIDENCE --allowed-signers\n                              ALLOWED_SIGNERS\n                              certificate\n\npositional arguments:\n  certificate\n\noptions:\n  -h, --help            show this help message and exit\n  --evidence EVIDENCE\n  --allowed-signers ALLOWED_SIGNERS\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/workspace/scratch/1e6ae47c5616/restoreset-docs-v011/.venv/bin/restoreset",
+      "verify-ledger",
+      "--help"
+    ],
+    "exit_code": 0,
+    "stdout": "usage: restoreset verify-ledger [-h] --allowed-signers ALLOWED_SIGNERS\n                                --expected-head EXPECTED_HEAD\n                                certificates [certificates ...]\n\npositional arguments:\n  certificates\n\noptions:\n  -h, --help            show this help message and exit\n  --allowed-signers ALLOWED_SIGNERS\n  --expected-head EXPECTED_HEAD\n",
+    "stderr": ""
+  }
+]

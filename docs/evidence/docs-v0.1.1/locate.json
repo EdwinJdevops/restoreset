@@ -1,0 +1,150 @@
+{
+  "format": "restoreset-locate-v1",
+  "read_only": true,
+  "repair_authorized": false,
+  "plan": [
+    {
+      "document": "document:10",
+      "status": "candidate",
+      "message": "newest checksum-matching candidate",
+      "selected": {
+        "backup": "/workspace/scratch/1e6ae47c5616/restoreset-docs-v011/evidence/backups/2026-12-11",
+        "captured_at": "2026-12-11T00:00:00+00:00",
+        "path": "originals/document-10.txt",
+        "md5": "7710c8b94d3165c779686bdb910b0b35",
+        "sha256": "8a67e462a094d29522c80fba052a01b7e9674f97829e0f24ffed521cf4a63846",
+        "size_bytes": 52
+      },
+      "equally_new_candidates": [
+        {
+          "backup": "/workspace/scratch/1e6ae47c5616/restoreset-docs-v011/evidence/backups/2026-12-11",
+          "captured_at": "2026-12-11T00:00:00+00:00",
+          "path": "originals/document-10.txt",
+          "md5": "7710c8b94d3165c779686bdb910b0b35",
+          "sha256": "8a67e462a094d29522c80fba052a01b7e9674f97829e0f24ffed521cf4a63846",
+          "size_bytes": 52
+        }
+      ],
+      "comparison_basis": "supplied MD5 only; observed SHA-256 separates known differing candidates"
+    },
+    {
+      "document": "document:11",
+      "status": "candidate",
+      "message": "newest checksum-matching candidate",
+      "selected": {
+        "backup": "/workspace/scratch/1e6ae47c5616/restoreset-docs-v011/evidence/backups/2026-12-11",
+        "captured_at": "2026-12-11T00:00:00+00:00",
+        "path": "originals/document-11.txt",
+        "md5": "23b1ac575b8e0d49c47e444f4088738a",
+        "sha256": "8230c808c204bae17a6e29f1603e3179dbcd1cfe4a8b58c124d31df60338362b",
+        "size_bytes": 52
+      },
+      "equally_new_candidates": [
+        {
+          "backup": "/workspace/scratch/1e6ae47c5616/restoreset-docs-v011/evidence/backups/2026-12-11",
+          "captured_at": "2026-12-11T00:00:00+00:00",
+          "path": "originals/document-11.txt",
+          "md5": "23b1ac575b8e0d49c47e444f4088738a",
+          "sha256": "8230c808c204bae17a6e29f1603e3179dbcd1cfe4a8b58c124d31df60338362b",
+          "size_bytes": 52
+        }
+      ],
+      "comparison_basis": "supplied MD5 only; observed SHA-256 separates known differing candidates"
+    },
+    {
+      "document": "document:12",
+      "status": "candidate",
+      "message": "newest checksum-matching candidate",
+      "selected": {
+        "backup": "/workspace/scratch/1e6ae47c5616/restoreset-docs-v011/evidence/backups/2026-12-11",
+        "captured_at": "2026-12-11T00:00:00+00:00",
+        "path": "originals/document-12.txt",
+        "md5": "5543ec84be4a34b10e96b24316cadc40",
+        "sha256": "857b5c27a39c40a26c2ab7a9de98e7717fd5598c15c8726a62cba60cc5d2510f",
+        "size_bytes": 52
+      },
+      "equally_new_candidates": [
+        {
+          "backup": "/workspace/scratch/1e6ae47c5616/restoreset-docs-v011/evidence/backups/2026-12-11",
+          "captured_at": "2026-12-11T00:00:00+00:00",
+          "path": "originals/document-12.txt",
+          "md5": "5543ec84be4a34b10e96b24316cadc40",
+          "sha256": "857b5c27a39c40a26c2ab7a9de98e7717fd5598c15c8726a62cba60cc5d2510f",
+          "size_bytes": 52
+        }
+      ],
+      "comparison_basis": "supplied MD5 only; observed SHA-256 separates known differing candidates"
+    }
+  ],
+  "indexes": [
+    {
+      "backup": "/workspace/scratch/1e6ae47c5616/restoreset-docs-v011/evidence/backups/2026-12-11",
+      "captured_at": "2026-12-11T00:00:00+00:00",
+      "originals": "originals",
+      "files": {
+        "document-01.txt": {
+          "md5": "12330b28163d0ee6e613197051889b68",
+          "sha256": "20d96874cb2f42219650299c58f369429ee77ef97d13cf99ce5e8cf12bff53a3",
+          "size_bytes": 52
+        },
+        "document-02.txt": {
+          "md5": "2ca0a761359a0accf345d7dc8724a838",
+          "sha256": "7db4d5225865937c4b6c9be1aa45663aa79ff38e3b020e35ef27060c5a2d94e5",
+          "size_bytes": 52
+        },
+        "document-03.txt": {
+          "md5": "8e3ca8921e5fecd61ee79d217d9e6105",
+          "sha256": "6a3c3783ce90e014f2b6607513a903cd95c3dee4bacfdc299497ab447b6dc385",
+          "size_bytes": 52
+        },
+        "document-04.txt": {
+          "md5": "e80e8a0127c6d1920e7817212b7ea7e7",
+          "sha256": "36f270e7080db9dc30ab4dc829db8f85216007c6dc2de2b3828e54f85ca7cab6",
+          "size_bytes": 52
+        },
+        "document-05.txt": {
+          "md5": "5a13d32990aa013a8a6dee5ae8b03d69",
+          "sha256": "3d95467dcf234a07eb1d65bb2d5f284b67d5ce1e265e58a3bd7fc73f404ae619",
+          "size_bytes": 52
+        },
+        "document-06.txt": {
+          "md5": "cfef154f611fc357938e07f54b9a9813",
+          "sha256": "f19592cb3d655a820e6311bcb59ed9b4be100ca3f59dd8baed36b3d0c85e1cfc",
+          "size_bytes": 52
+        },
+        "document-07.txt": {
+          "md5": "35dc1d573610cb0332f590babbee7a19",
+          "sha256": "42061aebd72f2a63708b84b1aca91d07e3fddc2102579af07a5a15f789dcbac2",
+          "size_bytes": 52
+        },
+        "document-08.txt": {
+          "md5": "557029a1902df74ea4db2282f43a97f8",
+          "sha256": "84c8f2db8bada8c4a8e756fd3df75547a2d401a849c3b8961309d52822c38e63",
+          "size_bytes": 52
+        },
+        "document-09.txt": {
+          "md5": "7f72c756ea057a227a999e83988df3ab",
+          "sha256": "e951ad26c28e365d77241b7e06c00502b11d6e302ff2e20bfa99e60d6897d7a6",
+          "size_bytes": 52
+        },
+        "document-10.txt": {
+          "md5": "7710c8b94d3165c779686bdb910b0b35",
+          "sha256": "8a67e462a094d29522c80fba052a01b7e9674f97829e0f24ffed521cf4a63846",
+          "size_bytes": 52
+        },
+        "document-11.txt": {
+          "md5": "23b1ac575b8e0d49c47e444f4088738a",
+          "sha256": "8230c808c204bae17a6e29f1603e3179dbcd1cfe4a8b58c124d31df60338362b",
+          "size_bytes": 52
+        },
+        "document-12.txt": {
+          "md5": "5543ec84be4a34b10e96b24316cadc40",
+          "sha256": "857b5c27a39c40a26c2ab7a9de98e7717fd5598c15c8726a62cba60cc5d2510f",
+          "size_bytes": 52
+        }
+      }
+    }
+  ],
+  "input_bytes": 624,
+  "limits": "captured_at is supplied metadata; MD5 matches do not authenticate identity; no copy is performed; not_found is limited to the supplied backups"
+}
