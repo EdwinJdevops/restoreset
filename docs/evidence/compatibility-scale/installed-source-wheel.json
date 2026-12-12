@@ -1,0 +1,62 @@
+{
+  "kind": "locally built source wheel; not a new public release",
+  "records": [
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "venv",
+        "/tmp/restoreset-wheel-u5g3piis/env"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/python",
+        "-m",
+        "pip",
+        "wheel",
+        "--no-deps",
+        "/workspace/scratch/1e6ae47c5616/restoreset",
+        "--wheel-dir",
+        "/tmp/restoreset-wheel-u5g3piis/wheel"
+      ],
+      "exit_code": 0,
+      "stdout": "Processing /workspace/scratch/1e6ae47c5616/restoreset\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: restoreset-evidence\n  Building wheel for restoreset-evidence (pyproject.toml): started\n  Building wheel for restoreset-evidence (pyproject.toml): finished with status 'done'\n  Created wheel for restoreset-evidence: filename=restoreset_evidence-0.1.1-py3-none-any.whl size=31987 sha256=3f6b74af51846067ced72234251966965fbf8d419cd288424f38efb6eacf90c6\n  Stored in directory: /tmp/pip-ephem-wheel-cache-7dduc1ah/wheels/c5/d1/bd/5c8142f6a2869dff4e439a1699882b29a365d7bc711ad4a653\nSuccessfully built restoreset-evidence\n",
+      "stderr": "\n[notice] A new release of pip is available: 26.2.2 -> 26.3.1\n[notice] To update, run: /workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/python -m pip install --upgrade pip\n"
+    },
+    {
+      "argv": [
+        "/tmp/restoreset-wheel-u5g3piis/env/bin/python",
+        "-m",
+        "pip",
+        "install",
+        "/tmp/restoreset-wheel-u5g3piis/wheel/restoreset_evidence-0.1.1-py3-none-any.whl"
+      ],
+      "exit_code": 0,
+      "stdout": "Processing ./wheel/restoreset_evidence-0.1.1-py3-none-any.whl\nCollecting relate-db==1.5.0 (from restoreset-evidence==0.1.1)\n  Using cached relate_db-1.5.0-cp39-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (8.1 kB)\nUsing cached relate_db-1.5.0-cp39-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (11.0 MB)\nInstalling collected packages: relate-db, restoreset-evidence\n\nSuccessfully installed relate-db-1.5.0 restoreset-evidence-0.1.1\n",
+      "stderr": "\n[notice] A new release of pip is available: 26.2.2 -> 26.3.1\n[notice] To update, run: /tmp/restoreset-wheel-u5g3piis/env/bin/python -m pip install --upgrade pip\n"
+    },
+    {
+      "argv": [
+        "/tmp/restoreset-wheel-u5g3piis/env/bin/python",
+        "/workspace/scratch/1e6ae47c5616/restoreset/scripts/compatibility_smoke.py"
+      ],
+      "exit_code": 0,
+      "stdout": "Installed export CLI: flat and prefixed captures reopened outside the checkout; two matching documents each.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/tmp/restoreset-wheel-u5g3piis/env/bin/restoreset",
+        "scan-export",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout": "usage: restoreset scan-export [-h] --export EXPORT --output OUTPUT\n                              [--profile {standard,large}]\n\noptions:\n  -h, --help            show this help message and exit\n  --export EXPORT\n  --output OUTPUT       new evidence directory outside the export\n  --profile {standard,large}\n",
+      "stderr": ""
+    }
+  ]
+}

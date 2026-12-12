@@ -1,6 +1,6 @@
 # Comparing manual inventory joins with linked evidence
 
-`trial.py` prepares two synthetic investigations with four document questions each. Both reports contain database references and the complete supplied originals inventory; the linked report also contains computed candidate joins. The four tasks cover a renamed original, wrong bytes at the referenced path with a candidate elsewhere, no candidate, and two matching paths ([generator](trial.py)).
+`trial.py` prepares two synthetic investigations with four document questions each. Both reports contain database references and the complete supplied backup originals inventory; the linked report also contains computed candidate joins. The four tasks cover a renamed original, wrong bytes at the referenced path with a candidate elsewhere, no candidate, and two matching paths ([generator](trial.py)).
 
 The experiment measures candidate-selection correctness, false repair approval, and elapsed reading/answer-entry time. It does not compare fault detection with Paperless, restic, Borg, or Kopia; the [eight-case command comparison](../comparison/README.md) is a separate experiment.
 
@@ -12,7 +12,7 @@ From the repository root, after installing the project as described in [Contribu
 .venv/bin/python experiments/operator_trial/trial.py prepare --output operator-kit --seed 20261212
 ```
 
-Preparation creates `report-A.txt`, `report-B.txt`, `tasks.json`, `observer-answer-key.json`, and two SQLite/originals directories. The seed reproduces the generated task assignment; omit `--seed` for a random assignment. No real documents or credentials are required, and `trial.py` uploads no data.
+Preparation creates `report-A.txt`, `report-B.txt`, `tasks.json`, `observer-answer-key.json`, and two SQLite/originals/backup directories. Each case includes a persistent Relate store and `product-evidence.json` from `scan-paperless` and `locate`; the trial no longer calls the research-only reconciliation helper. Legacy kits without the product-workflow marker are rejected with exit `2`; prepare a new kit for this recorder. The seed reproduces the generated task assignment; omit `--seed` for a random assignment. No real documents or credentials are required, and `trial.py` uploads no data.
 
 Before the timed session, the participant should not open either report, the case directories, or `observer-answer-key.json`. The recorder displays each report after its readiness prompt. For each document, enter every matching path separated by commas, or `NONE`; then answer whether a unique MD5 candidate alone authorizes repair.
 

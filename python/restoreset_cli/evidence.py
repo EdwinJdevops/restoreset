@@ -4,6 +4,9 @@ from pathlib import Path
 
 from .core import baseline_report, graph_report, validate_model
 from .files import regular_hashes
+from .inventory import profile_limits
+
+MAX_EVIDENCE_JSON = 16 * 1024 * 1024
 
 
 def read_json(path: Path, limit: int = 1024 * 1024) -> dict:
@@ -20,11 +23,15 @@ def read_json(path: Path, limit: int = 1024 * 1024) -> dict:
 
 def read_evidence(path: Path) -> tuple[dict, dict, Path]:
     manifest_path = path / "manifest.json" if path.is_dir() else path
-    manifest = read_json(manifest_path)
-    if manifest.get("evidence_kind") != "paperless-sqlite" or manifest.get("roots") != ["paperless"]:
-        raise ValueError("this command requires Paperless evidence from scan-paperless")
+    manifest = read_json(manifest_path, MAX_EVIDENCE_JSON)
+    profile = manifest.get("evidence_profile", "standard")
+    limits = profile_limits(profile)
+    if profile == "standard" and manifest_path.stat().st_size > 1024 * 1024:
+        raise ValueError("standard evidence JSON exceeds 1 MiB")
+    if manifest.get("evidence_kind") not in ("paperless-sqlite", "paperless-export") or manifest.get("roots") != ["paperless"]:
+        raise ValueError("this command requires Paperless evidence from scan-paperless or scan-export")
     nodes, edges = manifest.get("nodes", []), [tuple(e) for e in manifest.get("edges", [])]
-    if not isinstance(nodes, list) or len(nodes) > 128 or len(edges) > 256:
+    if not isinstance(nodes, list) or len(nodes) > limits.max_documents + 4 or len(edges) > (256 if profile == "standard" else 2048):
         raise ValueError("evidence graph exceeds command budgets")
     validate_model(nodes, edges)
     store = manifest_path.parent / "evidence.rl"

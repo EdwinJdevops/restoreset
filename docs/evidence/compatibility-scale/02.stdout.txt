@@ -1,0 +1,1 @@
+Installed CLI smoke passed: entry point, persistent store, scan pass/conflict, unchanged database, JSON/HTML, digests, no-clobber and exit codes.

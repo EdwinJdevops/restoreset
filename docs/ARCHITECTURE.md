@@ -24,3 +24,5 @@ The browser runs the [same Cypher traversal](QUERIES.md) in Relate WebAssembly a
 | Browser manifest | 1 MiB | [`MAX_MANIFEST_BYTES`](../src/files.mjs) |
 | Browser graph | 128 nodes, 256 edges, 1–16 roots, depth 16, 2048 traversal visits | [`validateBundle`](../src/engine.mjs) |
 | Browser analysis | 15-second termination timer | [`analyze`](../src/app.mjs) |
+
+The source checkout also supports non-split Paperless v2.20.15 export folders and the opt-in 1024-document native profile; [profile limits and measured runs](COMPATIBILITY.md) distinguish those additions from the released v0.1.1 wheel. Browser limits above remain unchanged.

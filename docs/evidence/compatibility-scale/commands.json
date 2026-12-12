@@ -1,0 +1,131 @@
+{
+  "base_commit": "99cbc5a8beb5a2283bca914027cba0885a92a938",
+  "records": [
+    {
+      "argv": [
+        "bash",
+        "scripts/check.sh"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "01.stdout.txt",
+      "stderr": "01.stderr.txt"
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "scripts/cli_smoke.py"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "02.stdout.txt",
+      "stderr": "02.stderr.txt"
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "scripts/compatibility_smoke.py"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "03.stdout.txt",
+      "stderr": "03.stderr.txt"
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "scripts/release_smoke.py",
+        "--output",
+        "/tmp/restoreset-compat-signing"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "04.stdout.txt",
+      "stderr": "04.stderr.txt"
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "experiments/export_compatibility/check_capture.py"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "05.stdout.txt",
+      "stderr": "05.stderr.txt"
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "experiments/operator_trial/smoke.py"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "06.stdout.txt",
+      "stderr": "06.stderr.txt"
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "experiments/reference_resolution/run_boundary_gate.py",
+        "--archive",
+        "experiments/paperless_gate/runs/2026-12-07/raw-evidence.zip",
+        "--output",
+        "/tmp/restoreset-compat-boundaries"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "07.stdout.txt",
+      "stderr": "07.stderr.txt"
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "scripts/generate_demo_sample.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "08.stdout.txt",
+      "stderr": "08.stderr.txt"
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "scripts/generate_readme.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "09.stdout.txt",
+      "stderr": "09.stderr.txt"
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "scripts/copy_contract.py"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "10.stdout.txt",
+      "stderr": "10.stderr.txt"
+    }
+  ],
+  "changed_runtime_sha256": {
+    "experiments/operator_trial/README.md": "8433b9042a107e7710e28070a95505bf1b174201e27c7ac18a3fb35395ee18cc",
+    "experiments/operator_trial/smoke.py": "e64f45aed128cf67f50f51fba4d3f809f5647492cdb88e27957183274bb91c9f",
+    "experiments/operator_trial/trial.py": "f4e251706328d5ff0cd23977ac7f9f605e05d1b5c92f0df9b17158f33b3b803e",
+    "native/test_scan_paperless.py": "de890c975867a3630b54b6778bca28ff713cb878a7654cdb224570c1565f0483",
+    "python/restoreset_cli/certificates.py": "0d117957feabcc8d955bcf4e7177a23ec762dea43229d5afb37c3075946b23ed",
+    "python/restoreset_cli/cli.py": "3282afce15d6f39a986c5dfe86e2ff011a7556d18a97e39fda0022732fe4bf23",
+    "python/restoreset_cli/collector.py": "4a6669a34fdedb228e422ec023368e007e288156641755a23c662e7c75ef9efe",
+    "python/restoreset_cli/core.py": "7e5626567778aeb406315ab39e6cc38d693fd2c43b3df2d35d5c0fc6db653b1a",
+    "python/restoreset_cli/evidence.py": "6bb9398bc829cfb1a5d5c232de78299f7112602eb6a3be4b4289e1af0158d2f0",
+    "python/restoreset_cli/inventory.py": "7b74866ed25e25047923dc2b932604d65872ce88c3dac9e83cf6b9d897b7169c",
+    "python/restoreset_cli/locate.py": "01d8cd7bbf8392f3ec8e489224c13bcd20073dba12f09c40727dc388d64f1020",
+    "experiments/export_compatibility/run.py": "3933df90ba52445627d298c9fbbda3c8665133691d3fdf98c70df8a8390b588d",
+    "experiments/scale/run.py": "b271d18e4a951f7e3e7ae328f8e77137ebd50547b408df1e1c2bfe45979221aa",
+    "native/test_export.py": "b1c6d852fc6a07746c48a69d4b2f26f40194cf8d2d21f2bb3e2f08b78f5ab2bd",
+    "native/test_scale.py": "d4a3597ee71ea3a3d6973d2afd6acaa7f704e06592233ec6cc057c99325eb693",
+    "python/restoreset_cli/exporter.py": "a5363787761cd3f7c6985abefd80afcbab19b95c778a0cb0952ed0766e5b7496"
+  }
+}

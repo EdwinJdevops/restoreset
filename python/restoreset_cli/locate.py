@@ -5,7 +5,7 @@ import re
 
 from .evidence import read_evidence, read_json
 from .files import checked_path
-from .inventory import Limits, inventory
+from .inventory import inventory, profile_limits
 
 
 def timestamp(value: str) -> datetime:
@@ -29,7 +29,7 @@ def locate(evidence: Path, backups: list[Path]) -> dict:
         captured = timestamp(metadata.get("captured_at"))
         relative = metadata.get("originals", "originals")
         root = checked_path(backup, relative)
-        values, total = inventory(root, Limits(), total)
+        values, total = inventory(root, profile_limits(manifest.get("evidence_profile", "standard")), total)
         indexes.append({"backup": str(backup.resolve()), "captured_at": captured.isoformat(), "originals": relative, "files": values})
     plans = []
     for check in report["checks"]:

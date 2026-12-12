@@ -1,0 +1,217 @@
+{
+  "upstream_commit": "05e48b23166df7c7afe6f329b460b0511a89496c",
+  "fixture_archive_sha256": "f9ebcce2f13f6af302e8e162041659f8a4c55ae73d087a3a0e475c58b43fedf4",
+  "backend": "SQLite synthetic application snapshot; PostgreSQL runtime not executed",
+  "records": [
+    {
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/../paperless-upstream/.venv/bin/python",
+        "/workspace/scratch/1e6ae47c5616/paperless-upstream/src/manage.py",
+        "document_exporter",
+        "/workspace/scratch/1e6ae47c5616/restoreset/experiments/export_compatibility/capture/flat",
+        "--no-progress-bar"
+      ],
+      "exit_code": 0,
+      "stdout": "flat.stdout.txt",
+      "stderr": "flat.stderr.txt"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "scan-export",
+        "--export",
+        "/tmp/restoreset-export-wa004jue/flat-matching",
+        "--output",
+        "/tmp/restoreset-export-wa004jue/flat-matching-evidence"
+      ],
+      "exit_code": 0,
+      "stdout": "flat-matching.stdout.txt",
+      "stderr": "flat-matching.stderr.txt"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "scan-export",
+        "--export",
+        "/tmp/restoreset-export-wa004jue/flat-missing",
+        "--output",
+        "/tmp/restoreset-export-wa004jue/flat-missing-evidence"
+      ],
+      "exit_code": 1,
+      "stdout": "flat-missing.stdout.txt",
+      "stderr": "flat-missing.stderr.txt"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "scan-export",
+        "--export",
+        "/tmp/restoreset-export-wa004jue/flat-changed",
+        "--output",
+        "/tmp/restoreset-export-wa004jue/flat-changed-evidence"
+      ],
+      "exit_code": 1,
+      "stdout": "flat-changed.stdout.txt",
+      "stderr": "flat-changed.stderr.txt"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/../paperless-upstream/.venv/bin/python",
+        "/workspace/scratch/1e6ae47c5616/paperless-upstream/src/manage.py",
+        "document_exporter",
+        "/workspace/scratch/1e6ae47c5616/restoreset/experiments/export_compatibility/capture/prefixed",
+        "--no-progress-bar",
+        "--use-folder-prefix"
+      ],
+      "exit_code": 0,
+      "stdout": "prefixed.stdout.txt",
+      "stderr": "prefixed.stderr.txt"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "scan-export",
+        "--export",
+        "/tmp/restoreset-export-wa004jue/prefixed-matching",
+        "--output",
+        "/tmp/restoreset-export-wa004jue/prefixed-matching-evidence"
+      ],
+      "exit_code": 0,
+      "stdout": "prefixed-matching.stdout.txt",
+      "stderr": "prefixed-matching.stderr.txt"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "scan-export",
+        "--export",
+        "/tmp/restoreset-export-wa004jue/prefixed-missing",
+        "--output",
+        "/tmp/restoreset-export-wa004jue/prefixed-missing-evidence"
+      ],
+      "exit_code": 1,
+      "stdout": "prefixed-missing.stdout.txt",
+      "stderr": "prefixed-missing.stderr.txt"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "scan-export",
+        "--export",
+        "/tmp/restoreset-export-wa004jue/prefixed-changed",
+        "--output",
+        "/tmp/restoreset-export-wa004jue/prefixed-changed-evidence"
+      ],
+      "exit_code": 1,
+      "stdout": "prefixed-changed.stdout.txt",
+      "stderr": "prefixed-changed.stderr.txt"
+    }
+  ],
+  "cases": [
+    {
+      "variant": "flat",
+      "mutation": "matching",
+      "document_checks": 2,
+      "failing_document_ids": [],
+      "exit_code": 0,
+      "inputs_unchanged": true,
+      "export_sha256": {
+        "2026-12-07 Invoice A renamed.txt": "70d39186886bcb941c16bfb5475c4b7172d67407b2f59d57c59eae93c5ec3f83",
+        "2026-12-07 Invoice B-thumbnail.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+        "2026-12-07 Invoice B.txt": "e3a73f1ed433b252db52caab180215f37d1f10ee77bce25886fb8f3cf2836242",
+        "2026-12-07 Invoice A renamed-thumbnail.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+        "manifest.json": "04f51fa177b9f62709ed4a610f9414b5d158e04b4ea4ac5af8e19023b6b66eaa",
+        "metadata.json": "c80aa1f7290cfc663e09a95f20a339a7af20fc16846250f96c4e5319c3a477f9"
+      }
+    },
+    {
+      "variant": "flat",
+      "mutation": "missing",
+      "document_checks": 2,
+      "failing_document_ids": [
+        "document:1"
+      ],
+      "exit_code": 1,
+      "inputs_unchanged": true,
+      "export_sha256": {
+        "2026-12-07 Invoice A renamed.txt": "70d39186886bcb941c16bfb5475c4b7172d67407b2f59d57c59eae93c5ec3f83",
+        "2026-12-07 Invoice B-thumbnail.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+        "2026-12-07 Invoice B.txt": "e3a73f1ed433b252db52caab180215f37d1f10ee77bce25886fb8f3cf2836242",
+        "2026-12-07 Invoice A renamed-thumbnail.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+        "manifest.json": "04f51fa177b9f62709ed4a610f9414b5d158e04b4ea4ac5af8e19023b6b66eaa",
+        "metadata.json": "c80aa1f7290cfc663e09a95f20a339a7af20fc16846250f96c4e5319c3a477f9"
+      }
+    },
+    {
+      "variant": "flat",
+      "mutation": "changed",
+      "document_checks": 2,
+      "failing_document_ids": [
+        "document:1"
+      ],
+      "exit_code": 1,
+      "inputs_unchanged": true,
+      "export_sha256": {
+        "2026-12-07 Invoice A renamed.txt": "70d39186886bcb941c16bfb5475c4b7172d67407b2f59d57c59eae93c5ec3f83",
+        "2026-12-07 Invoice B-thumbnail.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+        "2026-12-07 Invoice B.txt": "e3a73f1ed433b252db52caab180215f37d1f10ee77bce25886fb8f3cf2836242",
+        "2026-12-07 Invoice A renamed-thumbnail.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+        "manifest.json": "04f51fa177b9f62709ed4a610f9414b5d158e04b4ea4ac5af8e19023b6b66eaa",
+        "metadata.json": "c80aa1f7290cfc663e09a95f20a339a7af20fc16846250f96c4e5319c3a477f9"
+      }
+    },
+    {
+      "variant": "prefixed",
+      "mutation": "matching",
+      "document_checks": 2,
+      "failing_document_ids": [],
+      "exit_code": 0,
+      "inputs_unchanged": true,
+      "export_sha256": {
+        "manifest.json": "be3bf0646041f10dcc1aab067f0a3596fc8877a8e4a0e5fc6492da518e320c4e",
+        "metadata.json": "c80aa1f7290cfc663e09a95f20a339a7af20fc16846250f96c4e5319c3a477f9",
+        "originals/2026-12-07 Invoice A renamed.txt": "70d39186886bcb941c16bfb5475c4b7172d67407b2f59d57c59eae93c5ec3f83",
+        "originals/2026-12-07 Invoice B.txt": "e3a73f1ed433b252db52caab180215f37d1f10ee77bce25886fb8f3cf2836242",
+        "thumbnails/2026-12-07 Invoice B-thumbnail.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+        "thumbnails/2026-12-07 Invoice A renamed-thumbnail.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a"
+      }
+    },
+    {
+      "variant": "prefixed",
+      "mutation": "missing",
+      "document_checks": 2,
+      "failing_document_ids": [
+        "document:1"
+      ],
+      "exit_code": 1,
+      "inputs_unchanged": true,
+      "export_sha256": {
+        "manifest.json": "be3bf0646041f10dcc1aab067f0a3596fc8877a8e4a0e5fc6492da518e320c4e",
+        "metadata.json": "c80aa1f7290cfc663e09a95f20a339a7af20fc16846250f96c4e5319c3a477f9",
+        "originals/2026-12-07 Invoice A renamed.txt": "70d39186886bcb941c16bfb5475c4b7172d67407b2f59d57c59eae93c5ec3f83",
+        "originals/2026-12-07 Invoice B.txt": "e3a73f1ed433b252db52caab180215f37d1f10ee77bce25886fb8f3cf2836242",
+        "thumbnails/2026-12-07 Invoice B-thumbnail.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+        "thumbnails/2026-12-07 Invoice A renamed-thumbnail.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a"
+      }
+    },
+    {
+      "variant": "prefixed",
+      "mutation": "changed",
+      "document_checks": 2,
+      "failing_document_ids": [
+        "document:1"
+      ],
+      "exit_code": 1,
+      "inputs_unchanged": true,
+      "export_sha256": {
+        "manifest.json": "be3bf0646041f10dcc1aab067f0a3596fc8877a8e4a0e5fc6492da518e320c4e",
+        "metadata.json": "c80aa1f7290cfc663e09a95f20a339a7af20fc16846250f96c4e5319c3a477f9",
+        "originals/2026-12-07 Invoice A renamed.txt": "70d39186886bcb941c16bfb5475c4b7172d67407b2f59d57c59eae93c5ec3f83",
+        "originals/2026-12-07 Invoice B.txt": "e3a73f1ed433b252db52caab180215f37d1f10ee77bce25886fb8f3cf2836242",
+        "thumbnails/2026-12-07 Invoice B-thumbnail.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+        "thumbnails/2026-12-07 Invoice A renamed-thumbnail.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a"
+      }
+    }
+  ],
+  "upstream_tracked_diff": ""
+}

@@ -10,6 +10,7 @@ from pathlib import Path
 from . import __version__
 from .demo import demo
 from .collector import MAX_FILE, scan
+from .exporter import scan_export
 from .core import graph_report
 from .report import html_report, render
 from .locate import locate, text_plan
@@ -36,6 +37,11 @@ def main(argv: list[str] | None = None) -> int:
     scanner.add_argument("--database", required=True, type=Path)
     scanner.add_argument("--originals", required=True, type=Path)
     scanner.add_argument("--output", required=True, type=Path, help="new evidence directory")
+    scanner.add_argument("--profile", choices=("standard", "large"), default="standard", help="standard: 124 documents; large: 1024 documents (native only)")
+    exporter = commands.add_parser("scan-export", help="read a frozen non-split Paperless 2.20.15 export folder")
+    exporter.add_argument("--export", required=True, type=Path)
+    exporter.add_argument("--output", required=True, type=Path, help="new evidence directory outside the export")
+    exporter.add_argument("--profile", choices=("standard", "large"), default="standard")
     reader = commands.add_parser("inspect", help="query a persisted evidence store read-only")
     reader.add_argument("store", type=Path)
     reader.add_argument("--root", default="paperless")
@@ -80,8 +86,9 @@ def main(argv: list[str] | None = None) -> int:
             print(render(report, "paperless", "text"), end="")
             print(f"12-document example created: {args.output.resolve()}\nOpen report.html or import manifest.json in the workbench.")
             return 0  # Successful example creation; the intentionally conflicting check is inspected separately.
-        if args.command == "scan-paperless":
-            report = scan(args.database, args.originals, args.output)
+        if args.command in ("scan-paperless", "scan-export"):
+            report = (scan(args.database, args.originals, args.output, args.profile) if args.command == "scan-paperless"
+                      else scan_export(args.export, args.output, args.profile))
             (args.output / "report.html").write_text(html_report(report, "paperless"))
             sums_path = args.output / "SHA256SUMS.json"
             sums = json.loads(sums_path.read_text())

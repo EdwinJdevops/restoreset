@@ -1,0 +1,17 @@
+RestoreSet | offline recovery evidence
+Scope: 2 checks, stored MD5 vs actual file, read-only.
+Result: CONFLICT
+2 documents | 1 match | 1 fail
+
+CONFLICT  document:1
+  required: 78283c33375388ff12ec47691efeee4a
+  observed: absent
+  source:   manifest.json:documents.document:pk=1 -> originals/2026-12-07 Invoice A renamed.txt; MD5 from export fields.checksum
+  witness:  paperless / database / document:1
+
+CHECKS PASS  document:2
+  required: 27ff4c56dfc77846c79b05e3d6af8362
+  observed: 27ff4c56dfc77846c79b05e3d6af8362
+  source:   manifest.json:documents.document:pk=2 -> originals/2026-12-07 Invoice B.txt; MD5 from export fields.checksum
+  witness:  paperless / database / document:2
+Evidence written: /tmp/restoreset-export-wa004jue/prefixed-missing-evidence

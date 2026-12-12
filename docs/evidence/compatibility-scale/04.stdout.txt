@@ -1,0 +1,1 @@
+11 installed commands matched expected exit codes; test private key discarded.

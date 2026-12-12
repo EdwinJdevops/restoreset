@@ -70,10 +70,12 @@ The [eight-case comparison](../MEASUREMENTS.md) shows Paperless detecting the pa
 
 Each restic 0.18.1 repository was created after its case mutation. A successful `check --read-data` therefore verifies that repository's contents; the experiment does not score restic as missing an application fault. Borg and Kopia were reviewed through their documentation, not executed in this comparison ([related-work record](../evidence/related-work-2026-12-12.json)).
 
-A public [Paperless support report](https://github.com/paperless-ngx/paperless-ngx/discussions/13148) describes an older restored PostgreSQL database alongside newer media. That is evidence of a reported problem, not adoption of RestoreSet. Version 0.1.1 accepts SQLite inputs with at most 124 active documents; it does not accept that report's PostgreSQL backup ([input limits](../ARCHITECTURE.md#input-limits)).
+A public [Paperless support report](https://github.com/paperless-ngx/paperless-ngx/discussions/13148) describes an older restored PostgreSQL database alongside newer media. That is evidence of a reported problem, not adoption of RestoreSet. The released v0.1.1 wheel accepts SQLite inputs with at most 124 active documents; it does not accept that report's PostgreSQL backup ([input limits](../ARCHITECTURE.md#input-limits)).
 
 ## Test whether the linked records help an operator
 
 The [local operator comparison](../../experiments/operator_trial/README.md) presents identical categories of database and inventory information with or without computed candidate joins. Its recorder captures correctness, false repair approval, and elapsed reading/answer-entry time. Automated checks validate the recorder; independent workflow benefit remains unmeasured.
 
 [Continue through the four learning modules](README.md) · [Source and installation](../../README.md) · [MIT license](../../LICENSE) · [tools and AI assistance](../TOOLS.md).
+
+Source-checkout additions: [export-folder compatibility and the measured native profile](../COMPATIBILITY.md).

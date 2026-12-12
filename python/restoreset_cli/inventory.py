@@ -26,6 +26,18 @@ class Limits:
     max_reference_rows: int = 4096
 
 
+PROFILES = {
+    "standard": Limits(),
+    "large": Limits(max_files=2048, max_entries=4096, max_documents=1024, max_reference_rows=16384),
+}
+
+
+def profile_limits(profile: str) -> Limits:
+    if not isinstance(profile, str) or profile not in PROFILES:
+        raise ValueError("profile must be standard or large")
+    return PROFILES[profile]
+
+
 def fingerprint(path: Path) -> tuple:
     info = path.lstat()
     return info.st_dev, info.st_ino, info.st_mode, info.st_size, info.st_mtime_ns, info.st_ctime_ns
@@ -93,7 +105,7 @@ def reconcile(database: Path, originals: Path, limits: Limits = Limits()) -> dic
         rows = db.execute("SELECT id, filename, checksum, storage_type FROM documents_document "
                           "WHERE deleted_at IS NULL ORDER BY id LIMIT ?", (limits.max_documents + 1,)).fetchall()
     if not rows or len(rows) > limits.max_documents:
-        raise ValueError("document budget exceeded or empty scope; this adapter accepts 1–124 active documents")
+        raise ValueError(f"document budget exceeded or empty scope; this adapter accepts 1–{limits.max_documents} active documents")
     seen = set()
     for pk, filename, checksum, storage in rows:
         if type(pk) is not int or pk < 1 or pk in seen or storage != "unencrypted":
