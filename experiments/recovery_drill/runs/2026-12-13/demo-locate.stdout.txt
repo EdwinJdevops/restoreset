@@ -8,7 +8,7 @@
       "status": "candidate",
       "message": "newest checksum-matching candidate",
       "selected": {
-        "backup": "/tmp/restoreset-drill-_kvojud1/demo/backups/2026-12-11",
+        "backup": "/tmp/restoreset-drill-ugvh27s0/demo/backups/2026-12-11",
         "captured_at": "2026-12-11T00:00:00+00:00",
         "path": "originals/document-10.txt",
         "md5": "7710c8b94d3165c779686bdb910b0b35",
@@ -17,7 +17,7 @@
       },
       "equally_new_candidates": [
         {
-          "backup": "/tmp/restoreset-drill-_kvojud1/demo/backups/2026-12-11",
+          "backup": "/tmp/restoreset-drill-ugvh27s0/demo/backups/2026-12-11",
           "captured_at": "2026-12-11T00:00:00+00:00",
           "path": "originals/document-10.txt",
           "md5": "7710c8b94d3165c779686bdb910b0b35",
@@ -32,7 +32,7 @@
       "status": "candidate",
       "message": "newest checksum-matching candidate",
       "selected": {
-        "backup": "/tmp/restoreset-drill-_kvojud1/demo/backups/2026-12-11",
+        "backup": "/tmp/restoreset-drill-ugvh27s0/demo/backups/2026-12-11",
         "captured_at": "2026-12-11T00:00:00+00:00",
         "path": "originals/document-11.txt",
         "md5": "23b1ac575b8e0d49c47e444f4088738a",
@@ -41,7 +41,7 @@
       },
       "equally_new_candidates": [
         {
-          "backup": "/tmp/restoreset-drill-_kvojud1/demo/backups/2026-12-11",
+          "backup": "/tmp/restoreset-drill-ugvh27s0/demo/backups/2026-12-11",
           "captured_at": "2026-12-11T00:00:00+00:00",
           "path": "originals/document-11.txt",
           "md5": "23b1ac575b8e0d49c47e444f4088738a",
@@ -56,7 +56,7 @@
       "status": "candidate",
       "message": "newest checksum-matching candidate",
       "selected": {
-        "backup": "/tmp/restoreset-drill-_kvojud1/demo/backups/2026-12-11",
+        "backup": "/tmp/restoreset-drill-ugvh27s0/demo/backups/2026-12-11",
         "captured_at": "2026-12-11T00:00:00+00:00",
         "path": "originals/document-12.txt",
         "md5": "5543ec84be4a34b10e96b24316cadc40",
@@ -65,7 +65,7 @@
       },
       "equally_new_candidates": [
         {
-          "backup": "/tmp/restoreset-drill-_kvojud1/demo/backups/2026-12-11",
+          "backup": "/tmp/restoreset-drill-ugvh27s0/demo/backups/2026-12-11",
           "captured_at": "2026-12-11T00:00:00+00:00",
           "path": "originals/document-12.txt",
           "md5": "5543ec84be4a34b10e96b24316cadc40",
@@ -78,7 +78,7 @@
   ],
   "indexes": [
     {
-      "backup": "/tmp/restoreset-drill-_kvojud1/demo/backups/2026-12-11",
+      "backup": "/tmp/restoreset-drill-ugvh27s0/demo/backups/2026-12-11",
       "captured_at": "2026-12-11T00:00:00+00:00",
       "originals": "originals",
       "files": {

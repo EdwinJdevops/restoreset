@@ -75,5 +75,5 @@ CHECKS PASS  document:9
   observed: 7f72c756ea057a227a999e83988df3ab
   source:   documents_document:id=9 -> originals/document-09.txt; MD5 from supplied DB
   witness:  paperless / database / document:9
-12-document example created: /tmp/restoreset-drill-_kvojud1/demo
+12-document example created: /tmp/restoreset-drill-ugvh27s0/demo
 Open report.html or import manifest.json in the workbench.

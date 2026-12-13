@@ -5,6 +5,7 @@
   "request_transport": "Django authenticated test client",
   "consumption_mode": "synchronous consume_file.run",
   "background_configuration": "in-memory Celery and channel transports",
+  "sanity": null,
   "documents": [
     {
       "id": 1,

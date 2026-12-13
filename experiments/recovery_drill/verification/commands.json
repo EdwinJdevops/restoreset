@@ -1,0 +1,78 @@
+{
+  "base_commit": "2e1918b91ed664b81441f2d9be8306412aca158a",
+  "core_cli_and_package_version_diff": "",
+  "source_sha256": {
+    "experiments/recovery_drill/application.py": "104874590028785543e91b6276c5597fa28315feba4c5bdbaf00c90c9084493f",
+    "experiments/recovery_drill/run.py": "fbc0f8d7e543d7f08ed5ea6c11244e0069fb15794f0708c2d0c3bd2b5e4217dc",
+    "experiments/recovery_drill/download.py": "885dade45dc73ad09b5195b68a4108e00a34dd9854b791b1cc565d7c605e8b1a",
+    "experiments/recovery_drill/check.py": "49843cd3b625267a1cffb2bce2b9d53d545d1f436813ec21a377dead70f9affb",
+    "native/test_recovery_drill.py": "cadc3ce5c6edd6e6291f36198611fb400249ef3f5a5e98f719cea6c03bdbfe20"
+  },
+  "records": [
+    {
+      "argv": [
+        "bash",
+        "scripts/check.sh"
+      ],
+      "environment": {
+        "RESTORESET_PYTHON": ".venv/bin/python"
+      },
+      "exit_code": 0,
+      "stdout": "full-check.stdout.txt",
+      "stderr": "full-check.stderr.txt"
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "experiments/recovery_drill/download.py",
+        "--output",
+        ".tools/nist-corpus"
+      ],
+      "exit_code": 0,
+      "stdout": "drill-download.stdout.txt",
+      "stderr": "drill-download.stderr.txt"
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "experiments/recovery_drill/run.py",
+        "--upstream",
+        ".tools/paperless-v3",
+        "--wheel",
+        ".tools/drill-wheel/restoreset_evidence-0.1.1-py3-none-any.whl",
+        "--corpus",
+        ".tools/nist-corpus",
+        "--output",
+        "experiments/recovery_drill/runs/2026-12-13"
+      ],
+      "exit_code": 0,
+      "stdout": "drill-comparison.stdout.txt",
+      "stderr": "drill-comparison.stderr.txt"
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "experiments/recovery_drill/check.py"
+      ],
+      "exit_code": 0,
+      "stdout": "replay.stdout.txt"
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "scripts/generate_readme.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "readme.stdout.txt"
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "scripts/copy_contract.py"
+      ],
+      "exit_code": 0,
+      "stdout": "copy.stdout.txt"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Recovery replay: 12/12 synthetic; 6/6 public-PDF HTTP downloads; 301 pages; 4 negative controls; Paperless also detects all 3 original-file faults.

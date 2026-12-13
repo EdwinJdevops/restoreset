@@ -1,0 +1,282 @@
+[
+  {
+    "source": "README.md",
+    "target": "docs/assets/release-v0.1.1.svg",
+    "exists": true
+  },
+  {
+    "source": "README.md",
+    "target": "docs/evidence/docs-v0.1.1/quickstart.stdout.txt",
+    "exists": true
+  },
+  {
+    "source": "README.md",
+    "target": "docs/COMMANDS.md",
+    "exists": true
+  },
+  {
+    "source": "README.md",
+    "target": "docs/guides/reference-consistency.md",
+    "exists": true
+  },
+  {
+    "source": "README.md",
+    "target": "docs/assets/workbench-1280.png",
+    "exists": true
+  },
+  {
+    "source": "README.md",
+    "target": "experiments/paperless_gate/runs/2026-12-07/results.json",
+    "exists": true
+  },
+  {
+    "source": "README.md",
+    "target": "experiments/recovery_drill/README.md",
+    "exists": true
+  },
+  {
+    "source": "README.md",
+    "target": "python/restoreset_cli/collector.py",
+    "exists": true
+  },
+  {
+    "source": "README.md",
+    "target": "python/restoreset_cli/evidence.py",
+    "exists": true
+  },
+  {
+    "source": "README.md",
+    "target": "docs/QUERIES.md",
+    "exists": true
+  },
+  {
+    "source": "README.md",
+    "target": "tests/engine.test.mjs",
+    "exists": true
+  },
+  {
+    "source": "README.md",
+    "target": "src/app.mjs",
+    "exists": true
+  },
+  {
+    "source": "README.md",
+    "target": "docs/COMPATIBILITY.md",
+    "exists": true
+  },
+  {
+    "source": "README.md",
+    "target": "docs/evidence/backend-scale-2026-12-13/source-help.json",
+    "exists": true
+  },
+  {
+    "source": "README.md",
+    "target": "docs/MEASUREMENTS.md",
+    "exists": true
+  },
+  {
+    "source": "README.md",
+    "target": "experiments/comparison/runs/v0.1.0/",
+    "exists": true
+  },
+  {
+    "source": "README.md",
+    "target": "docs/AGENT.md#json-field-contract",
+    "exists": true
+  },
+  {
+    "source": "README.md",
+    "target": "experiments/export_compatibility/backends-2026-12-13/results.json",
+    "exists": true
+  },
+  {
+    "source": "README.md",
+    "target": "docs/ARCHITECTURE.md#input-limits",
+    "exists": true
+  },
+  {
+    "source": "README.md",
+    "target": "SECURITY.md",
+    "exists": true
+  },
+  {
+    "source": "README.md",
+    "target": "SECURITY.md",
+    "exists": true
+  },
+  {
+    "source": "README.md",
+    "target": "docs/CONTRIBUTING.md",
+    "exists": true
+  },
+  {
+    "source": "README.md",
+    "target": "docs/COMPATIBILITY.md",
+    "exists": true
+  },
+  {
+    "source": "README.md",
+    "target": "experiments/operator_trial/README.md",
+    "exists": true
+  },
+  {
+    "source": "README.md",
+    "target": "LICENSE",
+    "exists": true
+  },
+  {
+    "source": "README.md",
+    "target": "THIRD_PARTY_NOTICES.md",
+    "exists": true
+  },
+  {
+    "source": "README.md",
+    "target": "docs/TOOLS.md",
+    "exists": true
+  },
+  {
+    "source": "docs/COMPATIBILITY.md",
+    "target": "../python/restoreset_cli/exporter.py",
+    "exists": true
+  },
+  {
+    "source": "docs/COMPATIBILITY.md",
+    "target": "../experiments/export_compatibility/capture/results.json",
+    "exists": true
+  },
+  {
+    "source": "docs/COMPATIBILITY.md",
+    "target": "../experiments/export_compatibility/backends-2026-12-13/results.json",
+    "exists": true
+  },
+  {
+    "source": "docs/COMPATIBILITY.md",
+    "target": "../experiments/export_compatibility/check_backends.py",
+    "exists": true
+  },
+  {
+    "source": "docs/COMPATIBILITY.md",
+    "target": "../native/test_export_backends.py",
+    "exists": true
+  },
+  {
+    "source": "docs/COMPATIBILITY.md",
+    "target": "../python/restoreset_cli/inventory.py",
+    "exists": true
+  },
+  {
+    "source": "docs/COMPATIBILITY.md",
+    "target": "../python/restoreset_cli/core.py",
+    "exists": true
+  },
+  {
+    "source": "docs/COMPATIBILITY.md",
+    "target": "../python/restoreset_cli/evidence.py",
+    "exists": true
+  },
+  {
+    "source": "docs/COMPATIBILITY.md",
+    "target": "../experiments/scale/runs/2026-12-12/results.json",
+    "exists": true
+  },
+  {
+    "source": "docs/COMPATIBILITY.md",
+    "target": "../experiments/scale/runs/2026-12-13-byte-scale/results.json",
+    "exists": true
+  },
+  {
+    "source": "docs/COMPATIBILITY.md",
+    "target": "../experiments/scale/runs/2026-12-13-count-bytes/results.json",
+    "exists": true
+  },
+  {
+    "source": "docs/COMPATIBILITY.md",
+    "target": "../native/test_byte_budgets.py",
+    "exists": true
+  },
+  {
+    "source": "docs/COMPATIBILITY.md",
+    "target": "../experiments/operator_trial/README.md",
+    "exists": true
+  },
+  {
+    "source": "docs/COMPATIBILITY.md",
+    "target": "../experiments/recovery_drill/README.md",
+    "exists": true
+  },
+  {
+    "source": "docs/COMPATIBILITY.md",
+    "target": "../experiments/recovery_drill/runs/2026-12-13/results.json",
+    "exists": true
+  },
+  {
+    "source": "experiments/recovery_drill/README.md",
+    "target": "runs/2026-12-13/results.json",
+    "exists": true
+  },
+  {
+    "source": "experiments/recovery_drill/README.md",
+    "target": "runs/2026-12-13/http-downloads.json",
+    "exists": true
+  },
+  {
+    "source": "experiments/recovery_drill/README.md",
+    "target": "runs/2026-12-13/http-server.stderr.txt",
+    "exists": true
+  },
+  {
+    "source": "experiments/recovery_drill/README.md",
+    "target": "runs/2026-12-13/corpus-ingest.json",
+    "exists": true
+  },
+  {
+    "source": "experiments/recovery_drill/README.md",
+    "target": "runs/2026-12-13/corpus-import.json",
+    "exists": true
+  },
+  {
+    "source": "experiments/recovery_drill/README.md",
+    "target": "runs/2026-12-13/paperless-sanity-cli.stdout.txt",
+    "exists": true
+  },
+  {
+    "source": "experiments/recovery_drill/README.md",
+    "target": "runs/2026-12-13/paperless-sanity.json",
+    "exists": true
+  },
+  {
+    "source": "experiments/recovery_drill/README.md",
+    "target": "runs/2026-12-13/installed-module.stdout.txt",
+    "exists": true
+  },
+  {
+    "source": "experiments/recovery_drill/README.md",
+    "target": "runs/2026-12-13/corpus-locate.stdout.txt",
+    "exists": true
+  },
+  {
+    "source": "experiments/recovery_drill/README.md",
+    "target": "check.py",
+    "exists": true
+  },
+  {
+    "source": "experiments/recovery_drill/README.md",
+    "target": "../../native/test_recovery_drill.py",
+    "exists": true
+  },
+  {
+    "source": "experiments/recovery_drill/README.md",
+    "target": "../../.github/workflows/ci.yml",
+    "exists": true
+  },
+  {
+    "source": "experiments/recovery_drill/README.md",
+    "target": "../../docs/CONTRIBUTING.md",
+    "exists": true
+  },
+  {
+    "source": "experiments/recovery_drill/README.md",
+    "target": "corpus.json",
+    "exists": true
+  }
+]

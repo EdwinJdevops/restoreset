@@ -38,4 +38,4 @@ CHECKS PASS  document:6
   observed: 8ef34228276f3386d23cb0da8c14592b8cfb0db3358016bba64df7a004f8d13d
   source:   manifest.json:documents.document:pk=6 -> originals/2024-08-13 FIPS-205.pdf; SHA256 from export fields.checksum
   witness:  paperless / database / document:6
-Evidence written: /tmp/restoreset-drill-_kvojud1/thumbnail-evidence
+Evidence written: /tmp/restoreset-drill-ugvh27s0/thumbnail-evidence

@@ -1,56 +1,56 @@
-[2026-12-13 18:10:59,394] [INFO] [paperless.tasks] ConsumerPreflightPlugin completed with no message
-[2026-12-13 18:10:59,394] [INFO] [paperless.tasks] AsnCheckPlugin completed with no message
-[2026-12-13 18:10:59,395] [INFO] [paperless.tasks] AsnCheckPlugin completed with no message
-[2026-12-13 18:10:59,398] [INFO] [paperless.tasks] WorkflowTriggerPlugin completed with: 
-[2026-12-13 18:10:59,398] [INFO] [paperless.consumer] Consuming NIST.FIPS.180-4.pdf
-[2026-12-13 18:11:00,288] [INFO] [paperless.parsing.tesseract] pdftotext exited 0
-[2026-12-13 18:11:00,938] [INFO] [paperless.parsing] pdftoppm exited 0
-[2026-12-13 18:11:01,376] [INFO] [paperless.consumer] Document 2015-08-01 FIPS-180-4 consumption finished
-[2026-12-13 18:11:01,377] [INFO] [paperless.tasks] ConsumeTaskPlugin completed with: {'document_id': 1}
-[2026-12-13 18:11:01,382] [INFO] [paperless.tasks] ConsumerPreflightPlugin completed with no message
-[2026-12-13 18:11:01,382] [INFO] [paperless.tasks] AsnCheckPlugin completed with no message
-[2026-12-13 18:11:01,383] [INFO] [paperless.tasks] AsnCheckPlugin completed with no message
-[2026-12-13 18:11:01,386] [INFO] [paperless.tasks] WorkflowTriggerPlugin completed with: 
-[2026-12-13 18:11:01,386] [INFO] [paperless.consumer] Consuming NIST.FIPS.197-upd1.pdf
-[2026-12-13 18:11:01,615] [INFO] [paperless.parsing.tesseract] pdftotext exited 0
-[2026-12-13 18:11:01,854] [INFO] [paperless.parsing] pdftoppm exited 0
-[2026-12-13 18:11:01,978] [INFO] [paperless.consumer] Document 2001-11-26 FIPS-197-upd1 consumption finished
-[2026-12-13 18:11:01,979] [INFO] [paperless.tasks] ConsumeTaskPlugin completed with: {'document_id': 2}
-[2026-12-13 18:11:01,983] [INFO] [paperless.tasks] ConsumerPreflightPlugin completed with no message
-[2026-12-13 18:11:01,984] [INFO] [paperless.tasks] AsnCheckPlugin completed with no message
-[2026-12-13 18:11:01,984] [INFO] [paperless.tasks] AsnCheckPlugin completed with no message
-[2026-12-13 18:11:01,986] [INFO] [paperless.tasks] WorkflowTriggerPlugin completed with: 
-[2026-12-13 18:11:01,987] [INFO] [paperless.consumer] Consuming NIST.FIPS.202.pdf
-[2026-12-13 18:11:02,102] [INFO] [paperless.parsing.tesseract] pdftotext exited 0
-[2026-12-13 18:11:02,303] [INFO] [paperless.parsing] pdftoppm exited 0
-[2026-12-13 18:11:02,457] [INFO] [paperless.consumer] Document 2015-08-01 FIPS-202 consumption finished
-[2026-12-13 18:11:02,457] [INFO] [paperless.tasks] ConsumeTaskPlugin completed with: {'document_id': 3}
-[2026-12-13 18:11:02,462] [INFO] [paperless.tasks] ConsumerPreflightPlugin completed with no message
-[2026-12-13 18:11:02,462] [INFO] [paperless.tasks] AsnCheckPlugin completed with no message
-[2026-12-13 18:11:02,463] [INFO] [paperless.tasks] AsnCheckPlugin completed with no message
-[2026-12-13 18:11:02,466] [INFO] [paperless.tasks] WorkflowTriggerPlugin completed with: 
-[2026-12-13 18:11:02,466] [INFO] [paperless.consumer] Consuming NIST.FIPS.203.pdf
-[2026-12-13 18:11:02,636] [INFO] [paperless.parsing.tesseract] pdftotext exited 0
-[2026-12-13 18:11:02,892] [INFO] [paperless.parsing] pdftoppm exited 0
-[2026-12-13 18:11:03,082] [INFO] [paperless.consumer] Document 2024-08-13 FIPS-203 consumption finished
-[2026-12-13 18:11:03,085] [INFO] [paperless.tasks] ConsumeTaskPlugin completed with: {'document_id': 4}
-[2026-12-13 18:11:03,100] [INFO] [paperless.tasks] ConsumerPreflightPlugin completed with no message
-[2026-12-13 18:11:03,100] [INFO] [paperless.tasks] AsnCheckPlugin completed with no message
-[2026-12-13 18:11:03,101] [INFO] [paperless.tasks] AsnCheckPlugin completed with no message
-[2026-12-13 18:11:03,104] [INFO] [paperless.tasks] WorkflowTriggerPlugin completed with: 
-[2026-12-13 18:11:03,105] [INFO] [paperless.consumer] Consuming NIST.FIPS.204.pdf
-[2026-12-13 18:11:03,325] [INFO] [paperless.parsing.tesseract] pdftotext exited 0
-[2026-12-13 18:11:03,583] [INFO] [paperless.parsing] pdftoppm exited 0
-[2026-12-13 18:11:03,770] [INFO] [paperless.consumer] Document 2024-08-13 FIPS-204 consumption finished
-[2026-12-13 18:11:03,772] [INFO] [paperless.tasks] ConsumeTaskPlugin completed with: {'document_id': 5}
-[2026-12-13 18:11:03,777] [INFO] [paperless.tasks] ConsumerPreflightPlugin completed with no message
-[2026-12-13 18:11:03,778] [INFO] [paperless.tasks] AsnCheckPlugin completed with no message
-[2026-12-13 18:11:03,779] [INFO] [paperless.tasks] AsnCheckPlugin completed with no message
-[2026-12-13 18:11:03,782] [INFO] [paperless.tasks] WorkflowTriggerPlugin completed with: 
-[2026-12-13 18:11:03,782] [INFO] [paperless.consumer] Consuming NIST.FIPS.205.pdf
-[2026-12-13 18:11:03,982] [INFO] [paperless.parsing.tesseract] pdftotext exited 0
-[2026-12-13 18:11:04,252] [INFO] [paperless.parsing] pdftoppm exited 0
-[2026-12-13 18:11:04,419] [INFO] [paperless.consumer] Document 2024-08-13 FIPS-205 consumption finished
-[2026-12-13 18:11:04,421] [INFO] [paperless.tasks] ConsumeTaskPlugin completed with: {'document_id': 6}
+[2026-12-13 18:13:35,821] [INFO] [paperless.tasks] ConsumerPreflightPlugin completed with no message
+[2026-12-13 18:13:35,821] [INFO] [paperless.tasks] AsnCheckPlugin completed with no message
+[2026-12-13 18:13:35,823] [INFO] [paperless.tasks] AsnCheckPlugin completed with no message
+[2026-12-13 18:13:35,826] [INFO] [paperless.tasks] WorkflowTriggerPlugin completed with: 
+[2026-12-13 18:13:35,827] [INFO] [paperless.consumer] Consuming NIST.FIPS.180-4.pdf
+[2026-12-13 18:13:36,306] [INFO] [paperless.parsing.tesseract] pdftotext exited 0
+[2026-12-13 18:13:36,493] [INFO] [paperless.parsing] pdftoppm exited 0
+[2026-12-13 18:13:36,776] [INFO] [paperless.consumer] Document 2015-08-01 FIPS-180-4 consumption finished
+[2026-12-13 18:13:36,777] [INFO] [paperless.tasks] ConsumeTaskPlugin completed with: {'document_id': 1}
+[2026-12-13 18:13:36,781] [INFO] [paperless.tasks] ConsumerPreflightPlugin completed with no message
+[2026-12-13 18:13:36,781] [INFO] [paperless.tasks] AsnCheckPlugin completed with no message
+[2026-12-13 18:13:36,782] [INFO] [paperless.tasks] AsnCheckPlugin completed with no message
+[2026-12-13 18:13:36,785] [INFO] [paperless.tasks] WorkflowTriggerPlugin completed with: 
+[2026-12-13 18:13:36,785] [INFO] [paperless.consumer] Consuming NIST.FIPS.197-upd1.pdf
+[2026-12-13 18:13:37,004] [INFO] [paperless.parsing.tesseract] pdftotext exited 0
+[2026-12-13 18:13:37,233] [INFO] [paperless.parsing] pdftoppm exited 0
+[2026-12-13 18:13:37,384] [INFO] [paperless.consumer] Document 2001-11-26 FIPS-197-upd1 consumption finished
+[2026-12-13 18:13:37,385] [INFO] [paperless.tasks] ConsumeTaskPlugin completed with: {'document_id': 2}
+[2026-12-13 18:13:37,389] [INFO] [paperless.tasks] ConsumerPreflightPlugin completed with no message
+[2026-12-13 18:13:37,389] [INFO] [paperless.tasks] AsnCheckPlugin completed with no message
+[2026-12-13 18:13:37,390] [INFO] [paperless.tasks] AsnCheckPlugin completed with no message
+[2026-12-13 18:13:37,392] [INFO] [paperless.tasks] WorkflowTriggerPlugin completed with: 
+[2026-12-13 18:13:37,392] [INFO] [paperless.consumer] Consuming NIST.FIPS.202.pdf
+[2026-12-13 18:13:37,499] [INFO] [paperless.parsing.tesseract] pdftotext exited 0
+[2026-12-13 18:13:37,710] [INFO] [paperless.parsing] pdftoppm exited 0
+[2026-12-13 18:13:37,821] [INFO] [paperless.consumer] Document 2015-08-01 FIPS-202 consumption finished
+[2026-12-13 18:13:37,822] [INFO] [paperless.tasks] ConsumeTaskPlugin completed with: {'document_id': 3}
+[2026-12-13 18:13:37,827] [INFO] [paperless.tasks] ConsumerPreflightPlugin completed with no message
+[2026-12-13 18:13:37,827] [INFO] [paperless.tasks] AsnCheckPlugin completed with no message
+[2026-12-13 18:13:37,828] [INFO] [paperless.tasks] AsnCheckPlugin completed with no message
+[2026-12-13 18:13:37,831] [INFO] [paperless.tasks] WorkflowTriggerPlugin completed with: 
+[2026-12-13 18:13:37,831] [INFO] [paperless.consumer] Consuming NIST.FIPS.203.pdf
+[2026-12-13 18:13:38,042] [INFO] [paperless.parsing.tesseract] pdftotext exited 0
+[2026-12-13 18:13:38,282] [INFO] [paperless.parsing] pdftoppm exited 0
+[2026-12-13 18:13:38,439] [INFO] [paperless.consumer] Document 2024-08-13 FIPS-203 consumption finished
+[2026-12-13 18:13:38,440] [INFO] [paperless.tasks] ConsumeTaskPlugin completed with: {'document_id': 4}
+[2026-12-13 18:13:38,452] [INFO] [paperless.tasks] ConsumerPreflightPlugin completed with no message
+[2026-12-13 18:13:38,452] [INFO] [paperless.tasks] AsnCheckPlugin completed with no message
+[2026-12-13 18:13:38,453] [INFO] [paperless.tasks] AsnCheckPlugin completed with no message
+[2026-12-13 18:13:38,456] [INFO] [paperless.tasks] WorkflowTriggerPlugin completed with: 
+[2026-12-13 18:13:38,456] [INFO] [paperless.consumer] Consuming NIST.FIPS.204.pdf
+[2026-12-13 18:13:38,678] [INFO] [paperless.parsing.tesseract] pdftotext exited 0
+[2026-12-13 18:13:38,936] [INFO] [paperless.parsing] pdftoppm exited 0
+[2026-12-13 18:13:39,105] [INFO] [paperless.consumer] Document 2024-08-13 FIPS-204 consumption finished
+[2026-12-13 18:13:39,107] [INFO] [paperless.tasks] ConsumeTaskPlugin completed with: {'document_id': 5}
+[2026-12-13 18:13:39,112] [INFO] [paperless.tasks] ConsumerPreflightPlugin completed with no message
+[2026-12-13 18:13:39,112] [INFO] [paperless.tasks] AsnCheckPlugin completed with no message
+[2026-12-13 18:13:39,113] [INFO] [paperless.tasks] AsnCheckPlugin completed with no message
+[2026-12-13 18:13:39,115] [INFO] [paperless.tasks] WorkflowTriggerPlugin completed with: 
+[2026-12-13 18:13:39,115] [INFO] [paperless.consumer] Consuming NIST.FIPS.205.pdf
+[2026-12-13 18:13:39,287] [INFO] [paperless.parsing.tesseract] pdftotext exited 0
+[2026-12-13 18:13:39,540] [INFO] [paperless.parsing] pdftoppm exited 0
+[2026-12-13 18:13:39,689] [INFO] [paperless.consumer] Document 2024-08-13 FIPS-205 consumption finished
+[2026-12-13 18:13:39,691] [INFO] [paperless.tasks] ConsumeTaskPlugin completed with: {'document_id': 6}
 /workspace/scratch/1e6ae47c5616/restoreset/.tools/paperless-v3/.venv/lib/python3.12/site-packages/django/core/handlers/base.py:61: UserWarning: No directory at: /workspace/scratch/1e6ae47c5616/restoreset/.tools/paperless-v3/static/
   mw_instance = middleware(adapted_handler)

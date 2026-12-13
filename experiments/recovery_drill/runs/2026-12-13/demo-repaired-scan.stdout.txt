@@ -76,4 +76,4 @@ CHECKS PASS  document:9
   witness:  paperless / database / document:9
 
 Unreferenced originals: 0
-Evidence written: /tmp/restoreset-drill-_kvojud1/demo-repaired-evidence
+Evidence written: /tmp/restoreset-drill-ugvh27s0/demo-repaired-evidence

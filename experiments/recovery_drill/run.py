@@ -113,7 +113,7 @@ def run(args):
         capture('clean-venv', [sys.executable, '-m', 'venv', clean], state)
         python, command = clean / 'bin/python', clean / 'bin/restoreset'
         capture('install-wheel', [python, '-m', 'pip', 'install', wheel], state)
-        capture('installed-module', [python, '-c', 'import json,restoreset_cli;print(json.dumps({"module":restoreset_cli.__file__,"version":restoreset_cli.__version__}))'], state)
+        capture('installed-module', [python, '-c', 'import json,importlib.util,restoreset_cli;print(json.dumps({"module":restoreset_cli.__file__,"version":restoreset_cli.__version__,"django_present":importlib.util.find_spec("django") is not None}))'], state)
         demo = state / 'demo'
         capture('demo', [command, 'demo', '--output', demo], state)
         capture('demo-inspect', [command, 'inspect', demo / 'evidence.rl', '--format', 'json'], state, expected=1)
@@ -172,6 +172,27 @@ def run(args):
         good = state / 'backup-good'
         good.mkdir()
         application('corpus-export', 'export', healthy, good)
+        damaged_app = state / 'damaged-app'
+        shutil.copytree(healthy, damaged_app)
+        for document, mutation in zip(seed['documents'][:3], ('missing', 'flipped', 'truncated')):
+            path = damaged_app / 'media/documents/originals' / document['filename']
+            content = path.read_bytes()
+            if mutation == 'missing':
+                path.unlink()
+            elif mutation == 'flipped':
+                path.write_bytes(bytes([content[0] ^ 1]) + content[1:])
+            else:
+                path.write_bytes(content[:len(content) // 2])
+        sanity_command = capture('paperless-sanity-cli', [app_python, upstream / 'src/manage.py', 'document_sanity_checker', '--no-progress-bar'], upstream, app_env(damaged_app))
+        _, sanity = application('paperless-sanity', 'sanity', damaged_app)
+        error_ids = sanity['sanity']['error_document_ids']
+        if error_ids != [d['id'] for d in seed['documents'][:3]]:
+            raise RuntimeError('Paperless baseline did not diagnose the three original-file faults')
+        result['comparison'] = {'paperless_version': '3.6.0', 'paperless_error_document_ids': error_ids,
+                                'paperless_sanity_cli_exit': sanity_command.returncode,
+                                'restoreset_failing_document_ids': [f'document:{n}' for n in error_ids],
+                                'restoreset_broken_scan_exit': 1, 'detection_advantage': False,
+                                'restoreset_copy_plan_records': 3}
         manifest = json.loads((good / 'manifest.json').read_text())
         documents = [row for row in manifest if row['model'] == 'documents.document']
         docs = {f'document:{row["pk"]}': row for row in documents}

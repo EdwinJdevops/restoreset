@@ -1,0 +1,5 @@
+System check identified some issues:
+
+WARNINGS:
+?: Filename format {title} is using the old style, please update to use double curly brackets
+	HINT: {{ title }}

@@ -1,7 +1,7 @@
 Traceback (most recent call last):
-  File "/workspace/scratch/1e6ae47c5616/restoreset/experiments/recovery_drill/application.py", line 97, in <module>
+  File "/workspace/scratch/1e6ae47c5616/restoreset/experiments/recovery_drill/application.py", line 107, in <module>
     main(parser.parse_args())
-  File "/workspace/scratch/1e6ae47c5616/restoreset/experiments/recovery_drill/application.py", line 64, in main
+  File "/workspace/scratch/1e6ae47c5616/restoreset/experiments/recovery_drill/application.py", line 65, in main
     call_command('document_importer', str(args.export), no_progress_bar=True)
   File "/workspace/scratch/1e6ae47c5616/restoreset/.tools/paperless-v3/.venv/lib/python3.12/site-packages/django/core/management/__init__.py", line 194, in call_command
     return command.execute(*args, **defaults)
@@ -28,4 +28,4 @@ Traceback (most recent call last):
   File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py", line 260, in copyfile
     with open(src, 'rb') as fsrc:
          ^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/tmp/restoreset-drill-_kvojud1/missing-thumbnail-export/thumbnails/2015-08-01 FIPS-180-4-thumbnail.webp'
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/restoreset-drill-ugvh27s0/missing-thumbnail-export/thumbnails/2015-08-01 FIPS-180-4-thumbnail.webp'

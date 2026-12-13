@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import logging
 from pathlib import Path
 import shutil
 import sys
@@ -64,6 +65,15 @@ def main(args):
             call_command('document_importer', str(args.export), no_progress_bar=True)
         elif args.action == 'export':
             call_command('document_exporter', str(args.export), use_folder_prefix=True, no_progress_bar=True)
+        sanity = None
+        if args.action == 'sanity':
+            from documents.sanity_checker import check_sanity
+            messages = check_sanity()
+            captured = [{'document': pk, 'level': msg['level'], 'message': str(msg['message'])}
+                        for pk, rows in messages.iter_messages() for msg in rows]
+            sanity = {'has_error': messages.has_error, 'document_error_count': messages.document_error_count,
+                      'error_document_ids': sorted({row['document'] for row in captured if row['document'] is not None and row['level'] >= logging.ERROR}),
+                      'messages': captured}
         client = Client(raise_request_exception=False)
         client.force_login(User.objects.get(username='drill-operator'))
         documents = []
@@ -84,12 +94,12 @@ def main(args):
                                            'database_backend': connection.vendor, 'request_transport': 'Django authenticated test client',
                                            'consumption_mode': 'synchronous consume_file.run' if args.action == 'ingest' else None,
                                            'background_configuration': 'in-memory Celery and channel transports',
-                                           'documents': documents}, indent=2) + '\n')
+                                           'sanity': sanity, 'documents': documents}, indent=2) + '\n')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action', choices=('ingest', 'import', 'export', 'probe', 'serve'))
+    parser.add_argument('action', choices=('ingest', 'import', 'export', 'probe', 'serve', 'sanity'))
     parser.add_argument('--corpus', type=Path)
     parser.add_argument('--corpus-manifest', type=Path)
     parser.add_argument('--export', type=Path)

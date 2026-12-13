@@ -14,7 +14,7 @@
       "status": "candidate",
       "message": "newest checksum-matching candidate",
       "selected": {
-        "backup": "/tmp/restoreset-drill-_kvojud1/backup-unavailable",
+        "backup": "/tmp/restoreset-drill-ugvh27s0/backup-unavailable",
         "captured_at": "2026-12-11T00:00:00+00:00",
         "path": "originals/2001-11-26 FIPS-197-upd1.pdf",
         "md5": "7e904cd51a047ee26cec34c05bdca6d5",
@@ -23,7 +23,7 @@
       },
       "equally_new_candidates": [
         {
-          "backup": "/tmp/restoreset-drill-_kvojud1/backup-unavailable",
+          "backup": "/tmp/restoreset-drill-ugvh27s0/backup-unavailable",
           "captured_at": "2026-12-11T00:00:00+00:00",
           "path": "originals/2001-11-26 FIPS-197-upd1.pdf",
           "md5": "7e904cd51a047ee26cec34c05bdca6d5",
@@ -38,7 +38,7 @@
       "status": "candidate",
       "message": "newest checksum-matching candidate",
       "selected": {
-        "backup": "/tmp/restoreset-drill-_kvojud1/backup-unavailable",
+        "backup": "/tmp/restoreset-drill-ugvh27s0/backup-unavailable",
         "captured_at": "2026-12-11T00:00:00+00:00",
         "path": "originals/2015-08-01 FIPS-202.pdf",
         "md5": "e57f5a099c45824f824f623262118b55",
@@ -47,7 +47,7 @@
       },
       "equally_new_candidates": [
         {
-          "backup": "/tmp/restoreset-drill-_kvojud1/backup-unavailable",
+          "backup": "/tmp/restoreset-drill-ugvh27s0/backup-unavailable",
           "captured_at": "2026-12-11T00:00:00+00:00",
           "path": "originals/2015-08-01 FIPS-202.pdf",
           "md5": "e57f5a099c45824f824f623262118b55",
@@ -60,7 +60,7 @@
   ],
   "indexes": [
     {
-      "backup": "/tmp/restoreset-drill-_kvojud1/backup-newer-corrupt",
+      "backup": "/tmp/restoreset-drill-ugvh27s0/backup-newer-corrupt",
       "captured_at": "2026-12-12T00:00:00+00:00",
       "originals": "originals",
       "files": {
@@ -92,7 +92,7 @@
       }
     },
     {
-      "backup": "/tmp/restoreset-drill-_kvojud1/backup-unavailable",
+      "backup": "/tmp/restoreset-drill-ugvh27s0/backup-unavailable",
       "captured_at": "2026-12-11T00:00:00+00:00",
       "originals": "originals",
       "files": {
