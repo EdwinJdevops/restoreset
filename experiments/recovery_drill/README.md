@@ -1,4 +1,4 @@
-# From a copy plan to a restarted application
+# From a copy plan to a fresh application
 
 The [recorded drill](runs/2026-12-13/results.json) repairs three synthetic originals in private staging, changing the result from 9/12 to 12/12 matching references. Its second workload ingests six published NIST PDFs through unmodified Paperless v3.6.0: 301 pages and 9,077,273 original bytes. Three originals are then deleted, flipped or truncated. RestoreSet selects three matching copies from an older backup while rejecting a newer corrupt backup, and the experiment copies those candidates into a new staged export.
 
@@ -32,7 +32,7 @@ The [CI job](../../.github/workflows/ci.yml) installs Python 3.12, the pinned v3
 .venv/bin/python experiments/recovery_drill/check.py --directory recovery-results
 ```
 
-The runner installs the supplied wheel outside the checkout. Paperless ingestion uses its actual synchronous `consume_file.run` task with OCR disabled, no archive generation, and in-memory task/channel transports. The restarted HTTP process listens only on `127.0.0.1`; its random token is sent on stdin and omitted from captures. RestoreSet prints a read-only plan; the experiment explicitly performs the staged copies. No worker fleet, public network deployment or failover is tested.
+The runner installs the supplied wheel outside the checkout. Paperless ingestion uses its actual synchronous `consume_file.run` task with OCR disabled, no archive generation, and in-memory task/channel transports. The fresh HTTP process listens only on `127.0.0.1`; its random token is sent on stdin and omitted from captures. RestoreSet prints a read-only plan; the experiment explicitly performs the staged copies. No worker fleet, public network deployment or failover is tested.
 
 ## Corpus and interpretation
 
