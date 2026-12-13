@@ -1,0 +1,98 @@
+{
+  "format": "restoreset-inspection-v1",
+  "root": "paperless",
+  "status": "contradicted",
+  "scope": "Scope: 6 checks, stored SHA-256 vs actual file, read-only.",
+  "checks": [
+    {
+      "id": "database",
+      "expected": "",
+      "observed": "",
+      "known": true,
+      "source": "manifest.json: serialized documents.document records",
+      "witness": [
+        "paperless",
+        "database"
+      ],
+      "status": "compatible"
+    },
+    {
+      "id": "document:1",
+      "expected": "0455b406d89648d20cbde375561e19c245b9815e894164c2670772e3d54deb82",
+      "observed": "0455b406d89648d20cbde375561e19c245b9815e894164c2670772e3d54deb82",
+      "known": true,
+      "source": "manifest.json:documents.document:pk=1 -> originals/2015-08-01 FIPS-180-4.pdf; SHA256 from export fields.checksum",
+      "witness": [
+        "paperless",
+        "database",
+        "document:1"
+      ],
+      "status": "compatible"
+    },
+    {
+      "id": "document:2",
+      "expected": "62c86eb567f13edb8f71826e985da870b04ef6381634f303cdb16e84d47becd1",
+      "observed": "724f424152cd4dfff0f48977ecedc31f4fd5fde926f561759669f08c33eef566",
+      "known": true,
+      "source": "manifest.json:documents.document:pk=2 -> originals/2001-11-26 FIPS-197-upd1.pdf; SHA256 from export fields.checksum",
+      "witness": [
+        "paperless",
+        "database",
+        "document:2"
+      ],
+      "status": "contradicted"
+    },
+    {
+      "id": "document:3",
+      "expected": "1592607831ff0908cc590632ce371c6c95e94025bb1a0c8ae90a4d0ec1ed025e",
+      "observed": "2925250bb4f90da00eedbf4a0d36084ebf963afd51c1c76f79df82abf3ef381d",
+      "known": true,
+      "source": "manifest.json:documents.document:pk=3 -> originals/2015-08-01 FIPS-202.pdf; SHA256 from export fields.checksum",
+      "witness": [
+        "paperless",
+        "database",
+        "document:3"
+      ],
+      "status": "contradicted"
+    },
+    {
+      "id": "document:4",
+      "expected": "fe1f12f32a7e44ec9fdebbf400cda843a40b506dee676725234dc6f7923b6cac",
+      "observed": "fe1f12f32a7e44ec9fdebbf400cda843a40b506dee676725234dc6f7923b6cac",
+      "known": true,
+      "source": "manifest.json:documents.document:pk=4 -> originals/2024-08-13 FIPS-203.pdf; SHA256 from export fields.checksum",
+      "witness": [
+        "paperless",
+        "database",
+        "document:4"
+      ],
+      "status": "compatible"
+    },
+    {
+      "id": "document:5",
+      "expected": "57239b9f84c03227eda3ca0991204dc7764c79af9ce2e6824eda774918d46b6b",
+      "observed": "57239b9f84c03227eda3ca0991204dc7764c79af9ce2e6824eda774918d46b6b",
+      "known": true,
+      "source": "manifest.json:documents.document:pk=5 -> originals/2024-08-13 FIPS-204.pdf; SHA256 from export fields.checksum",
+      "witness": [
+        "paperless",
+        "database",
+        "document:5"
+      ],
+      "status": "compatible"
+    },
+    {
+      "id": "document:6",
+      "expected": "8ef34228276f3386d23cb0da8c14592b8cfb0db3358016bba64df7a004f8d13d",
+      "observed": "8ef34228276f3386d23cb0da8c14592b8cfb0db3358016bba64df7a004f8d13d",
+      "known": true,
+      "source": "manifest.json:documents.document:pk=6 -> originals/2024-08-13 FIPS-205.pdf; SHA256 from export fields.checksum",
+      "witness": [
+        "paperless",
+        "database",
+        "document:6"
+      ],
+      "status": "compatible"
+    }
+  ]
+}

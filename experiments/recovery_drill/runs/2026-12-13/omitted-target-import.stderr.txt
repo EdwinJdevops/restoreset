@@ -1,0 +1,2 @@
+/workspace/scratch/1e6ae47c5616/restoreset/.tools/paperless-v3/.venv/lib/python3.12/site-packages/django/core/handlers/base.py:61: UserWarning: No directory at: /workspace/scratch/1e6ae47c5616/restoreset/.tools/paperless-v3/static/
+  mw_instance = middleware(adapted_handler)

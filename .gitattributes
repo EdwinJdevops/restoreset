@@ -1,0 +1,2 @@
+# Preserve whitespace in captured upstream command output.
+experiments/recovery_drill/runs/**/*.txt -whitespace

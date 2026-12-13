@@ -1,0 +1,152 @@
+{
+  "format": "restoreset-locate-v1",
+  "read_only": true,
+  "repair_authorized": false,
+  "plan": [
+    {
+      "document": "document:1",
+      "status": "candidate",
+      "message": "newest checksum-matching candidate",
+      "selected": {
+        "backup": "/tmp/restoreset-drill-_kvojud1/backup-good",
+        "captured_at": "2026-12-11T00:00:00+00:00",
+        "path": "originals/2015-08-01 FIPS-180-4.pdf",
+        "md5": "e2726c121bdb725e83cab7c0166438c0",
+        "sha256": "0455b406d89648d20cbde375561e19c245b9815e894164c2670772e3d54deb82",
+        "size_bytes": 833315
+      },
+      "equally_new_candidates": [
+        {
+          "backup": "/tmp/restoreset-drill-_kvojud1/backup-good",
+          "captured_at": "2026-12-11T00:00:00+00:00",
+          "path": "originals/2015-08-01 FIPS-180-4.pdf",
+          "md5": "e2726c121bdb725e83cab7c0166438c0",
+          "sha256": "0455b406d89648d20cbde375561e19c245b9815e894164c2670772e3d54deb82",
+          "size_bytes": 833315
+        }
+      ],
+      "comparison_basis": "supplied SHA-256 matched to observed backup SHA-256"
+    },
+    {
+      "document": "document:2",
+      "status": "candidate",
+      "message": "newest checksum-matching candidate",
+      "selected": {
+        "backup": "/tmp/restoreset-drill-_kvojud1/backup-good",
+        "captured_at": "2026-12-11T00:00:00+00:00",
+        "path": "originals/2001-11-26 FIPS-197-upd1.pdf",
+        "md5": "7e904cd51a047ee26cec34c05bdca6d5",
+        "sha256": "62c86eb567f13edb8f71826e985da870b04ef6381634f303cdb16e84d47becd1",
+        "size_bytes": 1184436
+      },
+      "equally_new_candidates": [
+        {
+          "backup": "/tmp/restoreset-drill-_kvojud1/backup-good",
+          "captured_at": "2026-12-11T00:00:00+00:00",
+          "path": "originals/2001-11-26 FIPS-197-upd1.pdf",
+          "md5": "7e904cd51a047ee26cec34c05bdca6d5",
+          "sha256": "62c86eb567f13edb8f71826e985da870b04ef6381634f303cdb16e84d47becd1",
+          "size_bytes": 1184436
+        }
+      ],
+      "comparison_basis": "supplied SHA-256 matched to observed backup SHA-256"
+    },
+    {
+      "document": "document:3",
+      "status": "candidate",
+      "message": "newest checksum-matching candidate",
+      "selected": {
+        "backup": "/tmp/restoreset-drill-_kvojud1/backup-good",
+        "captured_at": "2026-12-11T00:00:00+00:00",
+        "path": "originals/2015-08-01 FIPS-202.pdf",
+        "md5": "e57f5a099c45824f824f623262118b55",
+        "sha256": "1592607831ff0908cc590632ce371c6c95e94025bb1a0c8ae90a4d0ec1ed025e",
+        "size_bytes": 1459683
+      },
+      "equally_new_candidates": [
+        {
+          "backup": "/tmp/restoreset-drill-_kvojud1/backup-good",
+          "captured_at": "2026-12-11T00:00:00+00:00",
+          "path": "originals/2015-08-01 FIPS-202.pdf",
+          "md5": "e57f5a099c45824f824f623262118b55",
+          "sha256": "1592607831ff0908cc590632ce371c6c95e94025bb1a0c8ae90a4d0ec1ed025e",
+          "size_bytes": 1459683
+        }
+      ],
+      "comparison_basis": "supplied SHA-256 matched to observed backup SHA-256"
+    }
+  ],
+  "indexes": [
+    {
+      "backup": "/tmp/restoreset-drill-_kvojud1/backup-newer-corrupt",
+      "captured_at": "2026-12-12T00:00:00+00:00",
+      "originals": "originals",
+      "files": {
+        "2001-11-26 FIPS-197-upd1.pdf": {
+          "md5": "5c97e98508c4ed738711a725379d139b",
+          "sha256": "724f424152cd4dfff0f48977ecedc31f4fd5fde926f561759669f08c33eef566",
+          "size_bytes": 1184436
+        },
+        "2015-08-01 FIPS-202.pdf": {
+          "md5": "639ba63c52ae6a2903b809f6be38963e",
+          "sha256": "2925250bb4f90da00eedbf4a0d36084ebf963afd51c1c76f79df82abf3ef381d",
+          "size_bytes": 729841
+        },
+        "2024-08-13 FIPS-203.pdf": {
+          "md5": "c530bf4e6337e1a09b7e2a450c556c36",
+          "sha256": "fe1f12f32a7e44ec9fdebbf400cda843a40b506dee676725234dc6f7923b6cac",
+          "size_bytes": 1252341
+        },
+        "2024-08-13 FIPS-204.pdf": {
+          "md5": "4c53612c494078b541538c2c92a95348",
+          "sha256": "57239b9f84c03227eda3ca0991204dc7764c79af9ce2e6824eda774918d46b6b",
+          "size_bytes": 3291746
+        },
+        "2024-08-13 FIPS-205.pdf": {
+          "md5": "a8eac8530416654230dc47c86f0c5e16",
+          "sha256": "8ef34228276f3386d23cb0da8c14592b8cfb0db3358016bba64df7a004f8d13d",
+          "size_bytes": 1055752
+        }
+      }
+    },
+    {
+      "backup": "/tmp/restoreset-drill-_kvojud1/backup-good",
+      "captured_at": "2026-12-11T00:00:00+00:00",
+      "originals": "originals",
+      "files": {
+        "2001-11-26 FIPS-197-upd1.pdf": {
+          "md5": "7e904cd51a047ee26cec34c05bdca6d5",
+          "sha256": "62c86eb567f13edb8f71826e985da870b04ef6381634f303cdb16e84d47becd1",
+          "size_bytes": 1184436
+        },
+        "2015-08-01 FIPS-180-4.pdf": {
+          "md5": "e2726c121bdb725e83cab7c0166438c0",
+          "sha256": "0455b406d89648d20cbde375561e19c245b9815e894164c2670772e3d54deb82",
+          "size_bytes": 833315
+        },
+        "2015-08-01 FIPS-202.pdf": {
+          "md5": "e57f5a099c45824f824f623262118b55",
+          "sha256": "1592607831ff0908cc590632ce371c6c95e94025bb1a0c8ae90a4d0ec1ed025e",
+          "size_bytes": 1459683
+        },
+        "2024-08-13 FIPS-203.pdf": {
+          "md5": "c530bf4e6337e1a09b7e2a450c556c36",
+          "sha256": "fe1f12f32a7e44ec9fdebbf400cda843a40b506dee676725234dc6f7923b6cac",
+          "size_bytes": 1252341
+        },
+        "2024-08-13 FIPS-204.pdf": {
+          "md5": "4c53612c494078b541538c2c92a95348",
+          "sha256": "57239b9f84c03227eda3ca0991204dc7764c79af9ce2e6824eda774918d46b6b",
+          "size_bytes": 3291746
+        },
+        "2024-08-13 FIPS-205.pdf": {
+          "md5": "a8eac8530416654230dc47c86f0c5e16",
+          "sha256": "8ef34228276f3386d23cb0da8c14592b8cfb0db3358016bba64df7a004f8d13d",
+          "size_bytes": 1055752
+        }
+      }
+    }
+  ],
+  "input_bytes": 16591389,
+  "limits": "captured_at is supplied metadata; digest matches do not authenticate identity; no copy is performed; not_found is limited to the supplied backups"
+}

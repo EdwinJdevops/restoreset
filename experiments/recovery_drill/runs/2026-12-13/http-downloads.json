@@ -1,0 +1,38 @@
+[
+  {
+    "document": 1,
+    "status": 200,
+    "bytes": 833315,
+    "sha256": "0455b406d89648d20cbde375561e19c245b9815e894164c2670772e3d54deb82"
+  },
+  {
+    "document": 2,
+    "status": 200,
+    "bytes": 1184436,
+    "sha256": "62c86eb567f13edb8f71826e985da870b04ef6381634f303cdb16e84d47becd1"
+  },
+  {
+    "document": 3,
+    "status": 200,
+    "bytes": 1459683,
+    "sha256": "1592607831ff0908cc590632ce371c6c95e94025bb1a0c8ae90a4d0ec1ed025e"
+  },
+  {
+    "document": 4,
+    "status": 200,
+    "bytes": 1252341,
+    "sha256": "fe1f12f32a7e44ec9fdebbf400cda843a40b506dee676725234dc6f7923b6cac"
+  },
+  {
+    "document": 5,
+    "status": 200,
+    "bytes": 3291746,
+    "sha256": "57239b9f84c03227eda3ca0991204dc7764c79af9ce2e6824eda774918d46b6b"
+  },
+  {
+    "document": 6,
+    "status": 200,
+    "bytes": 1055752,
+    "sha256": "8ef34228276f3386d23cb0da8c14592b8cfb0db3358016bba64df7a004f8d13d"
+  }
+]

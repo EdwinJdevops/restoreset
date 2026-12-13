@@ -1,0 +1,136 @@
+{
+  "paperless_version": "3.6.0",
+  "action": "export",
+  "database_backend": "sqlite",
+  "request_transport": "Django authenticated test client",
+  "consumption_mode": null,
+  "background_configuration": "in-memory Celery and channel transports",
+  "documents": [
+    {
+      "id": 1,
+      "title": "FIPS-180-4",
+      "filename": "FIPS-180-4.pdf",
+      "expected_sha256": "0455b406d89648d20cbde375561e19c245b9815e894164c2670772e3d54deb82",
+      "page_count": 36,
+      "content_characters": 49010,
+      "content_sha256": "3b098f6cfe821d51dcd749b36f6546c0a73d52dd8f753590c7b075b67dd3db2c",
+      "responses": {
+        "download": {
+          "status": 200,
+          "bytes": 833315,
+          "sha256": "0455b406d89648d20cbde375561e19c245b9815e894164c2670772e3d54deb82"
+        },
+        "thumb": {
+          "status": 200,
+          "bytes": 16774,
+          "sha256": "bfd516493d79c1a10f670e05364d6b6d4fa0b487ca602ee2f7e1e917df2c98bb"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "title": "FIPS-197-upd1",
+      "filename": "FIPS-197-upd1.pdf",
+      "expected_sha256": "62c86eb567f13edb8f71826e985da870b04ef6381634f303cdb16e84d47becd1",
+      "page_count": 46,
+      "content_characters": 69294,
+      "content_sha256": "a9e5c2ee113c1af439fd9c90c1902ed06ca4fb2b4ddd86d65be91811780268d9",
+      "responses": {
+        "download": {
+          "status": 200,
+          "bytes": 1184436,
+          "sha256": "62c86eb567f13edb8f71826e985da870b04ef6381634f303cdb16e84d47becd1"
+        },
+        "thumb": {
+          "status": 200,
+          "bytes": 20772,
+          "sha256": "89e3722d5d6bf56019553443b5e752be5e5e54993a0ab47d82e3fd2014c30f16"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "title": "FIPS-202",
+      "filename": "FIPS-202.pdf",
+      "expected_sha256": "1592607831ff0908cc590632ce371c6c95e94025bb1a0c8ae90a4d0ec1ed025e",
+      "page_count": 37,
+      "content_characters": 67902,
+      "content_sha256": "b3fb13463fb9bbdfd08494c7ddaca6f3d76add34fbecd35b59b3523f16706ab9",
+      "responses": {
+        "download": {
+          "status": 200,
+          "bytes": 1459683,
+          "sha256": "1592607831ff0908cc590632ce371c6c95e94025bb1a0c8ae90a4d0ec1ed025e"
+        },
+        "thumb": {
+          "status": 200,
+          "bytes": 19118,
+          "sha256": "d6d6250830218405fb15dc03758faf45e4285c9d9de2a226276788edb3031faa"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "title": "FIPS-203",
+      "filename": "FIPS-203.pdf",
+      "expected_sha256": "fe1f12f32a7e44ec9fdebbf400cda843a40b506dee676725234dc6f7923b6cac",
+      "page_count": 56,
+      "content_characters": 118389,
+      "content_sha256": "258d45670a0ac982ee28906368c1da3032a1b7dff7a8b286ac44a40d6ca6bd2b",
+      "responses": {
+        "download": {
+          "status": 200,
+          "bytes": 1252341,
+          "sha256": "fe1f12f32a7e44ec9fdebbf400cda843a40b506dee676725234dc6f7923b6cac"
+        },
+        "thumb": {
+          "status": 200,
+          "bytes": 21836,
+          "sha256": "d82e30ca87d99bf965d53431796d799dbe6706c33adadb368ec6d2aa258e15ae"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "title": "FIPS-204",
+      "filename": "FIPS-204.pdf",
+      "expected_sha256": "57239b9f84c03227eda3ca0991204dc7764c79af9ce2e6824eda774918d46b6b",
+      "page_count": 65,
+      "content_characters": 138479,
+      "content_sha256": "db881f67a9696e632dc494a5c106a94f407a32452c526c4d4e41dc0c2aedc7e5",
+      "responses": {
+        "download": {
+          "status": 200,
+          "bytes": 3291746,
+          "sha256": "57239b9f84c03227eda3ca0991204dc7764c79af9ce2e6824eda774918d46b6b"
+        },
+        "thumb": {
+          "status": 200,
+          "bytes": 21866,
+          "sha256": "aeb1c96a7f06ff308f3d54e5b0a8a9f53ac9bf0c1a8437785b1eb2ebe1dbdb05"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "title": "FIPS-205",
+      "filename": "FIPS-205.pdf",
+      "expected_sha256": "8ef34228276f3386d23cb0da8c14592b8cfb0db3358016bba64df7a004f8d13d",
+      "page_count": 61,
+      "content_characters": 125971,
+      "content_sha256": "95cd9f7661bf4b1498117594eb7274bcb01be536b28543162513f82d665468e6",
+      "responses": {
+        "download": {
+          "status": 200,
+          "bytes": 1055752,
+          "sha256": "8ef34228276f3386d23cb0da8c14592b8cfb0db3358016bba64df7a004f8d13d"
+        },
+        "thumb": {
+          "status": 200,
+          "bytes": 20692,
+          "sha256": "13879da4bd23d5e44259d2efb13302eb24229f0e29ca1e78e4d56b49774769ea"
+        }
+      }
+    }
+  ]
+}

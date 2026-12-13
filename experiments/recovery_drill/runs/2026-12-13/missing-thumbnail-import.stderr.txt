@@ -1,0 +1,31 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/1e6ae47c5616/restoreset/experiments/recovery_drill/application.py", line 97, in <module>
+    main(parser.parse_args())
+  File "/workspace/scratch/1e6ae47c5616/restoreset/experiments/recovery_drill/application.py", line 64, in main
+    call_command('document_importer', str(args.export), no_progress_bar=True)
+  File "/workspace/scratch/1e6ae47c5616/restoreset/.tools/paperless-v3/.venv/lib/python3.12/site-packages/django/core/management/__init__.py", line 194, in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/1e6ae47c5616/restoreset/.tools/paperless-v3/src/documents/management/commands/base.py", line 240, in execute
+    return super().execute(*args, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/1e6ae47c5616/restoreset/.tools/paperless-v3/.venv/lib/python3.12/site-packages/django_rich/management/__init__.py", line 34, in execute
+    return super().execute(*args, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/1e6ae47c5616/restoreset/.tools/paperless-v3/.venv/lib/python3.12/site-packages/django/core/management/base.py", line 464, in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/1e6ae47c5616/restoreset/.tools/paperless-v3/src/documents/management/commands/document_importer.py", line 499, in handle
+    self._run_import()
+  File "/workspace/scratch/1e6ae47c5616/restoreset/.tools/paperless-v3/src/documents/management/commands/document_importer.py", line 547, in _run_import
+    self._import_files_from_manifest()
+  File "/workspace/scratch/1e6ae47c5616/restoreset/.tools/paperless-v3/src/documents/management/commands/document_importer.py", line 674, in _import_files_from_manifest
+    copy_file_with_basic_stats(
+  File "/workspace/scratch/1e6ae47c5616/restoreset/.tools/paperless-v3/src/documents/utils.py", line 114, in copy_file_with_basic_stats
+    shutil.copy(source, dest)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py", line 435, in copy
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/shutil.py", line 260, in copyfile
+    with open(src, 'rb') as fsrc:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/restoreset-drill-_kvojud1/missing-thumbnail-export/thumbnails/2015-08-01 FIPS-180-4-thumbnail.webp'

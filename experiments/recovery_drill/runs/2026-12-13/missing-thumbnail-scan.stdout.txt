@@ -1,0 +1,41 @@
+RestoreSet | offline recovery evidence
+Scope: 6 checks, stored SHA-256 vs actual file, read-only.
+Result: CHECKS PASS
+6 documents | 6 match | 0 fail
+
+CHECKS PASS  document:1
+  required: 0455b406d89648d20cbde375561e19c245b9815e894164c2670772e3d54deb82
+  observed: 0455b406d89648d20cbde375561e19c245b9815e894164c2670772e3d54deb82
+  source:   manifest.json:documents.document:pk=1 -> originals/2015-08-01 FIPS-180-4.pdf; SHA256 from export fields.checksum
+  witness:  paperless / database / document:1
+
+CHECKS PASS  document:2
+  required: 62c86eb567f13edb8f71826e985da870b04ef6381634f303cdb16e84d47becd1
+  observed: 62c86eb567f13edb8f71826e985da870b04ef6381634f303cdb16e84d47becd1
+  source:   manifest.json:documents.document:pk=2 -> originals/2001-11-26 FIPS-197-upd1.pdf; SHA256 from export fields.checksum
+  witness:  paperless / database / document:2
+
+CHECKS PASS  document:3
+  required: 1592607831ff0908cc590632ce371c6c95e94025bb1a0c8ae90a4d0ec1ed025e
+  observed: 1592607831ff0908cc590632ce371c6c95e94025bb1a0c8ae90a4d0ec1ed025e
+  source:   manifest.json:documents.document:pk=3 -> originals/2015-08-01 FIPS-202.pdf; SHA256 from export fields.checksum
+  witness:  paperless / database / document:3
+
+CHECKS PASS  document:4
+  required: fe1f12f32a7e44ec9fdebbf400cda843a40b506dee676725234dc6f7923b6cac
+  observed: fe1f12f32a7e44ec9fdebbf400cda843a40b506dee676725234dc6f7923b6cac
+  source:   manifest.json:documents.document:pk=4 -> originals/2024-08-13 FIPS-203.pdf; SHA256 from export fields.checksum
+  witness:  paperless / database / document:4
+
+CHECKS PASS  document:5
+  required: 57239b9f84c03227eda3ca0991204dc7764c79af9ce2e6824eda774918d46b6b
+  observed: 57239b9f84c03227eda3ca0991204dc7764c79af9ce2e6824eda774918d46b6b
+  source:   manifest.json:documents.document:pk=5 -> originals/2024-08-13 FIPS-204.pdf; SHA256 from export fields.checksum
+  witness:  paperless / database / document:5
+
+CHECKS PASS  document:6
+  required: 8ef34228276f3386d23cb0da8c14592b8cfb0db3358016bba64df7a004f8d13d
+  observed: 8ef34228276f3386d23cb0da8c14592b8cfb0db3358016bba64df7a004f8d13d
+  source:   manifest.json:documents.document:pk=6 -> originals/2024-08-13 FIPS-205.pdf; SHA256 from export fields.checksum
+  witness:  paperless / database / document:6
+Evidence written: /tmp/restoreset-drill-_kvojud1/thumbnail-evidence
