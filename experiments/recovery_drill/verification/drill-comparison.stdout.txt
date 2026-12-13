@@ -1,0 +1,2 @@
+Synthetic: 9/12 before; 12/12 after 3 staged copies; source inputs unchanged.
+Public corpus: 6 originals restored; 301 pages; 4 negative controls passed.

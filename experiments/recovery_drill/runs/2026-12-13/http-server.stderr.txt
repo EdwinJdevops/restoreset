@@ -1,0 +1,8 @@
+/workspace/scratch/1e6ae47c5616/restoreset/.tools/paperless-v3/.venv/lib/python3.12/site-packages/django/core/handlers/base.py:61: UserWarning: No directory at: /workspace/scratch/1e6ae47c5616/restoreset/.tools/paperless-v3/static/
+  mw_instance = middleware(adapted_handler)
+127.0.0.1 - - [13/Dec/2026 18:13:54] "GET /api/documents/1/download/ HTTP/1.1" 200 833315
+127.0.0.1 - - [13/Dec/2026 18:13:54] "GET /api/documents/2/download/ HTTP/1.1" 200 1184436
+127.0.0.1 - - [13/Dec/2026 18:13:54] "GET /api/documents/3/download/ HTTP/1.1" 200 1459683
+127.0.0.1 - - [13/Dec/2026 18:13:54] "GET /api/documents/4/download/ HTTP/1.1" 200 1252341
+127.0.0.1 - - [13/Dec/2026 18:13:54] "GET /api/documents/5/download/ HTTP/1.1" 200 3291746
+127.0.0.1 - - [13/Dec/2026 18:13:54] "GET /api/documents/6/download/ HTTP/1.1" 200 1055752

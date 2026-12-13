@@ -1,0 +1,546 @@
+{
+  "format": "restoreset-recovery-drill-v1",
+  "upstream_commit": "a678ab4ad0b1806044dbde9bab0c51f6ac9f8ad0",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "wheel_sha256": "0c3ea5166fcf7b842a8cb9eb4dd858be8d2a135a89630a8d8f6ca41c9376441b",
+  "corpus_manifest_sha256": "9941df58c36d49334fddc4bd88537f90cf234da98db646ae22efcab8c95b0ee3",
+  "records": [
+    {
+      "label": "clean-venv",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/python",
+        "-m",
+        "venv",
+        "/tmp/restoreset-drill-ugvh27s0/installed"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds_machine": 2.185244451000017,
+      "stdout": "clean-venv.stdout.txt",
+      "stderr": "clean-venv.stderr.txt"
+    },
+    {
+      "label": "install-wheel",
+      "argv": [
+        "/tmp/restoreset-drill-ugvh27s0/installed/bin/python",
+        "-m",
+        "pip",
+        "install",
+        "/workspace/scratch/1e6ae47c5616/restoreset/.tools/drill-wheel/restoreset_evidence-0.1.1-py3-none-any.whl"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds_machine": 5.585232014999974,
+      "stdout": "install-wheel.stdout.txt",
+      "stderr": "install-wheel.stderr.txt"
+    },
+    {
+      "label": "installed-module",
+      "argv": [
+        "/tmp/restoreset-drill-ugvh27s0/installed/bin/python",
+        "-c",
+        "import json,importlib.util,restoreset_cli;print(json.dumps({\"module\":restoreset_cli.__file__,\"version\":restoreset_cli.__version__,\"django_present\":importlib.util.find_spec(\"django\") is not None}))"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds_machine": 0.02760967899996558,
+      "stdout": "installed-module.stdout.txt",
+      "stderr": "installed-module.stderr.txt"
+    },
+    {
+      "label": "demo",
+      "argv": [
+        "/tmp/restoreset-drill-ugvh27s0/installed/bin/restoreset",
+        "demo",
+        "--output",
+        "/tmp/restoreset-drill-ugvh27s0/demo"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds_machine": 0.08121278700002676,
+      "stdout": "demo.stdout.txt",
+      "stderr": "demo.stderr.txt"
+    },
+    {
+      "label": "demo-inspect",
+      "argv": [
+        "/tmp/restoreset-drill-ugvh27s0/installed/bin/restoreset",
+        "inspect",
+        "/tmp/restoreset-drill-ugvh27s0/demo/evidence.rl",
+        "--format",
+        "json"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "elapsed_seconds_machine": 0.10045566600001621,
+      "stdout": "demo-inspect.stdout.txt",
+      "stderr": "demo-inspect.stderr.txt"
+    },
+    {
+      "label": "demo-locate",
+      "argv": [
+        "/tmp/restoreset-drill-ugvh27s0/installed/bin/restoreset",
+        "locate",
+        "--evidence",
+        "/tmp/restoreset-drill-ugvh27s0/demo",
+        "--backups",
+        "/tmp/restoreset-drill-ugvh27s0/demo/backups/2026-12-11",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds_machine": 0.08482113899992783,
+      "stdout": "demo-locate.stdout.txt",
+      "stderr": "demo-locate.stderr.txt"
+    },
+    {
+      "label": "demo-repaired-scan",
+      "argv": [
+        "/tmp/restoreset-drill-ugvh27s0/installed/bin/restoreset",
+        "scan-paperless",
+        "--database",
+        "/tmp/restoreset-drill-ugvh27s0/demo/database.sqlite3",
+        "--originals",
+        "/tmp/restoreset-drill-ugvh27s0/demo-staged",
+        "--output",
+        "/tmp/restoreset-drill-ugvh27s0/demo-repaired-evidence"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds_machine": 0.09476905799999713,
+      "stdout": "demo-repaired-scan.stdout.txt",
+      "stderr": "demo-repaired-scan.stderr.txt"
+    },
+    {
+      "label": "demo-repaired-inspect",
+      "argv": [
+        "/tmp/restoreset-drill-ugvh27s0/installed/bin/restoreset",
+        "inspect",
+        "/tmp/restoreset-drill-ugvh27s0/demo-repaired-evidence/evidence.rl",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds_machine": 0.10869651000007252,
+      "stdout": "demo-repaired-inspect.stdout.txt",
+      "stderr": "demo-repaired-inspect.stderr.txt"
+    },
+    {
+      "label": "corpus-ingest",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.tools/paperless-v3/.venv/bin/python",
+        "/workspace/scratch/1e6ae47c5616/restoreset/experiments/recovery_drill/application.py",
+        "ingest",
+        "--result",
+        "/workspace/scratch/1e6ae47c5616/restoreset/experiments/recovery_drill/runs/2026-12-13/corpus-ingest.json",
+        "--corpus",
+        "/workspace/scratch/1e6ae47c5616/restoreset/.tools/nist-corpus",
+        "--corpus-manifest",
+        "/workspace/scratch/1e6ae47c5616/restoreset/experiments/recovery_drill/corpus.json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds_machine": 12.018906793999918,
+      "stdout": "corpus-ingest.stdout.txt",
+      "stderr": "corpus-ingest.stderr.txt"
+    },
+    {
+      "label": "corpus-export",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.tools/paperless-v3/.venv/bin/python",
+        "/workspace/scratch/1e6ae47c5616/restoreset/experiments/recovery_drill/application.py",
+        "export",
+        "--result",
+        "/workspace/scratch/1e6ae47c5616/restoreset/experiments/recovery_drill/runs/2026-12-13/corpus-export.json",
+        "--export",
+        "/tmp/restoreset-drill-ugvh27s0/backup-good"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds_machine": 1.4021579839999276,
+      "stdout": "corpus-export.stdout.txt",
+      "stderr": "corpus-export.stderr.txt"
+    },
+    {
+      "label": "paperless-sanity-cli",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.tools/paperless-v3/.venv/bin/python",
+        "/workspace/scratch/1e6ae47c5616/restoreset/.tools/paperless-v3/src/manage.py",
+        "document_sanity_checker",
+        "--no-progress-bar"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds_machine": 1.4883773690000908,
+      "stdout": "paperless-sanity-cli.stdout.txt",
+      "stderr": "paperless-sanity-cli.stderr.txt"
+    },
+    {
+      "label": "paperless-sanity",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.tools/paperless-v3/.venv/bin/python",
+        "/workspace/scratch/1e6ae47c5616/restoreset/experiments/recovery_drill/application.py",
+        "sanity",
+        "--result",
+        "/workspace/scratch/1e6ae47c5616/restoreset/experiments/recovery_drill/runs/2026-12-13/paperless-sanity.json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds_machine": 1.56726404799997,
+      "stdout": "paperless-sanity.stdout.txt",
+      "stderr": "paperless-sanity.stderr.txt"
+    },
+    {
+      "label": "corpus-broken-scan",
+      "argv": [
+        "/tmp/restoreset-drill-ugvh27s0/installed/bin/restoreset",
+        "scan-export",
+        "--export",
+        "/tmp/restoreset-drill-ugvh27s0/damaged-export",
+        "--output",
+        "/tmp/restoreset-drill-ugvh27s0/damaged-evidence"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "elapsed_seconds_machine": 0.11425326299990957,
+      "stdout": "corpus-broken-scan.stdout.txt",
+      "stderr": "corpus-broken-scan.stderr.txt"
+    },
+    {
+      "label": "corpus-broken-inspect",
+      "argv": [
+        "/tmp/restoreset-drill-ugvh27s0/installed/bin/restoreset",
+        "inspect",
+        "/tmp/restoreset-drill-ugvh27s0/damaged-evidence/evidence.rl",
+        "--format",
+        "json"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "elapsed_seconds_machine": 0.1094120100000282,
+      "stdout": "corpus-broken-inspect.stdout.txt",
+      "stderr": "corpus-broken-inspect.stderr.txt"
+    },
+    {
+      "label": "corpus-locate",
+      "argv": [
+        "/tmp/restoreset-drill-ugvh27s0/installed/bin/restoreset",
+        "locate",
+        "--evidence",
+        "/tmp/restoreset-drill-ugvh27s0/damaged-evidence",
+        "--backups",
+        "/tmp/restoreset-drill-ugvh27s0/backup-newer-corrupt",
+        "/tmp/restoreset-drill-ugvh27s0/backup-good",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds_machine": 0.1081915019999542,
+      "stdout": "corpus-locate.stdout.txt",
+      "stderr": "corpus-locate.stderr.txt"
+    },
+    {
+      "label": "partial-scan",
+      "argv": [
+        "/tmp/restoreset-drill-ugvh27s0/installed/bin/restoreset",
+        "scan-export",
+        "--export",
+        "/tmp/restoreset-drill-ugvh27s0/partial-staged",
+        "--output",
+        "/tmp/restoreset-drill-ugvh27s0/partial-evidence"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "elapsed_seconds_machine": 0.11199215400006324,
+      "stdout": "partial-scan.stdout.txt",
+      "stderr": "partial-scan.stderr.txt"
+    },
+    {
+      "label": "partial-inspect",
+      "argv": [
+        "/tmp/restoreset-drill-ugvh27s0/installed/bin/restoreset",
+        "inspect",
+        "/tmp/restoreset-drill-ugvh27s0/partial-evidence/evidence.rl",
+        "--format",
+        "json"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "elapsed_seconds_machine": 0.1006112600000506,
+      "stdout": "partial-inspect.stdout.txt",
+      "stderr": "partial-inspect.stderr.txt"
+    },
+    {
+      "label": "corpus-repaired-scan",
+      "argv": [
+        "/tmp/restoreset-drill-ugvh27s0/installed/bin/restoreset",
+        "scan-export",
+        "--export",
+        "/tmp/restoreset-drill-ugvh27s0/corpus-staged",
+        "--output",
+        "/tmp/restoreset-drill-ugvh27s0/repaired-evidence"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds_machine": 0.11364047500001107,
+      "stdout": "corpus-repaired-scan.stdout.txt",
+      "stderr": "corpus-repaired-scan.stderr.txt"
+    },
+    {
+      "label": "corpus-import",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.tools/paperless-v3/.venv/bin/python",
+        "/workspace/scratch/1e6ae47c5616/restoreset/experiments/recovery_drill/application.py",
+        "import",
+        "--result",
+        "/workspace/scratch/1e6ae47c5616/restoreset/experiments/recovery_drill/runs/2026-12-13/corpus-import.json",
+        "--export",
+        "/tmp/restoreset-drill-ugvh27s0/corpus-staged"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds_machine": 7.99943586400002,
+      "stdout": "corpus-import.stdout.txt",
+      "stderr": "corpus-import.stderr.txt"
+    },
+    {
+      "label": "fresh-http-server",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.tools/paperless-v3/.venv/bin/python",
+        "/workspace/scratch/1e6ae47c5616/restoreset/experiments/recovery_drill/application.py",
+        "serve",
+        "--result",
+        "/tmp/restoreset-drill-ugvh27s0/server-ready.json"
+      ],
+      "exit_code": -15,
+      "expected_exit": "terminated by harness after requests",
+      "stdout": "http-server.stdout.txt",
+      "stderr": "http-server.stderr.txt"
+    },
+    {
+      "label": "missing-copy-locate",
+      "argv": [
+        "/tmp/restoreset-drill-ugvh27s0/installed/bin/restoreset",
+        "locate",
+        "--evidence",
+        "/tmp/restoreset-drill-ugvh27s0/damaged-evidence",
+        "--backups",
+        "/tmp/restoreset-drill-ugvh27s0/backup-newer-corrupt",
+        "/tmp/restoreset-drill-ugvh27s0/backup-unavailable",
+        "--format",
+        "json"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "elapsed_seconds_machine": 0.1306194219999952,
+      "stdout": "missing-copy-locate.stdout.txt",
+      "stderr": "missing-copy-locate.stderr.txt"
+    },
+    {
+      "label": "omitted-target-scan",
+      "argv": [
+        "/tmp/restoreset-drill-ugvh27s0/installed/bin/restoreset",
+        "scan-export",
+        "--export",
+        "/tmp/restoreset-drill-ugvh27s0/omitted-export",
+        "--output",
+        "/tmp/restoreset-drill-ugvh27s0/omitted-evidence"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds_machine": 0.13164675300004092,
+      "stdout": "omitted-target-scan.stdout.txt",
+      "stderr": "omitted-target-scan.stderr.txt"
+    },
+    {
+      "label": "omitted-target-import",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.tools/paperless-v3/.venv/bin/python",
+        "/workspace/scratch/1e6ae47c5616/restoreset/experiments/recovery_drill/application.py",
+        "import",
+        "--result",
+        "/workspace/scratch/1e6ae47c5616/restoreset/experiments/recovery_drill/runs/2026-12-13/omitted-target-import.json",
+        "--export",
+        "/tmp/restoreset-drill-ugvh27s0/omitted-export"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds_machine": 8.362184759000002,
+      "stdout": "omitted-target-import.stdout.txt",
+      "stderr": "omitted-target-import.stderr.txt"
+    },
+    {
+      "label": "missing-thumbnail-scan",
+      "argv": [
+        "/tmp/restoreset-drill-ugvh27s0/installed/bin/restoreset",
+        "scan-export",
+        "--export",
+        "/tmp/restoreset-drill-ugvh27s0/missing-thumbnail-export",
+        "--output",
+        "/tmp/restoreset-drill-ugvh27s0/thumbnail-evidence"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds_machine": 0.12950905900004273,
+      "stdout": "missing-thumbnail-scan.stdout.txt",
+      "stderr": "missing-thumbnail-scan.stderr.txt"
+    },
+    {
+      "label": "missing-thumbnail-import",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.tools/paperless-v3/.venv/bin/python",
+        "/workspace/scratch/1e6ae47c5616/restoreset/experiments/recovery_drill/application.py",
+        "import",
+        "--result",
+        "/workspace/scratch/1e6ae47c5616/restoreset/experiments/recovery_drill/runs/2026-12-13/missing-thumbnail-import.json",
+        "--export",
+        "/tmp/restoreset-drill-ugvh27s0/missing-thumbnail-export"
+      ],
+      "exit_code": 1,
+      "expected_exit": null,
+      "elapsed_seconds_machine": 8.325151548000008,
+      "stdout": "missing-thumbnail-import.stdout.txt",
+      "stderr": "missing-thumbnail-import.stderr.txt"
+    }
+  ],
+  "controls": {
+    "partial_repair": {
+      "copied": 1,
+      "remaining_conflicts": 2
+    },
+    "unavailable_copy": {
+      "not_found": 1,
+      "staging_unchanged": true,
+      "refusal": "no complete candidate plan; zero copies applied"
+    },
+    "omitted_target": {
+      "reference_scan_exit": 0,
+      "recovered_documents": 5,
+      "required_documents": 6,
+      "target_complete": false
+    },
+    "missing_thumbnail": {
+      "reference_scan_exit": 0,
+      "application_import_exit": 1,
+      "application_thumbnail_requirement_failed": true
+    }
+  },
+  "measurement": "automated machine drill; no independent participant or operator timing measurement",
+  "application_mode": "actual synchronous consumption task, OCR off, no archive generation, SQLite, memory task/channel transport",
+  "execution": "CLI prints a read-only plan; this experiment explicitly copies candidates only into private staging",
+  "synthetic": {
+    "initial_matches": 9,
+    "initial_failures": 3,
+    "copied": [
+      {
+        "document": "document:10",
+        "path": "document-10.txt",
+        "sha256": "8a67e462a094d29522c80fba052a01b7e9674f97829e0f24ffed521cf4a63846"
+      },
+      {
+        "document": "document:11",
+        "path": "document-11.txt",
+        "sha256": "8230c808c204bae17a6e29f1603e3179dbcd1cfe4a8b58c124d31df60338362b"
+      },
+      {
+        "document": "document:12",
+        "path": "document-12.txt",
+        "sha256": "857b5c27a39c40a26c2ab7a9de98e7717fd5598c15c8726a62cba60cc5d2510f"
+      }
+    ],
+    "repaired_checks": 12,
+    "source_inputs_unchanged": true
+  },
+  "comparison": {
+    "paperless_version": "3.6.0",
+    "paperless_error_document_ids": [
+      1,
+      2,
+      3
+    ],
+    "paperless_sanity_cli_exit": 0,
+    "restoreset_failing_document_ids": [
+      "document:1",
+      "document:2",
+      "document:3"
+    ],
+    "restoreset_broken_scan_exit": 1,
+    "detection_advantage": false,
+    "restoreset_copy_plan_records": 3
+  },
+  "http_downloads": [
+    {
+      "document": 1,
+      "status": 200,
+      "bytes": 833315,
+      "sha256": "0455b406d89648d20cbde375561e19c245b9815e894164c2670772e3d54deb82"
+    },
+    {
+      "document": 2,
+      "status": 200,
+      "bytes": 1184436,
+      "sha256": "62c86eb567f13edb8f71826e985da870b04ef6381634f303cdb16e84d47becd1"
+    },
+    {
+      "document": 3,
+      "status": 200,
+      "bytes": 1459683,
+      "sha256": "1592607831ff0908cc590632ce371c6c95e94025bb1a0c8ae90a4d0ec1ed025e"
+    },
+    {
+      "document": 4,
+      "status": 200,
+      "bytes": 1252341,
+      "sha256": "fe1f12f32a7e44ec9fdebbf400cda843a40b506dee676725234dc6f7923b6cac"
+    },
+    {
+      "document": 5,
+      "status": 200,
+      "bytes": 3291746,
+      "sha256": "57239b9f84c03227eda3ca0991204dc7764c79af9ce2e6824eda774918d46b6b"
+    },
+    {
+      "document": 6,
+      "status": 200,
+      "bytes": 1055752,
+      "sha256": "8ef34228276f3386d23cb0da8c14592b8cfb0db3358016bba64df7a004f8d13d"
+    }
+  ],
+  "public_corpus": {
+    "documents": 6,
+    "pages": 301,
+    "original_bytes": 9077273,
+    "injected_mutations": {
+      "document:1": "missing",
+      "document:2": "flipped",
+      "document:3": "truncated"
+    },
+    "copied": [
+      {
+        "document": "document:1",
+        "path": "originals/2015-08-01 FIPS-180-4.pdf",
+        "sha256": "0455b406d89648d20cbde375561e19c245b9815e894164c2670772e3d54deb82"
+      },
+      {
+        "document": "document:2",
+        "path": "originals/2001-11-26 FIPS-197-upd1.pdf",
+        "sha256": "62c86eb567f13edb8f71826e985da870b04ef6381634f303cdb16e84d47becd1"
+      },
+      {
+        "document": "document:3",
+        "path": "originals/2015-08-01 FIPS-202.pdf",
+        "sha256": "1592607831ff0908cc590632ce371c6c95e94025bb1a0c8ae90a4d0ec1ed025e"
+      }
+    ],
+    "restored_originals": 6,
+    "restored_text_digests_equal": true,
+    "frozen_inputs_unchanged": true
+  },
+  "upstream_tracked_diff": "",
+  "driver_sha256": "fbc0f8d7e543d7f08ed5ea6c11244e0069fb15794f0708c2d0c3bd2b5e4217dc",
+  "application_worker_sha256": "104874590028785543e91b6276c5597fa28315feba4c5bdbaf00c90c9084493f"
+}

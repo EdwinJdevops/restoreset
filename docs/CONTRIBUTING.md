@@ -12,3 +12,10 @@ RESTORESET_PYTHON="$PWD/.venv/bin/python" bash scripts/check.sh
 ```
 
 [`native/test_release.py`](../native/test_release.py) checks copy-location input preservation and certificate tampering; [`tests/engine.test.mjs`](../tests/engine.test.mjs) compares native and WebAssembly classifications and witness paths.
+
+[`native/test_recovery_drill.py`](../native/test_recovery_drill.py) checks copy-plan preflight in private staging. The [application recovery drill](../experiments/recovery_drill/README.md) includes six pinned public PDFs, the current Paperless checker, fresh imports, restarted HTTP downloads and four negative controls; its CI artifact contains command output and response digests.
+
+```sh
+.venv/bin/python -m unittest native.test_recovery_drill -v
+.venv/bin/python experiments/recovery_drill/check.py
+```

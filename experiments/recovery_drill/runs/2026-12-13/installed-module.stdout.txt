@@ -1,0 +1,1 @@
+{"module": "/tmp/restoreset-drill-ugvh27s0/installed/lib/python3.12/site-packages/restoreset_cli/__init__.py", "version": "0.1.1", "django_present": false}
