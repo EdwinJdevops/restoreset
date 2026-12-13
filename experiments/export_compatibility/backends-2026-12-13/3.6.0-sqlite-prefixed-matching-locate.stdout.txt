@@ -1,0 +1,37 @@
+{
+  "format": "restoreset-locate-v1",
+  "read_only": true,
+  "repair_authorized": false,
+  "plan": [],
+  "indexes": [
+    {
+      "backup": "/tmp/rs-pg-x62f449b/3.6.0-sqlite-prefixed-backup",
+      "captured_at": "2026-12-13T00:00:00+00:00",
+      "originals": "originals",
+      "files": {
+        "1.txt": {
+          "md5": "19bec77c5e00016f6ab0b15785a41130",
+          "sha256": "7c2228e8753f614f9253d5885cc60bbeca00abe36de4d0a07df0abb64e823447",
+          "size_bytes": 37
+        },
+        "2.txt": {
+          "md5": "d226303209a2d766d6cbbc6f0ba3a32c",
+          "sha256": "58f92f42977120bcdf83545dce7b03e5d0e07a4e77c188d486e17fe54c64cef8",
+          "size_bytes": 37
+        },
+        "3.txt": {
+          "md5": "47b50da25267a8c4c172a65abb801a19",
+          "sha256": "41aedb98b8693261b5dc1f1be856887aae63da5318e563f1481f581a0270d07e",
+          "size_bytes": 37
+        },
+        "4.txt": {
+          "md5": "7834b478bbc27afab158e12bd4d0626d",
+          "sha256": "81fedb3f50aeef939c6ed84d21622513d1d0b845d2576dfb8f6b14bbd930bd69",
+          "size_bytes": 37
+        }
+      }
+    }
+  ],
+  "input_bytes": 148,
+  "limits": "captured_at is supplied metadata; digest matches do not authenticate identity; no copy is performed; not_found is limited to the supplied backups"
+}

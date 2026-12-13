@@ -11,6 +11,9 @@ LABELS = {"compatible": "CHECKS PASS", "contradicted": "CONFLICT", "unknown": "U
 def comparison_scope(report):
     checks=[row for row in report["checks"] if row["expected"]]
     basis="stored MD5 vs actual file" if checks and all(re.fullmatch("[0-9a-f]{32}",c["expected"]) for c in checks) else "stored requirements vs observations"
+    if checks and all(re.fullmatch("[0-9a-f]{64}", c["expected"]) and c['id'].startswith('document:')
+                      and c['source'].endswith('; SHA256 from export fields.checksum') for c in checks):
+        basis="stored SHA-256 vs actual file"
     return f"Scope: {len(checks)} checks, {basis}, read-only."
 
 

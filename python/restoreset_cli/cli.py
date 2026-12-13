@@ -38,7 +38,7 @@ def main(argv: list[str] | None = None) -> int:
     scanner.add_argument("--originals", required=True, type=Path)
     scanner.add_argument("--output", required=True, type=Path, help="new evidence directory")
     scanner.add_argument("--profile", choices=("standard", "large"), default="standard", help="standard: 124 documents; large: 1024 documents (native only)")
-    exporter = commands.add_parser("scan-export", help="read a frozen non-split Paperless 2.20.15 export folder")
+    exporter = commands.add_parser("scan-export", help="read a frozen non-split Paperless 2.20.15 or 3.6.0 export folder")
     exporter.add_argument("--export", required=True, type=Path)
     exporter.add_argument("--output", required=True, type=Path, help="new evidence directory outside the export")
     exporter.add_argument("--profile", choices=("standard", "large"), default="standard")

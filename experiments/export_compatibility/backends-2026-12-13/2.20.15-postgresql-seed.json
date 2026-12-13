@@ -1,0 +1,28 @@
+{
+  "paperless_version": "2.20.15",
+  "backend": "postgresql",
+  "backend_version": "PostgreSQL 16.11 on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+  "checksum_algorithm": "md5",
+  "documents": [
+    {
+      "id": 1,
+      "filename": "backend-1.txt",
+      "checksum": "19bec77c5e00016f6ab0b15785a41130"
+    },
+    {
+      "id": 2,
+      "filename": "backend-2.txt",
+      "checksum": "d226303209a2d766d6cbbc6f0ba3a32c"
+    },
+    {
+      "id": 3,
+      "filename": "backend-3.txt",
+      "checksum": "47b50da25267a8c4c172a65abb801a19"
+    },
+    {
+      "id": 4,
+      "filename": "backend-4.txt",
+      "checksum": "7834b478bbc27afab158e12bd4d0626d"
+    }
+  ]
+}

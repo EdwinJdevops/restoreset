@@ -1,0 +1,2466 @@
+[
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 1,
+    "fields": {
+      "app_label": "account",
+      "model": "emailaddress"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 2,
+    "fields": {
+      "app_label": "account",
+      "model": "emailconfirmation"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 3,
+    "fields": {
+      "app_label": "admin",
+      "model": "logentry"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 4,
+    "fields": {
+      "app_label": "auditlog",
+      "model": "logentry"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 5,
+    "fields": {
+      "app_label": "auth",
+      "model": "permission"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 6,
+    "fields": {
+      "app_label": "auth",
+      "model": "group"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 7,
+    "fields": {
+      "app_label": "auth",
+      "model": "user"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 8,
+    "fields": {
+      "app_label": "authtoken",
+      "model": "token"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 9,
+    "fields": {
+      "app_label": "authtoken",
+      "model": "tokenproxy"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 10,
+    "fields": {
+      "app_label": "contenttypes",
+      "model": "contenttype"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 11,
+    "fields": {
+      "app_label": "django_celery_results",
+      "model": "taskresult"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 12,
+    "fields": {
+      "app_label": "django_celery_results",
+      "model": "chordcounter"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 13,
+    "fields": {
+      "app_label": "django_celery_results",
+      "model": "groupresult"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 14,
+    "fields": {
+      "app_label": "documents",
+      "model": "document"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 15,
+    "fields": {
+      "app_label": "documents",
+      "model": "tag"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 16,
+    "fields": {
+      "app_label": "documents",
+      "model": "log"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 17,
+    "fields": {
+      "app_label": "documents",
+      "model": "correspondent"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 18,
+    "fields": {
+      "app_label": "documents",
+      "model": "documenttype"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 19,
+    "fields": {
+      "app_label": "documents",
+      "model": "savedview"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 20,
+    "fields": {
+      "app_label": "documents",
+      "model": "savedviewfilterrule"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 21,
+    "fields": {
+      "app_label": "documents",
+      "model": "uisettings"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 22,
+    "fields": {
+      "app_label": "documents",
+      "model": "storagepath"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 23,
+    "fields": {
+      "app_label": "documents",
+      "model": "paperlesstask"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 24,
+    "fields": {
+      "app_label": "documents",
+      "model": "note"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 25,
+    "fields": {
+      "app_label": "documents",
+      "model": "sharelink"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 26,
+    "fields": {
+      "app_label": "paperless_mail",
+      "model": "mailaccount"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 27,
+    "fields": {
+      "app_label": "paperless_mail",
+      "model": "mailrule"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 28,
+    "fields": {
+      "app_label": "paperless_mail",
+      "model": "processedmail"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 30,
+    "fields": {
+      "app_label": "documents",
+      "model": "customfield"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 31,
+    "fields": {
+      "app_label": "documents",
+      "model": "customfieldinstance"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 32,
+    "fields": {
+      "app_label": "documents",
+      "model": "workflow"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 33,
+    "fields": {
+      "app_label": "documents",
+      "model": "workflowaction"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 34,
+    "fields": {
+      "app_label": "documents",
+      "model": "workflowtrigger"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 35,
+    "fields": {
+      "app_label": "sessions",
+      "model": "session"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 36,
+    "fields": {
+      "app_label": "paperless",
+      "model": "applicationconfiguration"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 37,
+    "fields": {
+      "app_label": "documents",
+      "model": "workflowrun"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 38,
+    "fields": {
+      "app_label": "documents",
+      "model": "workflowactionemail"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 39,
+    "fields": {
+      "app_label": "documents",
+      "model": "workflowactionwebhook"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 40,
+    "fields": {
+      "app_label": "guardian",
+      "model": "groupobjectpermission"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 41,
+    "fields": {
+      "app_label": "guardian",
+      "model": "userobjectpermission"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 42,
+    "fields": {
+      "app_label": "socialaccount",
+      "model": "socialaccount"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 43,
+    "fields": {
+      "app_label": "socialaccount",
+      "model": "socialapp"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 44,
+    "fields": {
+      "app_label": "socialaccount",
+      "model": "socialtoken"
+    }
+  },
+  {
+    "model": "contenttypes.contenttype",
+    "pk": 45,
+    "fields": {
+      "app_label": "mfa",
+      "model": "authenticator"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 1,
+    "fields": {
+      "name": "Can add email address",
+      "content_type": 1,
+      "codename": "add_emailaddress"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 2,
+    "fields": {
+      "name": "Can change email address",
+      "content_type": 1,
+      "codename": "change_emailaddress"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 3,
+    "fields": {
+      "name": "Can delete email address",
+      "content_type": 1,
+      "codename": "delete_emailaddress"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 4,
+    "fields": {
+      "name": "Can view email address",
+      "content_type": 1,
+      "codename": "view_emailaddress"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 5,
+    "fields": {
+      "name": "Can add email confirmation",
+      "content_type": 2,
+      "codename": "add_emailconfirmation"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 6,
+    "fields": {
+      "name": "Can change email confirmation",
+      "content_type": 2,
+      "codename": "change_emailconfirmation"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 7,
+    "fields": {
+      "name": "Can delete email confirmation",
+      "content_type": 2,
+      "codename": "delete_emailconfirmation"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 8,
+    "fields": {
+      "name": "Can view email confirmation",
+      "content_type": 2,
+      "codename": "view_emailconfirmation"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 9,
+    "fields": {
+      "name": "Can add log entry",
+      "content_type": 3,
+      "codename": "add_logentry"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 10,
+    "fields": {
+      "name": "Can change log entry",
+      "content_type": 3,
+      "codename": "change_logentry"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 11,
+    "fields": {
+      "name": "Can delete log entry",
+      "content_type": 3,
+      "codename": "delete_logentry"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 12,
+    "fields": {
+      "name": "Can view log entry",
+      "content_type": 3,
+      "codename": "view_logentry"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 13,
+    "fields": {
+      "name": "Can add log entry",
+      "content_type": 4,
+      "codename": "add_logentry"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 14,
+    "fields": {
+      "name": "Can change log entry",
+      "content_type": 4,
+      "codename": "change_logentry"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 15,
+    "fields": {
+      "name": "Can delete log entry",
+      "content_type": 4,
+      "codename": "delete_logentry"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 16,
+    "fields": {
+      "name": "Can view log entry",
+      "content_type": 4,
+      "codename": "view_logentry"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 21,
+    "fields": {
+      "name": "Can add group",
+      "content_type": 6,
+      "codename": "add_group"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 22,
+    "fields": {
+      "name": "Can change group",
+      "content_type": 6,
+      "codename": "change_group"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 23,
+    "fields": {
+      "name": "Can delete group",
+      "content_type": 6,
+      "codename": "delete_group"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 24,
+    "fields": {
+      "name": "Can view group",
+      "content_type": 6,
+      "codename": "view_group"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 17,
+    "fields": {
+      "name": "Can add permission",
+      "content_type": 5,
+      "codename": "add_permission"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 18,
+    "fields": {
+      "name": "Can change permission",
+      "content_type": 5,
+      "codename": "change_permission"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 19,
+    "fields": {
+      "name": "Can delete permission",
+      "content_type": 5,
+      "codename": "delete_permission"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 20,
+    "fields": {
+      "name": "Can view permission",
+      "content_type": 5,
+      "codename": "view_permission"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 25,
+    "fields": {
+      "name": "Can add user",
+      "content_type": 7,
+      "codename": "add_user"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 26,
+    "fields": {
+      "name": "Can change user",
+      "content_type": 7,
+      "codename": "change_user"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 27,
+    "fields": {
+      "name": "Can delete user",
+      "content_type": 7,
+      "codename": "delete_user"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 28,
+    "fields": {
+      "name": "Can view user",
+      "content_type": 7,
+      "codename": "view_user"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 29,
+    "fields": {
+      "name": "Can add Token",
+      "content_type": 8,
+      "codename": "add_token"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 30,
+    "fields": {
+      "name": "Can change Token",
+      "content_type": 8,
+      "codename": "change_token"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 31,
+    "fields": {
+      "name": "Can delete Token",
+      "content_type": 8,
+      "codename": "delete_token"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 32,
+    "fields": {
+      "name": "Can view Token",
+      "content_type": 8,
+      "codename": "view_token"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 33,
+    "fields": {
+      "name": "Can add Token",
+      "content_type": 9,
+      "codename": "add_tokenproxy"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 34,
+    "fields": {
+      "name": "Can change Token",
+      "content_type": 9,
+      "codename": "change_tokenproxy"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 35,
+    "fields": {
+      "name": "Can delete Token",
+      "content_type": 9,
+      "codename": "delete_tokenproxy"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 36,
+    "fields": {
+      "name": "Can view Token",
+      "content_type": 9,
+      "codename": "view_tokenproxy"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 37,
+    "fields": {
+      "name": "Can add content type",
+      "content_type": 10,
+      "codename": "add_contenttype"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 38,
+    "fields": {
+      "name": "Can change content type",
+      "content_type": 10,
+      "codename": "change_contenttype"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 39,
+    "fields": {
+      "name": "Can delete content type",
+      "content_type": 10,
+      "codename": "delete_contenttype"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 40,
+    "fields": {
+      "name": "Can view content type",
+      "content_type": 10,
+      "codename": "view_contenttype"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 45,
+    "fields": {
+      "name": "Can add chord counter",
+      "content_type": 12,
+      "codename": "add_chordcounter"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 46,
+    "fields": {
+      "name": "Can change chord counter",
+      "content_type": 12,
+      "codename": "change_chordcounter"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 47,
+    "fields": {
+      "name": "Can delete chord counter",
+      "content_type": 12,
+      "codename": "delete_chordcounter"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 48,
+    "fields": {
+      "name": "Can view chord counter",
+      "content_type": 12,
+      "codename": "view_chordcounter"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 49,
+    "fields": {
+      "name": "Can add group result",
+      "content_type": 13,
+      "codename": "add_groupresult"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 50,
+    "fields": {
+      "name": "Can change group result",
+      "content_type": 13,
+      "codename": "change_groupresult"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 51,
+    "fields": {
+      "name": "Can delete group result",
+      "content_type": 13,
+      "codename": "delete_groupresult"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 52,
+    "fields": {
+      "name": "Can view group result",
+      "content_type": 13,
+      "codename": "view_groupresult"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 41,
+    "fields": {
+      "name": "Can add task result",
+      "content_type": 11,
+      "codename": "add_taskresult"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 42,
+    "fields": {
+      "name": "Can change task result",
+      "content_type": 11,
+      "codename": "change_taskresult"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 43,
+    "fields": {
+      "name": "Can delete task result",
+      "content_type": 11,
+      "codename": "delete_taskresult"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 44,
+    "fields": {
+      "name": "Can view task result",
+      "content_type": 11,
+      "codename": "view_taskresult"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 65,
+    "fields": {
+      "name": "Can add correspondent",
+      "content_type": 17,
+      "codename": "add_correspondent"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 66,
+    "fields": {
+      "name": "Can change correspondent",
+      "content_type": 17,
+      "codename": "change_correspondent"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 67,
+    "fields": {
+      "name": "Can delete correspondent",
+      "content_type": 17,
+      "codename": "delete_correspondent"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 68,
+    "fields": {
+      "name": "Can view correspondent",
+      "content_type": 17,
+      "codename": "view_correspondent"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 117,
+    "fields": {
+      "name": "Can add custom field",
+      "content_type": 30,
+      "codename": "add_customfield"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 118,
+    "fields": {
+      "name": "Can change custom field",
+      "content_type": 30,
+      "codename": "change_customfield"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 119,
+    "fields": {
+      "name": "Can delete custom field",
+      "content_type": 30,
+      "codename": "delete_customfield"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 120,
+    "fields": {
+      "name": "Can view custom field",
+      "content_type": 30,
+      "codename": "view_customfield"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 121,
+    "fields": {
+      "name": "Can add custom field instance",
+      "content_type": 31,
+      "codename": "add_customfieldinstance"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 122,
+    "fields": {
+      "name": "Can change custom field instance",
+      "content_type": 31,
+      "codename": "change_customfieldinstance"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 123,
+    "fields": {
+      "name": "Can delete custom field instance",
+      "content_type": 31,
+      "codename": "delete_customfieldinstance"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 124,
+    "fields": {
+      "name": "Can view custom field instance",
+      "content_type": 31,
+      "codename": "view_customfieldinstance"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 53,
+    "fields": {
+      "name": "Can add document",
+      "content_type": 14,
+      "codename": "add_document"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 54,
+    "fields": {
+      "name": "Can change document",
+      "content_type": 14,
+      "codename": "change_document"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 55,
+    "fields": {
+      "name": "Can delete document",
+      "content_type": 14,
+      "codename": "delete_document"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 56,
+    "fields": {
+      "name": "Can view document",
+      "content_type": 14,
+      "codename": "view_document"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 69,
+    "fields": {
+      "name": "Can add document type",
+      "content_type": 18,
+      "codename": "add_documenttype"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 70,
+    "fields": {
+      "name": "Can change document type",
+      "content_type": 18,
+      "codename": "change_documenttype"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 71,
+    "fields": {
+      "name": "Can delete document type",
+      "content_type": 18,
+      "codename": "delete_documenttype"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 72,
+    "fields": {
+      "name": "Can view document type",
+      "content_type": 18,
+      "codename": "view_documenttype"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 61,
+    "fields": {
+      "name": "Can add log",
+      "content_type": 16,
+      "codename": "add_log"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 62,
+    "fields": {
+      "name": "Can change log",
+      "content_type": 16,
+      "codename": "change_log"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 63,
+    "fields": {
+      "name": "Can delete log",
+      "content_type": 16,
+      "codename": "delete_log"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 64,
+    "fields": {
+      "name": "Can view log",
+      "content_type": 16,
+      "codename": "view_log"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 93,
+    "fields": {
+      "name": "Can add note",
+      "content_type": 24,
+      "codename": "add_note"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 94,
+    "fields": {
+      "name": "Can change note",
+      "content_type": 24,
+      "codename": "change_note"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 95,
+    "fields": {
+      "name": "Can delete note",
+      "content_type": 24,
+      "codename": "delete_note"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 96,
+    "fields": {
+      "name": "Can view note",
+      "content_type": 24,
+      "codename": "view_note"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 89,
+    "fields": {
+      "name": "Can add paperless task",
+      "content_type": 23,
+      "codename": "add_paperlesstask"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 90,
+    "fields": {
+      "name": "Can change paperless task",
+      "content_type": 23,
+      "codename": "change_paperlesstask"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 91,
+    "fields": {
+      "name": "Can delete paperless task",
+      "content_type": 23,
+      "codename": "delete_paperlesstask"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 92,
+    "fields": {
+      "name": "Can view paperless task",
+      "content_type": 23,
+      "codename": "view_paperlesstask"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 73,
+    "fields": {
+      "name": "Can add saved view",
+      "content_type": 19,
+      "codename": "add_savedview"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 74,
+    "fields": {
+      "name": "Can change saved view",
+      "content_type": 19,
+      "codename": "change_savedview"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 75,
+    "fields": {
+      "name": "Can delete saved view",
+      "content_type": 19,
+      "codename": "delete_savedview"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 76,
+    "fields": {
+      "name": "Can view saved view",
+      "content_type": 19,
+      "codename": "view_savedview"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 77,
+    "fields": {
+      "name": "Can add filter rule",
+      "content_type": 20,
+      "codename": "add_savedviewfilterrule"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 78,
+    "fields": {
+      "name": "Can change filter rule",
+      "content_type": 20,
+      "codename": "change_savedviewfilterrule"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 79,
+    "fields": {
+      "name": "Can delete filter rule",
+      "content_type": 20,
+      "codename": "delete_savedviewfilterrule"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 80,
+    "fields": {
+      "name": "Can view filter rule",
+      "content_type": 20,
+      "codename": "view_savedviewfilterrule"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 97,
+    "fields": {
+      "name": "Can add share link",
+      "content_type": 25,
+      "codename": "add_sharelink"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 98,
+    "fields": {
+      "name": "Can change share link",
+      "content_type": 25,
+      "codename": "change_sharelink"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 99,
+    "fields": {
+      "name": "Can delete share link",
+      "content_type": 25,
+      "codename": "delete_sharelink"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 100,
+    "fields": {
+      "name": "Can view share link",
+      "content_type": 25,
+      "codename": "view_sharelink"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 85,
+    "fields": {
+      "name": "Can add storage path",
+      "content_type": 22,
+      "codename": "add_storagepath"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 86,
+    "fields": {
+      "name": "Can change storage path",
+      "content_type": 22,
+      "codename": "change_storagepath"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 87,
+    "fields": {
+      "name": "Can delete storage path",
+      "content_type": 22,
+      "codename": "delete_storagepath"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 88,
+    "fields": {
+      "name": "Can view storage path",
+      "content_type": 22,
+      "codename": "view_storagepath"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 57,
+    "fields": {
+      "name": "Can add tag",
+      "content_type": 15,
+      "codename": "add_tag"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 58,
+    "fields": {
+      "name": "Can change tag",
+      "content_type": 15,
+      "codename": "change_tag"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 59,
+    "fields": {
+      "name": "Can delete tag",
+      "content_type": 15,
+      "codename": "delete_tag"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 60,
+    "fields": {
+      "name": "Can view tag",
+      "content_type": 15,
+      "codename": "view_tag"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 81,
+    "fields": {
+      "name": "Can add ui settings",
+      "content_type": 21,
+      "codename": "add_uisettings"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 82,
+    "fields": {
+      "name": "Can change ui settings",
+      "content_type": 21,
+      "codename": "change_uisettings"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 83,
+    "fields": {
+      "name": "Can delete ui settings",
+      "content_type": 21,
+      "codename": "delete_uisettings"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 84,
+    "fields": {
+      "name": "Can view ui settings",
+      "content_type": 21,
+      "codename": "view_uisettings"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 125,
+    "fields": {
+      "name": "Can add workflow",
+      "content_type": 32,
+      "codename": "add_workflow"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 126,
+    "fields": {
+      "name": "Can change workflow",
+      "content_type": 32,
+      "codename": "change_workflow"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 127,
+    "fields": {
+      "name": "Can delete workflow",
+      "content_type": 32,
+      "codename": "delete_workflow"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 128,
+    "fields": {
+      "name": "Can view workflow",
+      "content_type": 32,
+      "codename": "view_workflow"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 129,
+    "fields": {
+      "name": "Can add workflow action",
+      "content_type": 33,
+      "codename": "add_workflowaction"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 130,
+    "fields": {
+      "name": "Can change workflow action",
+      "content_type": 33,
+      "codename": "change_workflowaction"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 131,
+    "fields": {
+      "name": "Can delete workflow action",
+      "content_type": 33,
+      "codename": "delete_workflowaction"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 132,
+    "fields": {
+      "name": "Can view workflow action",
+      "content_type": 33,
+      "codename": "view_workflowaction"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 149,
+    "fields": {
+      "name": "Can add workflow action email",
+      "content_type": 38,
+      "codename": "add_workflowactionemail"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 150,
+    "fields": {
+      "name": "Can change workflow action email",
+      "content_type": 38,
+      "codename": "change_workflowactionemail"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 151,
+    "fields": {
+      "name": "Can delete workflow action email",
+      "content_type": 38,
+      "codename": "delete_workflowactionemail"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 152,
+    "fields": {
+      "name": "Can view workflow action email",
+      "content_type": 38,
+      "codename": "view_workflowactionemail"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 153,
+    "fields": {
+      "name": "Can add workflow action webhook",
+      "content_type": 39,
+      "codename": "add_workflowactionwebhook"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 154,
+    "fields": {
+      "name": "Can change workflow action webhook",
+      "content_type": 39,
+      "codename": "change_workflowactionwebhook"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 155,
+    "fields": {
+      "name": "Can delete workflow action webhook",
+      "content_type": 39,
+      "codename": "delete_workflowactionwebhook"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 156,
+    "fields": {
+      "name": "Can view workflow action webhook",
+      "content_type": 39,
+      "codename": "view_workflowactionwebhook"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 145,
+    "fields": {
+      "name": "Can add workflow run",
+      "content_type": 37,
+      "codename": "add_workflowrun"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 146,
+    "fields": {
+      "name": "Can change workflow run",
+      "content_type": 37,
+      "codename": "change_workflowrun"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 147,
+    "fields": {
+      "name": "Can delete workflow run",
+      "content_type": 37,
+      "codename": "delete_workflowrun"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 148,
+    "fields": {
+      "name": "Can view workflow run",
+      "content_type": 37,
+      "codename": "view_workflowrun"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 133,
+    "fields": {
+      "name": "Can add workflow trigger",
+      "content_type": 34,
+      "codename": "add_workflowtrigger"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 134,
+    "fields": {
+      "name": "Can change workflow trigger",
+      "content_type": 34,
+      "codename": "change_workflowtrigger"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 135,
+    "fields": {
+      "name": "Can delete workflow trigger",
+      "content_type": 34,
+      "codename": "delete_workflowtrigger"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 136,
+    "fields": {
+      "name": "Can view workflow trigger",
+      "content_type": 34,
+      "codename": "view_workflowtrigger"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 157,
+    "fields": {
+      "name": "Can add group object permission",
+      "content_type": 40,
+      "codename": "add_groupobjectpermission"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 158,
+    "fields": {
+      "name": "Can change group object permission",
+      "content_type": 40,
+      "codename": "change_groupobjectpermission"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 159,
+    "fields": {
+      "name": "Can delete group object permission",
+      "content_type": 40,
+      "codename": "delete_groupobjectpermission"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 160,
+    "fields": {
+      "name": "Can view group object permission",
+      "content_type": 40,
+      "codename": "view_groupobjectpermission"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 161,
+    "fields": {
+      "name": "Can add user object permission",
+      "content_type": 41,
+      "codename": "add_userobjectpermission"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 162,
+    "fields": {
+      "name": "Can change user object permission",
+      "content_type": 41,
+      "codename": "change_userobjectpermission"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 163,
+    "fields": {
+      "name": "Can delete user object permission",
+      "content_type": 41,
+      "codename": "delete_userobjectpermission"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 164,
+    "fields": {
+      "name": "Can view user object permission",
+      "content_type": 41,
+      "codename": "view_userobjectpermission"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 177,
+    "fields": {
+      "name": "Can add authenticator",
+      "content_type": 45,
+      "codename": "add_authenticator"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 178,
+    "fields": {
+      "name": "Can change authenticator",
+      "content_type": 45,
+      "codename": "change_authenticator"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 179,
+    "fields": {
+      "name": "Can delete authenticator",
+      "content_type": 45,
+      "codename": "delete_authenticator"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 180,
+    "fields": {
+      "name": "Can view authenticator",
+      "content_type": 45,
+      "codename": "view_authenticator"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 141,
+    "fields": {
+      "name": "Can add paperless application settings",
+      "content_type": 36,
+      "codename": "add_applicationconfiguration"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 142,
+    "fields": {
+      "name": "Can change paperless application settings",
+      "content_type": 36,
+      "codename": "change_applicationconfiguration"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 143,
+    "fields": {
+      "name": "Can delete paperless application settings",
+      "content_type": 36,
+      "codename": "delete_applicationconfiguration"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 144,
+    "fields": {
+      "name": "Can view paperless application settings",
+      "content_type": 36,
+      "codename": "view_applicationconfiguration"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 101,
+    "fields": {
+      "name": "Can add mail account",
+      "content_type": 26,
+      "codename": "add_mailaccount"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 102,
+    "fields": {
+      "name": "Can change mail account",
+      "content_type": 26,
+      "codename": "change_mailaccount"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 103,
+    "fields": {
+      "name": "Can delete mail account",
+      "content_type": 26,
+      "codename": "delete_mailaccount"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 104,
+    "fields": {
+      "name": "Can view mail account",
+      "content_type": 26,
+      "codename": "view_mailaccount"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 105,
+    "fields": {
+      "name": "Can add mail rule",
+      "content_type": 27,
+      "codename": "add_mailrule"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 106,
+    "fields": {
+      "name": "Can change mail rule",
+      "content_type": 27,
+      "codename": "change_mailrule"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 107,
+    "fields": {
+      "name": "Can delete mail rule",
+      "content_type": 27,
+      "codename": "delete_mailrule"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 108,
+    "fields": {
+      "name": "Can view mail rule",
+      "content_type": 27,
+      "codename": "view_mailrule"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 109,
+    "fields": {
+      "name": "Can add processed mail",
+      "content_type": 28,
+      "codename": "add_processedmail"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 110,
+    "fields": {
+      "name": "Can change processed mail",
+      "content_type": 28,
+      "codename": "change_processedmail"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 111,
+    "fields": {
+      "name": "Can delete processed mail",
+      "content_type": 28,
+      "codename": "delete_processedmail"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 112,
+    "fields": {
+      "name": "Can view processed mail",
+      "content_type": 28,
+      "codename": "view_processedmail"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 137,
+    "fields": {
+      "name": "Can add session",
+      "content_type": 35,
+      "codename": "add_session"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 138,
+    "fields": {
+      "name": "Can change session",
+      "content_type": 35,
+      "codename": "change_session"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 139,
+    "fields": {
+      "name": "Can delete session",
+      "content_type": 35,
+      "codename": "delete_session"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 140,
+    "fields": {
+      "name": "Can view session",
+      "content_type": 35,
+      "codename": "view_session"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 165,
+    "fields": {
+      "name": "Can add social account",
+      "content_type": 42,
+      "codename": "add_socialaccount"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 166,
+    "fields": {
+      "name": "Can change social account",
+      "content_type": 42,
+      "codename": "change_socialaccount"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 167,
+    "fields": {
+      "name": "Can delete social account",
+      "content_type": 42,
+      "codename": "delete_socialaccount"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 168,
+    "fields": {
+      "name": "Can view social account",
+      "content_type": 42,
+      "codename": "view_socialaccount"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 169,
+    "fields": {
+      "name": "Can add social application",
+      "content_type": 43,
+      "codename": "add_socialapp"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 170,
+    "fields": {
+      "name": "Can change social application",
+      "content_type": 43,
+      "codename": "change_socialapp"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 171,
+    "fields": {
+      "name": "Can delete social application",
+      "content_type": 43,
+      "codename": "delete_socialapp"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 172,
+    "fields": {
+      "name": "Can view social application",
+      "content_type": 43,
+      "codename": "view_socialapp"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 173,
+    "fields": {
+      "name": "Can add social application token",
+      "content_type": 44,
+      "codename": "add_socialtoken"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 174,
+    "fields": {
+      "name": "Can change social application token",
+      "content_type": 44,
+      "codename": "change_socialtoken"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 175,
+    "fields": {
+      "name": "Can delete social application token",
+      "content_type": 44,
+      "codename": "delete_socialtoken"
+    }
+  },
+  {
+    "model": "auth.permission",
+    "pk": 176,
+    "fields": {
+      "name": "Can view social application token",
+      "content_type": 44,
+      "codename": "view_socialtoken"
+    }
+  },
+  {
+    "model": "paperless.applicationconfiguration",
+    "pk": 1,
+    "fields": {
+      "output_type": null,
+      "pages": null,
+      "language": null,
+      "mode": null,
+      "skip_archive_file": null,
+      "image_dpi": null,
+      "unpaper_clean": null,
+      "deskew": null,
+      "rotate_pages": null,
+      "rotate_pages_threshold": null,
+      "max_image_pixels": null,
+      "color_conversion_strategy": null,
+      "user_args": null,
+      "app_title": null,
+      "app_logo": "",
+      "barcodes_enabled": null,
+      "barcode_enable_tiff_support": null,
+      "barcode_string": null,
+      "barcode_retain_split_pages": null,
+      "barcode_enable_asn": null,
+      "barcode_asn_prefix": null,
+      "barcode_upscale": null,
+      "barcode_dpi": null,
+      "barcode_max_pages": null,
+      "barcode_enable_tag": null,
+      "barcode_tag_mapping": null
+    }
+  },
+  {
+    "model": "documents.document",
+    "pk": 1,
+    "fields": {
+      "deleted_at": null,
+      "restored_at": null,
+      "transaction_id": null,
+      "owner": null,
+      "correspondent": null,
+      "storage_path": null,
+      "title": "Backend document 1",
+      "document_type": null,
+      "content": "Synthetic backend export document 1.\n",
+      "mime_type": "text/plain",
+      "checksum": "19bec77c5e00016f6ab0b15785a41130",
+      "archive_checksum": null,
+      "page_count": null,
+      "created": "2026-12-13",
+      "modified": "2026-12-13T08:11:03.815Z",
+      "storage_type": "unencrypted",
+      "added": "2026-12-13T08:11:03.815Z",
+      "filename": "backend-1.txt",
+      "archive_filename": null,
+      "original_filename": null,
+      "archive_serial_number": null,
+      "tags": []
+    },
+    "__exported_file_name__": "2026-12-13 Backend document 1.txt",
+    "__exported_thumbnail_name__": "2026-12-13 Backend document 1-thumbnail.webp"
+  },
+  {
+    "model": "documents.document",
+    "pk": 2,
+    "fields": {
+      "deleted_at": null,
+      "restored_at": null,
+      "transaction_id": null,
+      "owner": null,
+      "correspondent": null,
+      "storage_path": null,
+      "title": "Backend document 2",
+      "document_type": null,
+      "content": "Synthetic backend export document 2.\n",
+      "mime_type": "text/plain",
+      "checksum": "d226303209a2d766d6cbbc6f0ba3a32c",
+      "archive_checksum": null,
+      "page_count": null,
+      "created": "2026-12-13",
+      "modified": "2026-12-13T08:11:03.905Z",
+      "storage_type": "unencrypted",
+      "added": "2026-12-13T08:11:03.905Z",
+      "filename": "backend-2.txt",
+      "archive_filename": null,
+      "original_filename": null,
+      "archive_serial_number": null,
+      "tags": []
+    },
+    "__exported_file_name__": "2026-12-13 Backend document 2.txt",
+    "__exported_thumbnail_name__": "2026-12-13 Backend document 2-thumbnail.webp"
+  },
+  {
+    "model": "documents.document",
+    "pk": 3,
+    "fields": {
+      "deleted_at": null,
+      "restored_at": null,
+      "transaction_id": null,
+      "owner": null,
+      "correspondent": null,
+      "storage_path": null,
+      "title": "Backend document 3",
+      "document_type": null,
+      "content": "Synthetic backend export document 3.\n",
+      "mime_type": "text/plain",
+      "checksum": "47b50da25267a8c4c172a65abb801a19",
+      "archive_checksum": null,
+      "page_count": null,
+      "created": "2026-12-13",
+      "modified": "2026-12-13T08:11:03.907Z",
+      "storage_type": "unencrypted",
+      "added": "2026-12-13T08:11:03.907Z",
+      "filename": "backend-3.txt",
+      "archive_filename": null,
+      "original_filename": null,
+      "archive_serial_number": null,
+      "tags": []
+    },
+    "__exported_file_name__": "2026-12-13 Backend document 3.txt",
+    "__exported_thumbnail_name__": "2026-12-13 Backend document 3-thumbnail.webp"
+  },
+  {
+    "model": "documents.document",
+    "pk": 4,
+    "fields": {
+      "deleted_at": null,
+      "restored_at": null,
+      "transaction_id": null,
+      "owner": null,
+      "correspondent": null,
+      "storage_path": null,
+      "title": "Backend document 4",
+      "document_type": null,
+      "content": "Synthetic backend export document 4.\n",
+      "mime_type": "text/plain",
+      "checksum": "7834b478bbc27afab158e12bd4d0626d",
+      "archive_checksum": null,
+      "page_count": null,
+      "created": "2026-12-13",
+      "modified": "2026-12-13T08:11:03.909Z",
+      "storage_type": "unencrypted",
+      "added": "2026-12-13T08:11:03.909Z",
+      "filename": "backend-4.txt",
+      "archive_filename": null,
+      "original_filename": null,
+      "archive_serial_number": null,
+      "tags": []
+    },
+    "__exported_file_name__": "2026-12-13 Backend document 4.txt",
+    "__exported_thumbnail_name__": "2026-12-13 Backend document 4-thumbnail.webp"
+  },
+  {
+    "model": "auditlog.logentry",
+    "pk": 4,
+    "fields": {
+      "content_type": 14,
+      "object_pk": "4",
+      "object_id": 4,
+      "object_repr": "2026-12-13 Backend document 4",
+      "serialized_data": null,
+      "action": 0,
+      "changes_text": "",
+      "changes": {
+        "created": [
+          "None",
+          "2026-12-13"
+        ],
+        "storage_type": [
+          "None",
+          "unencrypted"
+        ],
+        "added": [
+          "None",
+          "2026-12-13 08:11:03.909506"
+        ],
+        "custom_fields": [
+          "None",
+          "documents.CustomFieldInstance.None"
+        ],
+        "share_links": [
+          "None",
+          "documents.ShareLink.None"
+        ],
+        "notes": [
+          "None",
+          "documents.Note.None"
+        ],
+        "workflow_runs": [
+          "None",
+          "documents.WorkflowRun.None"
+        ],
+        "deleted_at": [
+          "None",
+          "None"
+        ],
+        "restored_at": [
+          "None",
+          "None"
+        ],
+        "owner": [
+          "None",
+          "None"
+        ],
+        "id": [
+          "None",
+          "4"
+        ],
+        "correspondent": [
+          "None",
+          "None"
+        ],
+        "storage_path": [
+          "None",
+          "None"
+        ],
+        "title": [
+          "None",
+          "Backend document 4"
+        ],
+        "document_type": [
+          "None",
+          "None"
+        ],
+        "content": [
+          "None",
+          "Synthetic backend export document 4.\n"
+        ],
+        "mime_type": [
+          "None",
+          "text/plain"
+        ],
+        "checksum": [
+          "None",
+          "7834b478bbc27afab158e12bd4d0626d"
+        ]
+      },
+      "actor": null,
+      "cid": null,
+      "remote_addr": null,
+      "remote_port": null,
+      "timestamp": "2026-12-13T08:11:03.910Z",
+      "additional_data": null,
+      "actor_email": null
+    }
+  },
+  {
+    "model": "auditlog.logentry",
+    "pk": 3,
+    "fields": {
+      "content_type": 14,
+      "object_pk": "3",
+      "object_id": 3,
+      "object_repr": "2026-12-13 Backend document 3",
+      "serialized_data": null,
+      "action": 0,
+      "changes_text": "",
+      "changes": {
+        "created": [
+          "None",
+          "2026-12-13"
+        ],
+        "storage_type": [
+          "None",
+          "unencrypted"
+        ],
+        "added": [
+          "None",
+          "2026-12-13 08:11:03.907776"
+        ],
+        "custom_fields": [
+          "None",
+          "documents.CustomFieldInstance.None"
+        ],
+        "share_links": [
+          "None",
+          "documents.ShareLink.None"
+        ],
+        "notes": [
+          "None",
+          "documents.Note.None"
+        ],
+        "workflow_runs": [
+          "None",
+          "documents.WorkflowRun.None"
+        ],
+        "deleted_at": [
+          "None",
+          "None"
+        ],
+        "restored_at": [
+          "None",
+          "None"
+        ],
+        "owner": [
+          "None",
+          "None"
+        ],
+        "id": [
+          "None",
+          "3"
+        ],
+        "correspondent": [
+          "None",
+          "None"
+        ],
+        "storage_path": [
+          "None",
+          "None"
+        ],
+        "title": [
+          "None",
+          "Backend document 3"
+        ],
+        "document_type": [
+          "None",
+          "None"
+        ],
+        "content": [
+          "None",
+          "Synthetic backend export document 3.\n"
+        ],
+        "mime_type": [
+          "None",
+          "text/plain"
+        ],
+        "checksum": [
+          "None",
+          "47b50da25267a8c4c172a65abb801a19"
+        ]
+      },
+      "actor": null,
+      "cid": null,
+      "remote_addr": null,
+      "remote_port": null,
+      "timestamp": "2026-12-13T08:11:03.908Z",
+      "additional_data": null,
+      "actor_email": null
+    }
+  },
+  {
+    "model": "auditlog.logentry",
+    "pk": 2,
+    "fields": {
+      "content_type": 14,
+      "object_pk": "2",
+      "object_id": 2,
+      "object_repr": "2026-12-13 Backend document 2",
+      "serialized_data": null,
+      "action": 0,
+      "changes_text": "",
+      "changes": {
+        "created": [
+          "None",
+          "2026-12-13"
+        ],
+        "storage_type": [
+          "None",
+          "unencrypted"
+        ],
+        "added": [
+          "None",
+          "2026-12-13 08:11:03.905419"
+        ],
+        "custom_fields": [
+          "None",
+          "documents.CustomFieldInstance.None"
+        ],
+        "share_links": [
+          "None",
+          "documents.ShareLink.None"
+        ],
+        "notes": [
+          "None",
+          "documents.Note.None"
+        ],
+        "workflow_runs": [
+          "None",
+          "documents.WorkflowRun.None"
+        ],
+        "deleted_at": [
+          "None",
+          "None"
+        ],
+        "restored_at": [
+          "None",
+          "None"
+        ],
+        "owner": [
+          "None",
+          "None"
+        ],
+        "id": [
+          "None",
+          "2"
+        ],
+        "correspondent": [
+          "None",
+          "None"
+        ],
+        "storage_path": [
+          "None",
+          "None"
+        ],
+        "title": [
+          "None",
+          "Backend document 2"
+        ],
+        "document_type": [
+          "None",
+          "None"
+        ],
+        "content": [
+          "None",
+          "Synthetic backend export document 2.\n"
+        ],
+        "mime_type": [
+          "None",
+          "text/plain"
+        ],
+        "checksum": [
+          "None",
+          "d226303209a2d766d6cbbc6f0ba3a32c"
+        ]
+      },
+      "actor": null,
+      "cid": null,
+      "remote_addr": null,
+      "remote_port": null,
+      "timestamp": "2026-12-13T08:11:03.906Z",
+      "additional_data": null,
+      "actor_email": null
+    }
+  },
+  {
+    "model": "auditlog.logentry",
+    "pk": 1,
+    "fields": {
+      "content_type": 14,
+      "object_pk": "1",
+      "object_id": 1,
+      "object_repr": "2026-12-13 Backend document 1",
+      "serialized_data": null,
+      "action": 0,
+      "changes_text": "",
+      "changes": {
+        "created": [
+          "None",
+          "2026-12-13"
+        ],
+        "storage_type": [
+          "None",
+          "unencrypted"
+        ],
+        "added": [
+          "None",
+          "2026-12-13 08:11:03.815343"
+        ],
+        "custom_fields": [
+          "None",
+          "documents.CustomFieldInstance.None"
+        ],
+        "share_links": [
+          "None",
+          "documents.ShareLink.None"
+        ],
+        "notes": [
+          "None",
+          "documents.Note.None"
+        ],
+        "workflow_runs": [
+          "None",
+          "documents.WorkflowRun.None"
+        ],
+        "deleted_at": [
+          "None",
+          "None"
+        ],
+        "restored_at": [
+          "None",
+          "None"
+        ],
+        "owner": [
+          "None",
+          "None"
+        ],
+        "id": [
+          "None",
+          "1"
+        ],
+        "correspondent": [
+          "None",
+          "None"
+        ],
+        "storage_path": [
+          "None",
+          "None"
+        ],
+        "title": [
+          "None",
+          "Backend document 1"
+        ],
+        "document_type": [
+          "None",
+          "None"
+        ],
+        "content": [
+          "None",
+          "Synthetic backend export document 1.\n"
+        ],
+        "mime_type": [
+          "None",
+          "text/plain"
+        ],
+        "checksum": [
+          "None",
+          "19bec77c5e00016f6ab0b15785a41130"
+        ]
+      },
+      "actor": null,
+      "cid": null,
+      "remote_addr": null,
+      "remote_port": null,
+      "timestamp": "2026-12-13T08:11:03.818Z",
+      "additional_data": null,
+      "actor_email": null
+    }
+  }
+]

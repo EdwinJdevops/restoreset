@@ -1,0 +1,89 @@
+{
+  "format": "restoreset-native-scale-v1",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "measurements": [
+    {
+      "documents": 124,
+      "profile": "standard",
+      "input_bytes": 257445943,
+      "input_hashes_sha256": "4894477903db9f7d9a96e7f52ea25673b2a9dba2da0949fcbcd390d85a5fcbe1",
+      "input_bytes_unchanged": true,
+      "evidence_store_bytes": 110592,
+      "stages": [
+        {
+          "argv": [
+            "scan-paperless",
+            "--database",
+            "/tmp/restoreset-scale-i77tkeis/124/database.sqlite3",
+            "--originals",
+            "/tmp/restoreset-scale-i77tkeis/124/originals",
+            "--output",
+            "/tmp/restoreset-scale-i77tkeis/124/evidence",
+            "--profile",
+            "standard"
+          ],
+          "exit_code": 1,
+          "expected_exit": 1,
+          "elapsed_seconds": 0.403110469000012,
+          "process_peak_rss_kib_linux": 39820,
+          "stdout_sha256": "6f3580074cc0cb350c63be0647edc4b98574e79fe0aafc46c0f5149e33b64ac6",
+          "stderr": "",
+          "stdout": "124-scan.stdout.txt.gz",
+          "stderr_file": "124-scan.stderr.txt",
+          "stdout_first_lines": [
+            "RestoreSet | offline recovery evidence",
+            "Scope: 124 checks, stored MD5 vs actual file, read-only.",
+            "Result: CONFLICT",
+            "124 documents | 121 match | 3 fail"
+          ]
+        },
+        {
+          "argv": [
+            "inspect",
+            "/tmp/restoreset-scale-i77tkeis/124/evidence/evidence.rl",
+            "--format",
+            "json"
+          ],
+          "exit_code": 1,
+          "expected_exit": 1,
+          "elapsed_seconds": 0.021530891999987034,
+          "process_peak_rss_kib_linux": 37520,
+          "stdout_sha256": "ae215fe8550d965f48e3ec6231e2fefb40f0f237e2ebed0b96285d8c33b1ddd2",
+          "stderr": "",
+          "stdout": "124-inspect.stdout.txt.gz",
+          "stderr_file": "124-inspect.stderr.txt",
+          "document_checks": 124,
+          "failing_document_ids": [
+            "document:122",
+            "document:123",
+            "document:124"
+          ],
+          "witnesses_checked": 124
+        },
+        {
+          "argv": [
+            "locate",
+            "--evidence",
+            "/tmp/restoreset-scale-i77tkeis/124/evidence",
+            "--backups",
+            "/tmp/restoreset-scale-i77tkeis/124/backup",
+            "--format",
+            "json"
+          ],
+          "exit_code": 0,
+          "expected_exit": 0,
+          "elapsed_seconds": 0.34023687299998073,
+          "process_peak_rss_kib_linux": 38912,
+          "stdout_sha256": "55ac5b6b4bd214eba588f50a90a2a1ee5e0359b929f7f682cceb0b121c6a2a81",
+          "stderr": "",
+          "stdout": "124-locate.stdout.txt.gz",
+          "stderr_file": "124-locate.stderr.txt",
+          "candidate_records": 3
+        }
+      ]
+    }
+  ],
+  "bytes_per_document": 1048576,
+  "limits": "One synthetic run per size on this machine. Elapsed time wraps CLI main in a fresh process; peak RSS includes Python imports. Not disk-throughput, production, human or cross-tool performance evidence."
+}

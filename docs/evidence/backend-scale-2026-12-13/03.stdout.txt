@@ -1,0 +1,1 @@
+Installed export CLI: 10 captured exports reopened outside the checkout; matching document counts agree.

@@ -1,6 +1,6 @@
 # RestoreSet commands
 
-The released v0.1.1 [help transcript](evidence/docs-v0.1.1/help.json) records seven subcommands; [current source help](evidence/compatibility-scale/source-help.json) records eight; [`cli.py`](../python/restoreset_cli/cli.py) defines the parser and exit decisions.
+The released v0.1.1 [help transcript](evidence/docs-v0.1.1/help.json) records seven subcommands; [current source help](evidence/backend-scale-2026-12-13/source-help.json) records eight; [`cli.py`](../python/restoreset_cli/cli.py) defines the parser and exit decisions.
 
 ## Quickstart
 Prerequisites: Python 3.12 on Linux; WSL execution has not been tested; OpenSSH is required for signing.

@@ -1,0 +1,28 @@
+{
+  "paperless_version": "3.6.0",
+  "backend": "postgresql",
+  "backend_version": "PostgreSQL 16.11 on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+  "checksum_algorithm": "sha256",
+  "documents": [
+    {
+      "id": 1,
+      "filename": "backend-1.txt",
+      "checksum": "7c2228e8753f614f9253d5885cc60bbeca00abe36de4d0a07df0abb64e823447"
+    },
+    {
+      "id": 2,
+      "filename": "backend-2.txt",
+      "checksum": "58f92f42977120bcdf83545dce7b03e5d0e07a4e77c188d486e17fe54c64cef8"
+    },
+    {
+      "id": 3,
+      "filename": "backend-3.txt",
+      "checksum": "41aedb98b8693261b5dc1f1be856887aae63da5318e563f1481f581a0270d07e"
+    },
+    {
+      "id": 4,
+      "filename": "backend-4.txt",
+      "checksum": "81fedb3f50aeef939c6ed84d21622513d1d0b845d2576dfb8f6b14bbd930bd69"
+    }
+  ]
+}

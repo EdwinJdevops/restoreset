@@ -50,7 +50,7 @@ def write_evidence(evidence: dict, output: Path) -> dict:
     build_store(store, evidence["nodes"], [tuple(e) for e in evidence["edges"]])
     report = graph_report(store, ROOT)
     report["scope"] = ("active original-file digests; orphan originals reported separately" if "orphan_inventory" in evidence
-                       else "exported original-file MD5 agreement; orphan inventory not classified")
+                       else f"exported original-file {evidence.get('checksum_algorithm', 'md5').upper()} agreement; orphan inventory not classified")
     if "orphan_inventory" in evidence:
         report["orphan_inventory"] = evidence["orphan_inventory"]
     evidence["native_reference"] = {ROOT: graph_report(store, ROOT)}

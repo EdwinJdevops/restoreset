@@ -1,0 +1,29 @@
+RestoreSet | offline recovery evidence
+Scope: 4 checks, stored MD5 vs actual file, read-only.
+Result: CONFLICT
+4 documents | 3 match | 1 fail
+
+CONFLICT  document:1
+  required: 19bec77c5e00016f6ab0b15785a41130
+  observed: bb8ea823b6d42a3c6830d75411cfaf56
+  source:   manifest.json:documents.document:pk=1 -> 2026-12-13 Backend document 1.txt; MD5 from export fields.checksum
+  witness:  paperless / database / document:1
+
+CHECKS PASS  document:2
+  required: d226303209a2d766d6cbbc6f0ba3a32c
+  observed: d226303209a2d766d6cbbc6f0ba3a32c
+  source:   manifest.json:documents.document:pk=2 -> 2026-12-13 Backend document 2.txt; MD5 from export fields.checksum
+  witness:  paperless / database / document:2
+
+CHECKS PASS  document:3
+  required: 47b50da25267a8c4c172a65abb801a19
+  observed: 47b50da25267a8c4c172a65abb801a19
+  source:   manifest.json:documents.document:pk=3 -> 2026-12-13 Backend document 3.txt; MD5 from export fields.checksum
+  witness:  paperless / database / document:3
+
+CHECKS PASS  document:4
+  required: 7834b478bbc27afab158e12bd4d0626d
+  observed: 7834b478bbc27afab158e12bd4d0626d
+  source:   manifest.json:documents.document:pk=4 -> 2026-12-13 Backend document 4.txt; MD5 from export fields.checksum
+  witness:  paperless / database / document:4
+Evidence written: /tmp/rs-pg-x62f449b/2.20.15-sqlite-flat-truncated-evidence

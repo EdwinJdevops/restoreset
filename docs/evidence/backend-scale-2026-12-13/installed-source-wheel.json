@@ -1,0 +1,59 @@
+{
+  "artifact": "unreleased source wheel; published v0.1.1 is unchanged",
+  "wheel_sha256": "56d9985786fd37f4e61d695335b126ce87c50b47ea3cfce753b72cefed1ad215",
+  "cwd": "fresh temporary directory outside checkout",
+  "records": [
+    {
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/python",
+        "-m",
+        "venv",
+        "/tmp/restoreset-clean-wheel-4o794vgn/venv"
+      ],
+      "exit_code": 0,
+      "stdout": "installed-0.stdout.txt",
+      "stderr": "installed-0.stderr.txt"
+    },
+    {
+      "argv": [
+        "/tmp/restoreset-clean-wheel-4o794vgn/venv/bin/python",
+        "-m",
+        "pip",
+        "install",
+        "/workspace/scratch/1e6ae47c5616/restoreset/.tools/verifydist/restoreset_evidence-0.1.1-py3-none-any.whl"
+      ],
+      "exit_code": 0,
+      "stdout": "installed-1.stdout.txt",
+      "stderr": "installed-1.stderr.txt"
+    },
+    {
+      "argv": [
+        "/tmp/restoreset-clean-wheel-4o794vgn/venv/bin/python",
+        "/workspace/scratch/1e6ae47c5616/restoreset/scripts/cli_smoke.py"
+      ],
+      "exit_code": 0,
+      "stdout": "installed-2.stdout.txt",
+      "stderr": "installed-2.stderr.txt"
+    },
+    {
+      "argv": [
+        "/tmp/restoreset-clean-wheel-4o794vgn/venv/bin/python",
+        "/workspace/scratch/1e6ae47c5616/restoreset/scripts/compatibility_smoke.py"
+      ],
+      "exit_code": 0,
+      "stdout": "installed-3.stdout.txt",
+      "stderr": "installed-3.stderr.txt"
+    },
+    {
+      "argv": [
+        "/tmp/restoreset-clean-wheel-4o794vgn/venv/bin/python",
+        "/workspace/scratch/1e6ae47c5616/restoreset/scripts/release_smoke.py",
+        "--output",
+        "/tmp/restoreset-clean-wheel-4o794vgn/signing"
+      ],
+      "exit_code": 0,
+      "stdout": "installed-4.stdout.txt",
+      "stderr": "installed-4.stderr.txt"
+    }
+  ]
+}

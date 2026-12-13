@@ -51,13 +51,13 @@ The browser runs the [same Cypher traversal](docs/QUERIES.md) in Relate WebAssem
 ## Commands
 The table describes the source checkout; `scan-export` and `--profile large` are absent from the released v0.1.1 wheel ([source installation, captures and profiles](docs/COMPATIBILITY.md)).
 
-Flags below are checked against [source-checkout help](docs/evidence/compatibility-scale/source-help.json); `2` means input, dependency or verification error.
+Flags below are checked against [source-checkout help](docs/evidence/backend-scale-2026-12-13/source-help.json); `2` means input, dependency or verification error.
 
 | Command | Purpose | Key flags / arguments | Exit codes |
 |---|---|---|---|
 | `demo` | Write 12-document SQLite/files and evidence | `--output` | `0` created; `2` error |
 | `scan-paperless` | Read database references and original files | `--database`, `--originals`, `--output`, `--profile` | `0` match; `1` conflict; `2` error |
-| `scan-export` | Inspect a frozen v2.20.15 export folder | `--export`, `--output`, `--profile` | `0` match; `1` conflict; `2` error |
+| `scan-export` | Inspect a frozen v2.20.15 or v3.6.0 export folder | `--export`, `--output`, `--profile` | `0` match; `1` conflict; `2` error |
 | `inspect` | Query a persisted graph | `store`, `--root`, `--format`, `--output` | `0` match; `1` conflict/unknown; `2` error |
 | `locate` | Print latest supplied checksum-matching copies | `--evidence`, `--backups`, `--format` | `0` candidates/no failures; `1` missing/ambiguous; `2` error |
 | `certify` | Sign evidence and link a preceding certificate | `--evidence`, `--key`, `--identity`, `--allowed-signers`, `--output`, `--previous` | `0` signed; `2` error |
@@ -86,8 +86,8 @@ Paperless's checker also flags both path-mismatch cases and catches the thumbnai
 Inspection names the database row in `checks[].source` and the dependency path in `checks[].witness`; `locate` adds document-linked matching copies in `plan[].selected` ([JSON captures](docs/AGENT.md#json-field-contract)), without establishing superior fault detection.
 
 ## Scope
-**Covered:** Paperless v2.20.15 SQLite active unencrypted originals with explicit filenames; source-only flat/folder-prefixed non-split export inspection and an opt-in 1024-document native profile; MD5 references, SHA-256 inventory, orphans, read-only copy plans and signed evidence; standard profile: 124 active rows, 4096 references, 256 files, 512 entries, depth 16, 64 MiB/file, 512 MiB total, 1–16 backup roots; browser 1 MiB manifests, 128 nodes, 256 edges, 16 roots, 2048 traversal visits and a 15-second timeout ([limits](docs/ARCHITECTURE.md#input-limits)).
-**Not covered:** thumbnails, archives, omitted recovery targets, startup, atomic snapshots, hostile filesystems, automatic repair, authenticated identity from MD5, production recovery, independent operator/adoption evidence or tested WSL/macOS support; signatures bind evidence bytes to supplied trust inputs ([details](SECURITY.md)).
+**Covered:** Paperless v2.20.15 SQLite active unencrypted originals with explicit filenames; source-only flat/folder-prefixed non-split v2.20.15/MD5 and v3.6.0/SHA-256 exports from SQLite/PostgreSQL ([32 cases](experiments/export_compatibility/backends-2026-12-13/results.json)); orphan inventory for SQLite, read-only copy plans and signed evidence; standard/large profiles: 124/1024 active rows, 4096/16384 references, 256/2048 files, 512/4096 entries, depth 16, 64 MiB/file, 512 MiB total, 1–16 backup roots; browser 1 MiB manifests, 128 nodes, 256 edges, 16 roots, 2048 visits and a 15-second timeout ([limits](docs/ARCHITECTURE.md#input-limits)).
+**Not covered:** other export versions, raw PostgreSQL/MariaDB dumps, thumbnails, archives, omitted recovery targets, startup, atomic snapshots, hostile filesystems, automatic repair, authenticated identity from digests, production recovery, independent operator/adoption evidence or tested WSL/macOS support; signatures bind evidence bytes to supplied trust inputs ([details](SECURITY.md)).
 
 Security: [input and signing contracts](SECURITY.md).
 Contributing: [reproduction commands](docs/CONTRIBUTING.md); [compatibility and size measurements](docs/COMPATIBILITY.md); [operator comparison protocol](experiments/operator_trial/README.md).
