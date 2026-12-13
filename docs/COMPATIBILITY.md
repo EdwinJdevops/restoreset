@@ -11,9 +11,11 @@ python3 -m venv .venv
 .venv/bin/restoreset inspect export-evidence/evidence.rl
 ```
 
-Both commands exit `0` for the two matching originals in the captured export. Evidence output directories must be outside frozen input directories. `scan-export` uses `metadata.json:version`, `documents.document` records, `__exported_file_name__`, and `fields.checksum` from a non-split export. Other application metadata is not imported into the evidence graph; original contents are read to compute digests ([adapter](../python/restoreset_cli/exporter.py), [actual exporter runs](../experiments/export_compatibility/capture/results.json)).
+Both commands exit `0` for the two matching originals in the captured v2.20.15 export. Evidence output directories must be outside frozen input directories. `scan-export` uses `metadata.json:version`, `documents.document` records, `__exported_file_name__`, and `fields.checksum` from a non-split export. Other application metadata is not imported into the evidence graph; original contents are read to compute digests ([adapter](../python/restoreset_cli/exporter.py), [actual exporter runs](../experiments/export_compatibility/capture/results.json)).
 
-Flat and folder-prefixed v2.20.15 exports are tested. Archive and thumbnail references are not validated. An export's unreferenced assets are not classified as orphan originals, because its metadata, thumbnails, archives and originals can share a directory. Missing files produce conflicts without diagnosing why they are missing.
+The [backend experiment](../experiments/export_compatibility/backends-2026-12-13/results.json) runs unmodified v2.20.15 and v3.6.0 exporters against SQLite and PostgreSQL 16.11: eight flat/folder-prefixed exports and 32 matching/missing/flipped/truncated cases, with four synthetic documents per export. `inspect` reopens each graph and checks all four witness paths; `locate` finds a checksum-matching copy for each injected failure without changing the inputs ([replay](../experiments/export_compatibility/check_backends.py)).
+
+Version 2.20.15 requires a 32-character MD5 and `storage_type=unencrypted`; version 3.6.0 requires a 64-character SHA-256 and no legacy `storage_type` field. Unknown versions, additional/encrypted metadata, and version/digest mismatches exit `2` without evidence output ([tests](../native/test_export_backends.py)). Raw PostgreSQL/MariaDB dumps and other export versions remain unsupported. Archive and thumbnail references are not validated. An export's unreferenced assets are not classified as orphan originals, because metadata, thumbnails, archives and originals can share a directory. Missing files produce conflicts without diagnosing why they are missing.
 
 ## Native profiles
 
@@ -41,6 +43,13 @@ The [native run](../experiments/scale/runs/2026-12-12/results.json) scans 124, 5
 ```
 
 The tests reject 1025 documents without emitting partial evidence, preserve the 124-document default, and sign/verify a certificate containing all 1024 document checks. Relate import now uses one node batch and one edge batch; the existing classification and witness tests still apply. No speedup over the previous importer is claimed.
+
+The [124-document byte run](../experiments/scale/runs/2026-12-13-byte-scale/results.json) uses 1 MiB originals; the [1024-document byte run](../experiments/scale/runs/2026-12-13-count-bytes/results.json) uses 64 KiB originals. Both preserve input hashes, inspect every document witness and locate all three injected failures; stdout/stderr are retained beside each result. These files are generated text, with three deliberately missing/changed inputs, not production documents. The [byte-limit tests](../native/test_byte_budgets.py) accept a 64 MiB file, reject 64 MiB + 1 byte before evidence output, and check the shared inventory-read budget.
+
+```sh
+.venv/bin/python experiments/scale/run.py --output /tmp/restoreset-byte-scale --sizes 124 --bytes-per-document 1048576
+.venv/bin/python experiments/scale/run.py --output /tmp/restoreset-count-bytes --sizes 1024 --bytes-per-document 65536
+```
 
 ## Operator evidence
 

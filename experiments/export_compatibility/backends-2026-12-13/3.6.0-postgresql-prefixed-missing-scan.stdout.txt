@@ -1,0 +1,29 @@
+RestoreSet | offline recovery evidence
+Scope: 4 checks, stored SHA-256 vs actual file, read-only.
+Result: CONFLICT
+4 documents | 3 match | 1 fail
+
+CONFLICT  document:1
+  required: 7c2228e8753f614f9253d5885cc60bbeca00abe36de4d0a07df0abb64e823447
+  observed: absent
+  source:   manifest.json:documents.document:pk=1 -> originals/2026-12-13 Backend document 1.txt; SHA256 from export fields.checksum
+  witness:  paperless / database / document:1
+
+CHECKS PASS  document:2
+  required: 58f92f42977120bcdf83545dce7b03e5d0e07a4e77c188d486e17fe54c64cef8
+  observed: 58f92f42977120bcdf83545dce7b03e5d0e07a4e77c188d486e17fe54c64cef8
+  source:   manifest.json:documents.document:pk=2 -> originals/2026-12-13 Backend document 2.txt; SHA256 from export fields.checksum
+  witness:  paperless / database / document:2
+
+CHECKS PASS  document:3
+  required: 41aedb98b8693261b5dc1f1be856887aae63da5318e563f1481f581a0270d07e
+  observed: 41aedb98b8693261b5dc1f1be856887aae63da5318e563f1481f581a0270d07e
+  source:   manifest.json:documents.document:pk=3 -> originals/2026-12-13 Backend document 3.txt; SHA256 from export fields.checksum
+  witness:  paperless / database / document:3
+
+CHECKS PASS  document:4
+  required: 81fedb3f50aeef939c6ed84d21622513d1d0b845d2576dfb8f6b14bbd930bd69
+  observed: 81fedb3f50aeef939c6ed84d21622513d1d0b845d2576dfb8f6b14bbd930bd69
+  source:   manifest.json:documents.document:pk=4 -> originals/2026-12-13 Backend document 4.txt; SHA256 from export fields.checksum
+  witness:  paperless / database / document:4
+Evidence written: /tmp/rs-pg-x62f449b/3.6.0-postgresql-prefixed-missing-evidence

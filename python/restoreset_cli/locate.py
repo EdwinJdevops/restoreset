@@ -36,12 +36,13 @@ def locate(evidence: Path, backups: list[Path]) -> dict:
         if check["status"] == "compatible" or not check["id"].startswith("document:"):
             continue
         expected = check["expected"]
-        if not re.fullmatch(r"[0-9a-f]{32}", expected):
+        algorithm = "md5" if re.fullmatch(r"[0-9a-f]{32}", expected) else "sha256" if re.fullmatch(r"[0-9a-f]{64}", expected) else None
+        if algorithm is None:
             raise ValueError("failing document requires a supported expected digest")
         matches = []
         for index in indexes:
             for name, hashes in index["files"].items():
-                if hashes["md5"] == expected:
+                if hashes[algorithm] == expected:
                     matches.append({"backup": index["backup"], "captured_at": index["captured_at"], "path": (Path(index["originals"])/name).as_posix(), **hashes})
         if not matches:
             plans.append({"document": check["id"], "status": "not_found", "message": "no good copy found", "selected": None})
@@ -50,12 +51,12 @@ def locate(evidence: Path, backups: list[Path]) -> dict:
         candidates = sorted([match for match in matches if timestamp(match["captured_at"]) == newest], key=lambda x: (x["backup"], x["path"]))
         ambiguous = len({match["sha256"] for match in candidates}) > 1
         plans.append({"document": check["id"], "status": "ambiguous" if ambiguous else "candidate",
-                      "message": "matching MD5 has differing content; no selection" if ambiguous else "newest checksum-matching candidate",
+                      "message": f"matching {algorithm.upper()} has differing content; no selection" if ambiguous else "newest checksum-matching candidate",
                       "selected": None if ambiguous else candidates[0], "equally_new_candidates": candidates,
-                      "comparison_basis": "supplied MD5 only; observed SHA-256 separates known differing candidates"})
+                      "comparison_basis": "supplied MD5 only; observed SHA-256 separates known differing candidates" if algorithm == "md5" else "supplied SHA-256 matched to observed backup SHA-256"})
     return {"format": "restoreset-locate-v1", "read_only": True, "repair_authorized": False, "plan": plans,
             "indexes": indexes, "input_bytes": total,
-            "limits": "captured_at is supplied metadata; MD5 matches do not authenticate identity; no copy is performed; not_found is limited to the supplied backups"}
+            "limits": "captured_at is supplied metadata; digest matches do not authenticate identity; no copy is performed; not_found is limited to the supplied backups"}
 
 
 def text_plan(result: dict) -> str:

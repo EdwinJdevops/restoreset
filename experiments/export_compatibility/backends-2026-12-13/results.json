@@ -1,0 +1,2274 @@
+{
+  "format": "restoreset-backend-exports-v1",
+  "upstream_commits": {
+    "2.20.15": "05e48b23166df7c7afe6f329b460b0511a89496c",
+    "3.6.0": "a678ab4ad0b1806044dbde9bab0c51f6ac9f8ad0"
+  },
+  "input_kind": "four synthetic text documents seeded through Django models; no ingestion or production data",
+  "records": [
+    {
+      "label": "postgres-version",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.tools/postgres/bin/postgres",
+        "--version"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "postgres-version.stdout.txt",
+      "stderr": "postgres-version.stderr.txt"
+    },
+    {
+      "label": "initdb",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.tools/postgres/bin/initdb",
+        "-D",
+        "/tmp/rs-pg-x62f449b/cluster",
+        "-U",
+        "rs_gate",
+        "--auth-local=trust",
+        "--auth-host=scram-sha-256",
+        "--pwfile",
+        "/tmp/rs-pg-x62f449b/password",
+        "--encoding=UTF8",
+        "--locale=C"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "initdb.stdout.txt",
+      "stderr": "initdb.stderr.txt"
+    },
+    {
+      "label": "postgres-start",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.tools/postgres/bin/pg_ctl",
+        "-D",
+        "/tmp/rs-pg-x62f449b/cluster",
+        "-l",
+        "/tmp/rs-pg-x62f449b/postgres.log",
+        "-o",
+        "-F -k '' -h 127.0.0.1 -p 55107",
+        "-w",
+        "start"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "postgres-start.stdout.txt",
+      "stderr": "postgres-start.stderr.txt"
+    },
+    {
+      "label": "2.20.15-sqlite-seed",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.tools/paperless-v2/.venv/bin/python",
+        "/workspace/scratch/1e6ae47c5616/restoreset/experiments/export_compatibility/backend_worker.py",
+        "--output",
+        "/workspace/scratch/1e6ae47c5616/restoreset/experiments/export_compatibility/backends-2026-12-13/2.20.15-sqlite-seed.json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "2.20.15-sqlite-seed.stdout.txt",
+      "stderr": "2.20.15-sqlite-seed.stderr.txt"
+    },
+    {
+      "label": "2.20.15-sqlite-flat-export",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.tools/paperless-v2/.venv/bin/python",
+        "/workspace/scratch/1e6ae47c5616/restoreset/.tools/paperless-v2/src/manage.py",
+        "document_exporter",
+        "/workspace/scratch/1e6ae47c5616/restoreset/experiments/export_compatibility/backends-2026-12-13/2.20.15-sqlite-flat",
+        "--no-progress-bar"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "2.20.15-sqlite-flat-export.stdout.txt",
+      "stderr": "2.20.15-sqlite-flat-export.stderr.txt"
+    },
+    {
+      "label": "2.20.15-sqlite-flat-matching-scan",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "scan-export",
+        "--export",
+        "/tmp/rs-pg-x62f449b/2.20.15-sqlite-flat-matching-input",
+        "--output",
+        "/tmp/rs-pg-x62f449b/2.20.15-sqlite-flat-matching-evidence"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "2.20.15-sqlite-flat-matching-scan.stdout.txt",
+      "stderr": "2.20.15-sqlite-flat-matching-scan.stderr.txt"
+    },
+    {
+      "label": "2.20.15-sqlite-flat-matching-inspect",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "inspect",
+        "/tmp/rs-pg-x62f449b/2.20.15-sqlite-flat-matching-evidence/evidence.rl",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "2.20.15-sqlite-flat-matching-inspect.stdout.txt",
+      "stderr": "2.20.15-sqlite-flat-matching-inspect.stderr.txt"
+    },
+    {
+      "label": "2.20.15-sqlite-flat-matching-locate",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "locate",
+        "--evidence",
+        "/tmp/rs-pg-x62f449b/2.20.15-sqlite-flat-matching-evidence",
+        "--backups",
+        "/tmp/rs-pg-x62f449b/2.20.15-sqlite-flat-backup",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "2.20.15-sqlite-flat-matching-locate.stdout.txt",
+      "stderr": "2.20.15-sqlite-flat-matching-locate.stderr.txt"
+    },
+    {
+      "label": "2.20.15-sqlite-flat-missing-scan",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "scan-export",
+        "--export",
+        "/tmp/rs-pg-x62f449b/2.20.15-sqlite-flat-missing-input",
+        "--output",
+        "/tmp/rs-pg-x62f449b/2.20.15-sqlite-flat-missing-evidence"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "2.20.15-sqlite-flat-missing-scan.stdout.txt",
+      "stderr": "2.20.15-sqlite-flat-missing-scan.stderr.txt"
+    },
+    {
+      "label": "2.20.15-sqlite-flat-missing-inspect",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "inspect",
+        "/tmp/rs-pg-x62f449b/2.20.15-sqlite-flat-missing-evidence/evidence.rl",
+        "--format",
+        "json"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "2.20.15-sqlite-flat-missing-inspect.stdout.txt",
+      "stderr": "2.20.15-sqlite-flat-missing-inspect.stderr.txt"
+    },
+    {
+      "label": "2.20.15-sqlite-flat-missing-locate",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "locate",
+        "--evidence",
+        "/tmp/rs-pg-x62f449b/2.20.15-sqlite-flat-missing-evidence",
+        "--backups",
+        "/tmp/rs-pg-x62f449b/2.20.15-sqlite-flat-backup",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "2.20.15-sqlite-flat-missing-locate.stdout.txt",
+      "stderr": "2.20.15-sqlite-flat-missing-locate.stderr.txt"
+    },
+    {
+      "label": "2.20.15-sqlite-flat-flipped-scan",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "scan-export",
+        "--export",
+        "/tmp/rs-pg-x62f449b/2.20.15-sqlite-flat-flipped-input",
+        "--output",
+        "/tmp/rs-pg-x62f449b/2.20.15-sqlite-flat-flipped-evidence"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "2.20.15-sqlite-flat-flipped-scan.stdout.txt",
+      "stderr": "2.20.15-sqlite-flat-flipped-scan.stderr.txt"
+    },
+    {
+      "label": "2.20.15-sqlite-flat-flipped-inspect",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "inspect",
+        "/tmp/rs-pg-x62f449b/2.20.15-sqlite-flat-flipped-evidence/evidence.rl",
+        "--format",
+        "json"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "2.20.15-sqlite-flat-flipped-inspect.stdout.txt",
+      "stderr": "2.20.15-sqlite-flat-flipped-inspect.stderr.txt"
+    },
+    {
+      "label": "2.20.15-sqlite-flat-flipped-locate",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "locate",
+        "--evidence",
+        "/tmp/rs-pg-x62f449b/2.20.15-sqlite-flat-flipped-evidence",
+        "--backups",
+        "/tmp/rs-pg-x62f449b/2.20.15-sqlite-flat-backup",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "2.20.15-sqlite-flat-flipped-locate.stdout.txt",
+      "stderr": "2.20.15-sqlite-flat-flipped-locate.stderr.txt"
+    },
+    {
+      "label": "2.20.15-sqlite-flat-truncated-scan",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "scan-export",
+        "--export",
+        "/tmp/rs-pg-x62f449b/2.20.15-sqlite-flat-truncated-input",
+        "--output",
+        "/tmp/rs-pg-x62f449b/2.20.15-sqlite-flat-truncated-evidence"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "2.20.15-sqlite-flat-truncated-scan.stdout.txt",
+      "stderr": "2.20.15-sqlite-flat-truncated-scan.stderr.txt"
+    },
+    {
+      "label": "2.20.15-sqlite-flat-truncated-inspect",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "inspect",
+        "/tmp/rs-pg-x62f449b/2.20.15-sqlite-flat-truncated-evidence/evidence.rl",
+        "--format",
+        "json"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "2.20.15-sqlite-flat-truncated-inspect.stdout.txt",
+      "stderr": "2.20.15-sqlite-flat-truncated-inspect.stderr.txt"
+    },
+    {
+      "label": "2.20.15-sqlite-flat-truncated-locate",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "locate",
+        "--evidence",
+        "/tmp/rs-pg-x62f449b/2.20.15-sqlite-flat-truncated-evidence",
+        "--backups",
+        "/tmp/rs-pg-x62f449b/2.20.15-sqlite-flat-backup",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "2.20.15-sqlite-flat-truncated-locate.stdout.txt",
+      "stderr": "2.20.15-sqlite-flat-truncated-locate.stderr.txt"
+    },
+    {
+      "label": "2.20.15-sqlite-prefixed-export",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.tools/paperless-v2/.venv/bin/python",
+        "/workspace/scratch/1e6ae47c5616/restoreset/.tools/paperless-v2/src/manage.py",
+        "document_exporter",
+        "/workspace/scratch/1e6ae47c5616/restoreset/experiments/export_compatibility/backends-2026-12-13/2.20.15-sqlite-prefixed",
+        "--no-progress-bar",
+        "--use-folder-prefix"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "2.20.15-sqlite-prefixed-export.stdout.txt",
+      "stderr": "2.20.15-sqlite-prefixed-export.stderr.txt"
+    },
+    {
+      "label": "2.20.15-sqlite-prefixed-matching-scan",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "scan-export",
+        "--export",
+        "/tmp/rs-pg-x62f449b/2.20.15-sqlite-prefixed-matching-input",
+        "--output",
+        "/tmp/rs-pg-x62f449b/2.20.15-sqlite-prefixed-matching-evidence"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "2.20.15-sqlite-prefixed-matching-scan.stdout.txt",
+      "stderr": "2.20.15-sqlite-prefixed-matching-scan.stderr.txt"
+    },
+    {
+      "label": "2.20.15-sqlite-prefixed-matching-inspect",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "inspect",
+        "/tmp/rs-pg-x62f449b/2.20.15-sqlite-prefixed-matching-evidence/evidence.rl",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "2.20.15-sqlite-prefixed-matching-inspect.stdout.txt",
+      "stderr": "2.20.15-sqlite-prefixed-matching-inspect.stderr.txt"
+    },
+    {
+      "label": "2.20.15-sqlite-prefixed-matching-locate",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "locate",
+        "--evidence",
+        "/tmp/rs-pg-x62f449b/2.20.15-sqlite-prefixed-matching-evidence",
+        "--backups",
+        "/tmp/rs-pg-x62f449b/2.20.15-sqlite-prefixed-backup",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "2.20.15-sqlite-prefixed-matching-locate.stdout.txt",
+      "stderr": "2.20.15-sqlite-prefixed-matching-locate.stderr.txt"
+    },
+    {
+      "label": "2.20.15-sqlite-prefixed-missing-scan",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "scan-export",
+        "--export",
+        "/tmp/rs-pg-x62f449b/2.20.15-sqlite-prefixed-missing-input",
+        "--output",
+        "/tmp/rs-pg-x62f449b/2.20.15-sqlite-prefixed-missing-evidence"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "2.20.15-sqlite-prefixed-missing-scan.stdout.txt",
+      "stderr": "2.20.15-sqlite-prefixed-missing-scan.stderr.txt"
+    },
+    {
+      "label": "2.20.15-sqlite-prefixed-missing-inspect",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "inspect",
+        "/tmp/rs-pg-x62f449b/2.20.15-sqlite-prefixed-missing-evidence/evidence.rl",
+        "--format",
+        "json"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "2.20.15-sqlite-prefixed-missing-inspect.stdout.txt",
+      "stderr": "2.20.15-sqlite-prefixed-missing-inspect.stderr.txt"
+    },
+    {
+      "label": "2.20.15-sqlite-prefixed-missing-locate",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "locate",
+        "--evidence",
+        "/tmp/rs-pg-x62f449b/2.20.15-sqlite-prefixed-missing-evidence",
+        "--backups",
+        "/tmp/rs-pg-x62f449b/2.20.15-sqlite-prefixed-backup",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "2.20.15-sqlite-prefixed-missing-locate.stdout.txt",
+      "stderr": "2.20.15-sqlite-prefixed-missing-locate.stderr.txt"
+    },
+    {
+      "label": "2.20.15-sqlite-prefixed-flipped-scan",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "scan-export",
+        "--export",
+        "/tmp/rs-pg-x62f449b/2.20.15-sqlite-prefixed-flipped-input",
+        "--output",
+        "/tmp/rs-pg-x62f449b/2.20.15-sqlite-prefixed-flipped-evidence"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "2.20.15-sqlite-prefixed-flipped-scan.stdout.txt",
+      "stderr": "2.20.15-sqlite-prefixed-flipped-scan.stderr.txt"
+    },
+    {
+      "label": "2.20.15-sqlite-prefixed-flipped-inspect",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "inspect",
+        "/tmp/rs-pg-x62f449b/2.20.15-sqlite-prefixed-flipped-evidence/evidence.rl",
+        "--format",
+        "json"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "2.20.15-sqlite-prefixed-flipped-inspect.stdout.txt",
+      "stderr": "2.20.15-sqlite-prefixed-flipped-inspect.stderr.txt"
+    },
+    {
+      "label": "2.20.15-sqlite-prefixed-flipped-locate",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "locate",
+        "--evidence",
+        "/tmp/rs-pg-x62f449b/2.20.15-sqlite-prefixed-flipped-evidence",
+        "--backups",
+        "/tmp/rs-pg-x62f449b/2.20.15-sqlite-prefixed-backup",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "2.20.15-sqlite-prefixed-flipped-locate.stdout.txt",
+      "stderr": "2.20.15-sqlite-prefixed-flipped-locate.stderr.txt"
+    },
+    {
+      "label": "2.20.15-sqlite-prefixed-truncated-scan",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "scan-export",
+        "--export",
+        "/tmp/rs-pg-x62f449b/2.20.15-sqlite-prefixed-truncated-input",
+        "--output",
+        "/tmp/rs-pg-x62f449b/2.20.15-sqlite-prefixed-truncated-evidence"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "2.20.15-sqlite-prefixed-truncated-scan.stdout.txt",
+      "stderr": "2.20.15-sqlite-prefixed-truncated-scan.stderr.txt"
+    },
+    {
+      "label": "2.20.15-sqlite-prefixed-truncated-inspect",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "inspect",
+        "/tmp/rs-pg-x62f449b/2.20.15-sqlite-prefixed-truncated-evidence/evidence.rl",
+        "--format",
+        "json"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "2.20.15-sqlite-prefixed-truncated-inspect.stdout.txt",
+      "stderr": "2.20.15-sqlite-prefixed-truncated-inspect.stderr.txt"
+    },
+    {
+      "label": "2.20.15-sqlite-prefixed-truncated-locate",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "locate",
+        "--evidence",
+        "/tmp/rs-pg-x62f449b/2.20.15-sqlite-prefixed-truncated-evidence",
+        "--backups",
+        "/tmp/rs-pg-x62f449b/2.20.15-sqlite-prefixed-backup",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "2.20.15-sqlite-prefixed-truncated-locate.stdout.txt",
+      "stderr": "2.20.15-sqlite-prefixed-truncated-locate.stderr.txt"
+    },
+    {
+      "label": "2.20.15-postgresql-createdb",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.tools/postgres/bin/createdb",
+        "rs_22015"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "2.20.15-postgresql-createdb.stdout.txt",
+      "stderr": "2.20.15-postgresql-createdb.stderr.txt"
+    },
+    {
+      "label": "2.20.15-postgresql-seed",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.tools/paperless-v2/.venv/bin/python",
+        "/workspace/scratch/1e6ae47c5616/restoreset/experiments/export_compatibility/backend_worker.py",
+        "--output",
+        "/workspace/scratch/1e6ae47c5616/restoreset/experiments/export_compatibility/backends-2026-12-13/2.20.15-postgresql-seed.json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "2.20.15-postgresql-seed.stdout.txt",
+      "stderr": "2.20.15-postgresql-seed.stderr.txt"
+    },
+    {
+      "label": "2.20.15-postgresql-flat-export",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.tools/paperless-v2/.venv/bin/python",
+        "/workspace/scratch/1e6ae47c5616/restoreset/.tools/paperless-v2/src/manage.py",
+        "document_exporter",
+        "/workspace/scratch/1e6ae47c5616/restoreset/experiments/export_compatibility/backends-2026-12-13/2.20.15-postgresql-flat",
+        "--no-progress-bar"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "2.20.15-postgresql-flat-export.stdout.txt",
+      "stderr": "2.20.15-postgresql-flat-export.stderr.txt"
+    },
+    {
+      "label": "2.20.15-postgresql-flat-matching-scan",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "scan-export",
+        "--export",
+        "/tmp/rs-pg-x62f449b/2.20.15-postgresql-flat-matching-input",
+        "--output",
+        "/tmp/rs-pg-x62f449b/2.20.15-postgresql-flat-matching-evidence"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "2.20.15-postgresql-flat-matching-scan.stdout.txt",
+      "stderr": "2.20.15-postgresql-flat-matching-scan.stderr.txt"
+    },
+    {
+      "label": "2.20.15-postgresql-flat-matching-inspect",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "inspect",
+        "/tmp/rs-pg-x62f449b/2.20.15-postgresql-flat-matching-evidence/evidence.rl",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "2.20.15-postgresql-flat-matching-inspect.stdout.txt",
+      "stderr": "2.20.15-postgresql-flat-matching-inspect.stderr.txt"
+    },
+    {
+      "label": "2.20.15-postgresql-flat-matching-locate",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "locate",
+        "--evidence",
+        "/tmp/rs-pg-x62f449b/2.20.15-postgresql-flat-matching-evidence",
+        "--backups",
+        "/tmp/rs-pg-x62f449b/2.20.15-postgresql-flat-backup",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "2.20.15-postgresql-flat-matching-locate.stdout.txt",
+      "stderr": "2.20.15-postgresql-flat-matching-locate.stderr.txt"
+    },
+    {
+      "label": "2.20.15-postgresql-flat-missing-scan",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "scan-export",
+        "--export",
+        "/tmp/rs-pg-x62f449b/2.20.15-postgresql-flat-missing-input",
+        "--output",
+        "/tmp/rs-pg-x62f449b/2.20.15-postgresql-flat-missing-evidence"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "2.20.15-postgresql-flat-missing-scan.stdout.txt",
+      "stderr": "2.20.15-postgresql-flat-missing-scan.stderr.txt"
+    },
+    {
+      "label": "2.20.15-postgresql-flat-missing-inspect",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "inspect",
+        "/tmp/rs-pg-x62f449b/2.20.15-postgresql-flat-missing-evidence/evidence.rl",
+        "--format",
+        "json"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "2.20.15-postgresql-flat-missing-inspect.stdout.txt",
+      "stderr": "2.20.15-postgresql-flat-missing-inspect.stderr.txt"
+    },
+    {
+      "label": "2.20.15-postgresql-flat-missing-locate",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "locate",
+        "--evidence",
+        "/tmp/rs-pg-x62f449b/2.20.15-postgresql-flat-missing-evidence",
+        "--backups",
+        "/tmp/rs-pg-x62f449b/2.20.15-postgresql-flat-backup",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "2.20.15-postgresql-flat-missing-locate.stdout.txt",
+      "stderr": "2.20.15-postgresql-flat-missing-locate.stderr.txt"
+    },
+    {
+      "label": "2.20.15-postgresql-flat-flipped-scan",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "scan-export",
+        "--export",
+        "/tmp/rs-pg-x62f449b/2.20.15-postgresql-flat-flipped-input",
+        "--output",
+        "/tmp/rs-pg-x62f449b/2.20.15-postgresql-flat-flipped-evidence"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "2.20.15-postgresql-flat-flipped-scan.stdout.txt",
+      "stderr": "2.20.15-postgresql-flat-flipped-scan.stderr.txt"
+    },
+    {
+      "label": "2.20.15-postgresql-flat-flipped-inspect",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "inspect",
+        "/tmp/rs-pg-x62f449b/2.20.15-postgresql-flat-flipped-evidence/evidence.rl",
+        "--format",
+        "json"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "2.20.15-postgresql-flat-flipped-inspect.stdout.txt",
+      "stderr": "2.20.15-postgresql-flat-flipped-inspect.stderr.txt"
+    },
+    {
+      "label": "2.20.15-postgresql-flat-flipped-locate",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "locate",
+        "--evidence",
+        "/tmp/rs-pg-x62f449b/2.20.15-postgresql-flat-flipped-evidence",
+        "--backups",
+        "/tmp/rs-pg-x62f449b/2.20.15-postgresql-flat-backup",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "2.20.15-postgresql-flat-flipped-locate.stdout.txt",
+      "stderr": "2.20.15-postgresql-flat-flipped-locate.stderr.txt"
+    },
+    {
+      "label": "2.20.15-postgresql-flat-truncated-scan",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "scan-export",
+        "--export",
+        "/tmp/rs-pg-x62f449b/2.20.15-postgresql-flat-truncated-input",
+        "--output",
+        "/tmp/rs-pg-x62f449b/2.20.15-postgresql-flat-truncated-evidence"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "2.20.15-postgresql-flat-truncated-scan.stdout.txt",
+      "stderr": "2.20.15-postgresql-flat-truncated-scan.stderr.txt"
+    },
+    {
+      "label": "2.20.15-postgresql-flat-truncated-inspect",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "inspect",
+        "/tmp/rs-pg-x62f449b/2.20.15-postgresql-flat-truncated-evidence/evidence.rl",
+        "--format",
+        "json"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "2.20.15-postgresql-flat-truncated-inspect.stdout.txt",
+      "stderr": "2.20.15-postgresql-flat-truncated-inspect.stderr.txt"
+    },
+    {
+      "label": "2.20.15-postgresql-flat-truncated-locate",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "locate",
+        "--evidence",
+        "/tmp/rs-pg-x62f449b/2.20.15-postgresql-flat-truncated-evidence",
+        "--backups",
+        "/tmp/rs-pg-x62f449b/2.20.15-postgresql-flat-backup",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "2.20.15-postgresql-flat-truncated-locate.stdout.txt",
+      "stderr": "2.20.15-postgresql-flat-truncated-locate.stderr.txt"
+    },
+    {
+      "label": "2.20.15-postgresql-prefixed-export",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.tools/paperless-v2/.venv/bin/python",
+        "/workspace/scratch/1e6ae47c5616/restoreset/.tools/paperless-v2/src/manage.py",
+        "document_exporter",
+        "/workspace/scratch/1e6ae47c5616/restoreset/experiments/export_compatibility/backends-2026-12-13/2.20.15-postgresql-prefixed",
+        "--no-progress-bar",
+        "--use-folder-prefix"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "2.20.15-postgresql-prefixed-export.stdout.txt",
+      "stderr": "2.20.15-postgresql-prefixed-export.stderr.txt"
+    },
+    {
+      "label": "2.20.15-postgresql-prefixed-matching-scan",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "scan-export",
+        "--export",
+        "/tmp/rs-pg-x62f449b/2.20.15-postgresql-prefixed-matching-input",
+        "--output",
+        "/tmp/rs-pg-x62f449b/2.20.15-postgresql-prefixed-matching-evidence"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "2.20.15-postgresql-prefixed-matching-scan.stdout.txt",
+      "stderr": "2.20.15-postgresql-prefixed-matching-scan.stderr.txt"
+    },
+    {
+      "label": "2.20.15-postgresql-prefixed-matching-inspect",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "inspect",
+        "/tmp/rs-pg-x62f449b/2.20.15-postgresql-prefixed-matching-evidence/evidence.rl",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "2.20.15-postgresql-prefixed-matching-inspect.stdout.txt",
+      "stderr": "2.20.15-postgresql-prefixed-matching-inspect.stderr.txt"
+    },
+    {
+      "label": "2.20.15-postgresql-prefixed-matching-locate",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "locate",
+        "--evidence",
+        "/tmp/rs-pg-x62f449b/2.20.15-postgresql-prefixed-matching-evidence",
+        "--backups",
+        "/tmp/rs-pg-x62f449b/2.20.15-postgresql-prefixed-backup",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "2.20.15-postgresql-prefixed-matching-locate.stdout.txt",
+      "stderr": "2.20.15-postgresql-prefixed-matching-locate.stderr.txt"
+    },
+    {
+      "label": "2.20.15-postgresql-prefixed-missing-scan",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "scan-export",
+        "--export",
+        "/tmp/rs-pg-x62f449b/2.20.15-postgresql-prefixed-missing-input",
+        "--output",
+        "/tmp/rs-pg-x62f449b/2.20.15-postgresql-prefixed-missing-evidence"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "2.20.15-postgresql-prefixed-missing-scan.stdout.txt",
+      "stderr": "2.20.15-postgresql-prefixed-missing-scan.stderr.txt"
+    },
+    {
+      "label": "2.20.15-postgresql-prefixed-missing-inspect",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "inspect",
+        "/tmp/rs-pg-x62f449b/2.20.15-postgresql-prefixed-missing-evidence/evidence.rl",
+        "--format",
+        "json"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "2.20.15-postgresql-prefixed-missing-inspect.stdout.txt",
+      "stderr": "2.20.15-postgresql-prefixed-missing-inspect.stderr.txt"
+    },
+    {
+      "label": "2.20.15-postgresql-prefixed-missing-locate",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "locate",
+        "--evidence",
+        "/tmp/rs-pg-x62f449b/2.20.15-postgresql-prefixed-missing-evidence",
+        "--backups",
+        "/tmp/rs-pg-x62f449b/2.20.15-postgresql-prefixed-backup",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "2.20.15-postgresql-prefixed-missing-locate.stdout.txt",
+      "stderr": "2.20.15-postgresql-prefixed-missing-locate.stderr.txt"
+    },
+    {
+      "label": "2.20.15-postgresql-prefixed-flipped-scan",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "scan-export",
+        "--export",
+        "/tmp/rs-pg-x62f449b/2.20.15-postgresql-prefixed-flipped-input",
+        "--output",
+        "/tmp/rs-pg-x62f449b/2.20.15-postgresql-prefixed-flipped-evidence"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "2.20.15-postgresql-prefixed-flipped-scan.stdout.txt",
+      "stderr": "2.20.15-postgresql-prefixed-flipped-scan.stderr.txt"
+    },
+    {
+      "label": "2.20.15-postgresql-prefixed-flipped-inspect",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "inspect",
+        "/tmp/rs-pg-x62f449b/2.20.15-postgresql-prefixed-flipped-evidence/evidence.rl",
+        "--format",
+        "json"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "2.20.15-postgresql-prefixed-flipped-inspect.stdout.txt",
+      "stderr": "2.20.15-postgresql-prefixed-flipped-inspect.stderr.txt"
+    },
+    {
+      "label": "2.20.15-postgresql-prefixed-flipped-locate",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "locate",
+        "--evidence",
+        "/tmp/rs-pg-x62f449b/2.20.15-postgresql-prefixed-flipped-evidence",
+        "--backups",
+        "/tmp/rs-pg-x62f449b/2.20.15-postgresql-prefixed-backup",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "2.20.15-postgresql-prefixed-flipped-locate.stdout.txt",
+      "stderr": "2.20.15-postgresql-prefixed-flipped-locate.stderr.txt"
+    },
+    {
+      "label": "2.20.15-postgresql-prefixed-truncated-scan",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "scan-export",
+        "--export",
+        "/tmp/rs-pg-x62f449b/2.20.15-postgresql-prefixed-truncated-input",
+        "--output",
+        "/tmp/rs-pg-x62f449b/2.20.15-postgresql-prefixed-truncated-evidence"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "2.20.15-postgresql-prefixed-truncated-scan.stdout.txt",
+      "stderr": "2.20.15-postgresql-prefixed-truncated-scan.stderr.txt"
+    },
+    {
+      "label": "2.20.15-postgresql-prefixed-truncated-inspect",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "inspect",
+        "/tmp/rs-pg-x62f449b/2.20.15-postgresql-prefixed-truncated-evidence/evidence.rl",
+        "--format",
+        "json"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "2.20.15-postgresql-prefixed-truncated-inspect.stdout.txt",
+      "stderr": "2.20.15-postgresql-prefixed-truncated-inspect.stderr.txt"
+    },
+    {
+      "label": "2.20.15-postgresql-prefixed-truncated-locate",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "locate",
+        "--evidence",
+        "/tmp/rs-pg-x62f449b/2.20.15-postgresql-prefixed-truncated-evidence",
+        "--backups",
+        "/tmp/rs-pg-x62f449b/2.20.15-postgresql-prefixed-backup",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "2.20.15-postgresql-prefixed-truncated-locate.stdout.txt",
+      "stderr": "2.20.15-postgresql-prefixed-truncated-locate.stderr.txt"
+    },
+    {
+      "label": "3.6.0-sqlite-seed",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.tools/paperless-v3/.venv/bin/python",
+        "/workspace/scratch/1e6ae47c5616/restoreset/experiments/export_compatibility/backend_worker.py",
+        "--output",
+        "/workspace/scratch/1e6ae47c5616/restoreset/experiments/export_compatibility/backends-2026-12-13/3.6.0-sqlite-seed.json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "3.6.0-sqlite-seed.stdout.txt",
+      "stderr": "3.6.0-sqlite-seed.stderr.txt"
+    },
+    {
+      "label": "3.6.0-sqlite-flat-export",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.tools/paperless-v3/.venv/bin/python",
+        "/workspace/scratch/1e6ae47c5616/restoreset/.tools/paperless-v3/src/manage.py",
+        "document_exporter",
+        "/workspace/scratch/1e6ae47c5616/restoreset/experiments/export_compatibility/backends-2026-12-13/3.6.0-sqlite-flat",
+        "--no-progress-bar"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "3.6.0-sqlite-flat-export.stdout.txt",
+      "stderr": "3.6.0-sqlite-flat-export.stderr.txt"
+    },
+    {
+      "label": "3.6.0-sqlite-flat-matching-scan",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "scan-export",
+        "--export",
+        "/tmp/rs-pg-x62f449b/3.6.0-sqlite-flat-matching-input",
+        "--output",
+        "/tmp/rs-pg-x62f449b/3.6.0-sqlite-flat-matching-evidence"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "3.6.0-sqlite-flat-matching-scan.stdout.txt",
+      "stderr": "3.6.0-sqlite-flat-matching-scan.stderr.txt"
+    },
+    {
+      "label": "3.6.0-sqlite-flat-matching-inspect",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "inspect",
+        "/tmp/rs-pg-x62f449b/3.6.0-sqlite-flat-matching-evidence/evidence.rl",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "3.6.0-sqlite-flat-matching-inspect.stdout.txt",
+      "stderr": "3.6.0-sqlite-flat-matching-inspect.stderr.txt"
+    },
+    {
+      "label": "3.6.0-sqlite-flat-matching-locate",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "locate",
+        "--evidence",
+        "/tmp/rs-pg-x62f449b/3.6.0-sqlite-flat-matching-evidence",
+        "--backups",
+        "/tmp/rs-pg-x62f449b/3.6.0-sqlite-flat-backup",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "3.6.0-sqlite-flat-matching-locate.stdout.txt",
+      "stderr": "3.6.0-sqlite-flat-matching-locate.stderr.txt"
+    },
+    {
+      "label": "3.6.0-sqlite-flat-missing-scan",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "scan-export",
+        "--export",
+        "/tmp/rs-pg-x62f449b/3.6.0-sqlite-flat-missing-input",
+        "--output",
+        "/tmp/rs-pg-x62f449b/3.6.0-sqlite-flat-missing-evidence"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "3.6.0-sqlite-flat-missing-scan.stdout.txt",
+      "stderr": "3.6.0-sqlite-flat-missing-scan.stderr.txt"
+    },
+    {
+      "label": "3.6.0-sqlite-flat-missing-inspect",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "inspect",
+        "/tmp/rs-pg-x62f449b/3.6.0-sqlite-flat-missing-evidence/evidence.rl",
+        "--format",
+        "json"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "3.6.0-sqlite-flat-missing-inspect.stdout.txt",
+      "stderr": "3.6.0-sqlite-flat-missing-inspect.stderr.txt"
+    },
+    {
+      "label": "3.6.0-sqlite-flat-missing-locate",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "locate",
+        "--evidence",
+        "/tmp/rs-pg-x62f449b/3.6.0-sqlite-flat-missing-evidence",
+        "--backups",
+        "/tmp/rs-pg-x62f449b/3.6.0-sqlite-flat-backup",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "3.6.0-sqlite-flat-missing-locate.stdout.txt",
+      "stderr": "3.6.0-sqlite-flat-missing-locate.stderr.txt"
+    },
+    {
+      "label": "3.6.0-sqlite-flat-flipped-scan",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "scan-export",
+        "--export",
+        "/tmp/rs-pg-x62f449b/3.6.0-sqlite-flat-flipped-input",
+        "--output",
+        "/tmp/rs-pg-x62f449b/3.6.0-sqlite-flat-flipped-evidence"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "3.6.0-sqlite-flat-flipped-scan.stdout.txt",
+      "stderr": "3.6.0-sqlite-flat-flipped-scan.stderr.txt"
+    },
+    {
+      "label": "3.6.0-sqlite-flat-flipped-inspect",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "inspect",
+        "/tmp/rs-pg-x62f449b/3.6.0-sqlite-flat-flipped-evidence/evidence.rl",
+        "--format",
+        "json"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "3.6.0-sqlite-flat-flipped-inspect.stdout.txt",
+      "stderr": "3.6.0-sqlite-flat-flipped-inspect.stderr.txt"
+    },
+    {
+      "label": "3.6.0-sqlite-flat-flipped-locate",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "locate",
+        "--evidence",
+        "/tmp/rs-pg-x62f449b/3.6.0-sqlite-flat-flipped-evidence",
+        "--backups",
+        "/tmp/rs-pg-x62f449b/3.6.0-sqlite-flat-backup",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "3.6.0-sqlite-flat-flipped-locate.stdout.txt",
+      "stderr": "3.6.0-sqlite-flat-flipped-locate.stderr.txt"
+    },
+    {
+      "label": "3.6.0-sqlite-flat-truncated-scan",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "scan-export",
+        "--export",
+        "/tmp/rs-pg-x62f449b/3.6.0-sqlite-flat-truncated-input",
+        "--output",
+        "/tmp/rs-pg-x62f449b/3.6.0-sqlite-flat-truncated-evidence"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "3.6.0-sqlite-flat-truncated-scan.stdout.txt",
+      "stderr": "3.6.0-sqlite-flat-truncated-scan.stderr.txt"
+    },
+    {
+      "label": "3.6.0-sqlite-flat-truncated-inspect",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "inspect",
+        "/tmp/rs-pg-x62f449b/3.6.0-sqlite-flat-truncated-evidence/evidence.rl",
+        "--format",
+        "json"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "3.6.0-sqlite-flat-truncated-inspect.stdout.txt",
+      "stderr": "3.6.0-sqlite-flat-truncated-inspect.stderr.txt"
+    },
+    {
+      "label": "3.6.0-sqlite-flat-truncated-locate",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "locate",
+        "--evidence",
+        "/tmp/rs-pg-x62f449b/3.6.0-sqlite-flat-truncated-evidence",
+        "--backups",
+        "/tmp/rs-pg-x62f449b/3.6.0-sqlite-flat-backup",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "3.6.0-sqlite-flat-truncated-locate.stdout.txt",
+      "stderr": "3.6.0-sqlite-flat-truncated-locate.stderr.txt"
+    },
+    {
+      "label": "3.6.0-sqlite-prefixed-export",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.tools/paperless-v3/.venv/bin/python",
+        "/workspace/scratch/1e6ae47c5616/restoreset/.tools/paperless-v3/src/manage.py",
+        "document_exporter",
+        "/workspace/scratch/1e6ae47c5616/restoreset/experiments/export_compatibility/backends-2026-12-13/3.6.0-sqlite-prefixed",
+        "--no-progress-bar",
+        "--use-folder-prefix"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "3.6.0-sqlite-prefixed-export.stdout.txt",
+      "stderr": "3.6.0-sqlite-prefixed-export.stderr.txt"
+    },
+    {
+      "label": "3.6.0-sqlite-prefixed-matching-scan",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "scan-export",
+        "--export",
+        "/tmp/rs-pg-x62f449b/3.6.0-sqlite-prefixed-matching-input",
+        "--output",
+        "/tmp/rs-pg-x62f449b/3.6.0-sqlite-prefixed-matching-evidence"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "3.6.0-sqlite-prefixed-matching-scan.stdout.txt",
+      "stderr": "3.6.0-sqlite-prefixed-matching-scan.stderr.txt"
+    },
+    {
+      "label": "3.6.0-sqlite-prefixed-matching-inspect",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "inspect",
+        "/tmp/rs-pg-x62f449b/3.6.0-sqlite-prefixed-matching-evidence/evidence.rl",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "3.6.0-sqlite-prefixed-matching-inspect.stdout.txt",
+      "stderr": "3.6.0-sqlite-prefixed-matching-inspect.stderr.txt"
+    },
+    {
+      "label": "3.6.0-sqlite-prefixed-matching-locate",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "locate",
+        "--evidence",
+        "/tmp/rs-pg-x62f449b/3.6.0-sqlite-prefixed-matching-evidence",
+        "--backups",
+        "/tmp/rs-pg-x62f449b/3.6.0-sqlite-prefixed-backup",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "3.6.0-sqlite-prefixed-matching-locate.stdout.txt",
+      "stderr": "3.6.0-sqlite-prefixed-matching-locate.stderr.txt"
+    },
+    {
+      "label": "3.6.0-sqlite-prefixed-missing-scan",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "scan-export",
+        "--export",
+        "/tmp/rs-pg-x62f449b/3.6.0-sqlite-prefixed-missing-input",
+        "--output",
+        "/tmp/rs-pg-x62f449b/3.6.0-sqlite-prefixed-missing-evidence"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "3.6.0-sqlite-prefixed-missing-scan.stdout.txt",
+      "stderr": "3.6.0-sqlite-prefixed-missing-scan.stderr.txt"
+    },
+    {
+      "label": "3.6.0-sqlite-prefixed-missing-inspect",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "inspect",
+        "/tmp/rs-pg-x62f449b/3.6.0-sqlite-prefixed-missing-evidence/evidence.rl",
+        "--format",
+        "json"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "3.6.0-sqlite-prefixed-missing-inspect.stdout.txt",
+      "stderr": "3.6.0-sqlite-prefixed-missing-inspect.stderr.txt"
+    },
+    {
+      "label": "3.6.0-sqlite-prefixed-missing-locate",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "locate",
+        "--evidence",
+        "/tmp/rs-pg-x62f449b/3.6.0-sqlite-prefixed-missing-evidence",
+        "--backups",
+        "/tmp/rs-pg-x62f449b/3.6.0-sqlite-prefixed-backup",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "3.6.0-sqlite-prefixed-missing-locate.stdout.txt",
+      "stderr": "3.6.0-sqlite-prefixed-missing-locate.stderr.txt"
+    },
+    {
+      "label": "3.6.0-sqlite-prefixed-flipped-scan",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "scan-export",
+        "--export",
+        "/tmp/rs-pg-x62f449b/3.6.0-sqlite-prefixed-flipped-input",
+        "--output",
+        "/tmp/rs-pg-x62f449b/3.6.0-sqlite-prefixed-flipped-evidence"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "3.6.0-sqlite-prefixed-flipped-scan.stdout.txt",
+      "stderr": "3.6.0-sqlite-prefixed-flipped-scan.stderr.txt"
+    },
+    {
+      "label": "3.6.0-sqlite-prefixed-flipped-inspect",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "inspect",
+        "/tmp/rs-pg-x62f449b/3.6.0-sqlite-prefixed-flipped-evidence/evidence.rl",
+        "--format",
+        "json"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "3.6.0-sqlite-prefixed-flipped-inspect.stdout.txt",
+      "stderr": "3.6.0-sqlite-prefixed-flipped-inspect.stderr.txt"
+    },
+    {
+      "label": "3.6.0-sqlite-prefixed-flipped-locate",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "locate",
+        "--evidence",
+        "/tmp/rs-pg-x62f449b/3.6.0-sqlite-prefixed-flipped-evidence",
+        "--backups",
+        "/tmp/rs-pg-x62f449b/3.6.0-sqlite-prefixed-backup",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "3.6.0-sqlite-prefixed-flipped-locate.stdout.txt",
+      "stderr": "3.6.0-sqlite-prefixed-flipped-locate.stderr.txt"
+    },
+    {
+      "label": "3.6.0-sqlite-prefixed-truncated-scan",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "scan-export",
+        "--export",
+        "/tmp/rs-pg-x62f449b/3.6.0-sqlite-prefixed-truncated-input",
+        "--output",
+        "/tmp/rs-pg-x62f449b/3.6.0-sqlite-prefixed-truncated-evidence"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "3.6.0-sqlite-prefixed-truncated-scan.stdout.txt",
+      "stderr": "3.6.0-sqlite-prefixed-truncated-scan.stderr.txt"
+    },
+    {
+      "label": "3.6.0-sqlite-prefixed-truncated-inspect",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "inspect",
+        "/tmp/rs-pg-x62f449b/3.6.0-sqlite-prefixed-truncated-evidence/evidence.rl",
+        "--format",
+        "json"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "3.6.0-sqlite-prefixed-truncated-inspect.stdout.txt",
+      "stderr": "3.6.0-sqlite-prefixed-truncated-inspect.stderr.txt"
+    },
+    {
+      "label": "3.6.0-sqlite-prefixed-truncated-locate",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "locate",
+        "--evidence",
+        "/tmp/rs-pg-x62f449b/3.6.0-sqlite-prefixed-truncated-evidence",
+        "--backups",
+        "/tmp/rs-pg-x62f449b/3.6.0-sqlite-prefixed-backup",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "3.6.0-sqlite-prefixed-truncated-locate.stdout.txt",
+      "stderr": "3.6.0-sqlite-prefixed-truncated-locate.stderr.txt"
+    },
+    {
+      "label": "3.6.0-postgresql-createdb",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.tools/postgres/bin/createdb",
+        "rs_360"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "3.6.0-postgresql-createdb.stdout.txt",
+      "stderr": "3.6.0-postgresql-createdb.stderr.txt"
+    },
+    {
+      "label": "3.6.0-postgresql-seed",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.tools/paperless-v3/.venv/bin/python",
+        "/workspace/scratch/1e6ae47c5616/restoreset/experiments/export_compatibility/backend_worker.py",
+        "--output",
+        "/workspace/scratch/1e6ae47c5616/restoreset/experiments/export_compatibility/backends-2026-12-13/3.6.0-postgresql-seed.json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "3.6.0-postgresql-seed.stdout.txt",
+      "stderr": "3.6.0-postgresql-seed.stderr.txt"
+    },
+    {
+      "label": "3.6.0-postgresql-flat-export",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.tools/paperless-v3/.venv/bin/python",
+        "/workspace/scratch/1e6ae47c5616/restoreset/.tools/paperless-v3/src/manage.py",
+        "document_exporter",
+        "/workspace/scratch/1e6ae47c5616/restoreset/experiments/export_compatibility/backends-2026-12-13/3.6.0-postgresql-flat",
+        "--no-progress-bar"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "3.6.0-postgresql-flat-export.stdout.txt",
+      "stderr": "3.6.0-postgresql-flat-export.stderr.txt"
+    },
+    {
+      "label": "3.6.0-postgresql-flat-matching-scan",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "scan-export",
+        "--export",
+        "/tmp/rs-pg-x62f449b/3.6.0-postgresql-flat-matching-input",
+        "--output",
+        "/tmp/rs-pg-x62f449b/3.6.0-postgresql-flat-matching-evidence"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "3.6.0-postgresql-flat-matching-scan.stdout.txt",
+      "stderr": "3.6.0-postgresql-flat-matching-scan.stderr.txt"
+    },
+    {
+      "label": "3.6.0-postgresql-flat-matching-inspect",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "inspect",
+        "/tmp/rs-pg-x62f449b/3.6.0-postgresql-flat-matching-evidence/evidence.rl",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "3.6.0-postgresql-flat-matching-inspect.stdout.txt",
+      "stderr": "3.6.0-postgresql-flat-matching-inspect.stderr.txt"
+    },
+    {
+      "label": "3.6.0-postgresql-flat-matching-locate",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "locate",
+        "--evidence",
+        "/tmp/rs-pg-x62f449b/3.6.0-postgresql-flat-matching-evidence",
+        "--backups",
+        "/tmp/rs-pg-x62f449b/3.6.0-postgresql-flat-backup",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "3.6.0-postgresql-flat-matching-locate.stdout.txt",
+      "stderr": "3.6.0-postgresql-flat-matching-locate.stderr.txt"
+    },
+    {
+      "label": "3.6.0-postgresql-flat-missing-scan",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "scan-export",
+        "--export",
+        "/tmp/rs-pg-x62f449b/3.6.0-postgresql-flat-missing-input",
+        "--output",
+        "/tmp/rs-pg-x62f449b/3.6.0-postgresql-flat-missing-evidence"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "3.6.0-postgresql-flat-missing-scan.stdout.txt",
+      "stderr": "3.6.0-postgresql-flat-missing-scan.stderr.txt"
+    },
+    {
+      "label": "3.6.0-postgresql-flat-missing-inspect",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "inspect",
+        "/tmp/rs-pg-x62f449b/3.6.0-postgresql-flat-missing-evidence/evidence.rl",
+        "--format",
+        "json"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "3.6.0-postgresql-flat-missing-inspect.stdout.txt",
+      "stderr": "3.6.0-postgresql-flat-missing-inspect.stderr.txt"
+    },
+    {
+      "label": "3.6.0-postgresql-flat-missing-locate",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "locate",
+        "--evidence",
+        "/tmp/rs-pg-x62f449b/3.6.0-postgresql-flat-missing-evidence",
+        "--backups",
+        "/tmp/rs-pg-x62f449b/3.6.0-postgresql-flat-backup",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "3.6.0-postgresql-flat-missing-locate.stdout.txt",
+      "stderr": "3.6.0-postgresql-flat-missing-locate.stderr.txt"
+    },
+    {
+      "label": "3.6.0-postgresql-flat-flipped-scan",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "scan-export",
+        "--export",
+        "/tmp/rs-pg-x62f449b/3.6.0-postgresql-flat-flipped-input",
+        "--output",
+        "/tmp/rs-pg-x62f449b/3.6.0-postgresql-flat-flipped-evidence"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "3.6.0-postgresql-flat-flipped-scan.stdout.txt",
+      "stderr": "3.6.0-postgresql-flat-flipped-scan.stderr.txt"
+    },
+    {
+      "label": "3.6.0-postgresql-flat-flipped-inspect",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "inspect",
+        "/tmp/rs-pg-x62f449b/3.6.0-postgresql-flat-flipped-evidence/evidence.rl",
+        "--format",
+        "json"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "3.6.0-postgresql-flat-flipped-inspect.stdout.txt",
+      "stderr": "3.6.0-postgresql-flat-flipped-inspect.stderr.txt"
+    },
+    {
+      "label": "3.6.0-postgresql-flat-flipped-locate",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "locate",
+        "--evidence",
+        "/tmp/rs-pg-x62f449b/3.6.0-postgresql-flat-flipped-evidence",
+        "--backups",
+        "/tmp/rs-pg-x62f449b/3.6.0-postgresql-flat-backup",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "3.6.0-postgresql-flat-flipped-locate.stdout.txt",
+      "stderr": "3.6.0-postgresql-flat-flipped-locate.stderr.txt"
+    },
+    {
+      "label": "3.6.0-postgresql-flat-truncated-scan",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "scan-export",
+        "--export",
+        "/tmp/rs-pg-x62f449b/3.6.0-postgresql-flat-truncated-input",
+        "--output",
+        "/tmp/rs-pg-x62f449b/3.6.0-postgresql-flat-truncated-evidence"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "3.6.0-postgresql-flat-truncated-scan.stdout.txt",
+      "stderr": "3.6.0-postgresql-flat-truncated-scan.stderr.txt"
+    },
+    {
+      "label": "3.6.0-postgresql-flat-truncated-inspect",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "inspect",
+        "/tmp/rs-pg-x62f449b/3.6.0-postgresql-flat-truncated-evidence/evidence.rl",
+        "--format",
+        "json"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "3.6.0-postgresql-flat-truncated-inspect.stdout.txt",
+      "stderr": "3.6.0-postgresql-flat-truncated-inspect.stderr.txt"
+    },
+    {
+      "label": "3.6.0-postgresql-flat-truncated-locate",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "locate",
+        "--evidence",
+        "/tmp/rs-pg-x62f449b/3.6.0-postgresql-flat-truncated-evidence",
+        "--backups",
+        "/tmp/rs-pg-x62f449b/3.6.0-postgresql-flat-backup",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "3.6.0-postgresql-flat-truncated-locate.stdout.txt",
+      "stderr": "3.6.0-postgresql-flat-truncated-locate.stderr.txt"
+    },
+    {
+      "label": "3.6.0-postgresql-prefixed-export",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.tools/paperless-v3/.venv/bin/python",
+        "/workspace/scratch/1e6ae47c5616/restoreset/.tools/paperless-v3/src/manage.py",
+        "document_exporter",
+        "/workspace/scratch/1e6ae47c5616/restoreset/experiments/export_compatibility/backends-2026-12-13/3.6.0-postgresql-prefixed",
+        "--no-progress-bar",
+        "--use-folder-prefix"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "3.6.0-postgresql-prefixed-export.stdout.txt",
+      "stderr": "3.6.0-postgresql-prefixed-export.stderr.txt"
+    },
+    {
+      "label": "3.6.0-postgresql-prefixed-matching-scan",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "scan-export",
+        "--export",
+        "/tmp/rs-pg-x62f449b/3.6.0-postgresql-prefixed-matching-input",
+        "--output",
+        "/tmp/rs-pg-x62f449b/3.6.0-postgresql-prefixed-matching-evidence"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "3.6.0-postgresql-prefixed-matching-scan.stdout.txt",
+      "stderr": "3.6.0-postgresql-prefixed-matching-scan.stderr.txt"
+    },
+    {
+      "label": "3.6.0-postgresql-prefixed-matching-inspect",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "inspect",
+        "/tmp/rs-pg-x62f449b/3.6.0-postgresql-prefixed-matching-evidence/evidence.rl",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "3.6.0-postgresql-prefixed-matching-inspect.stdout.txt",
+      "stderr": "3.6.0-postgresql-prefixed-matching-inspect.stderr.txt"
+    },
+    {
+      "label": "3.6.0-postgresql-prefixed-matching-locate",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "locate",
+        "--evidence",
+        "/tmp/rs-pg-x62f449b/3.6.0-postgresql-prefixed-matching-evidence",
+        "--backups",
+        "/tmp/rs-pg-x62f449b/3.6.0-postgresql-prefixed-backup",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "3.6.0-postgresql-prefixed-matching-locate.stdout.txt",
+      "stderr": "3.6.0-postgresql-prefixed-matching-locate.stderr.txt"
+    },
+    {
+      "label": "3.6.0-postgresql-prefixed-missing-scan",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "scan-export",
+        "--export",
+        "/tmp/rs-pg-x62f449b/3.6.0-postgresql-prefixed-missing-input",
+        "--output",
+        "/tmp/rs-pg-x62f449b/3.6.0-postgresql-prefixed-missing-evidence"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "3.6.0-postgresql-prefixed-missing-scan.stdout.txt",
+      "stderr": "3.6.0-postgresql-prefixed-missing-scan.stderr.txt"
+    },
+    {
+      "label": "3.6.0-postgresql-prefixed-missing-inspect",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "inspect",
+        "/tmp/rs-pg-x62f449b/3.6.0-postgresql-prefixed-missing-evidence/evidence.rl",
+        "--format",
+        "json"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "3.6.0-postgresql-prefixed-missing-inspect.stdout.txt",
+      "stderr": "3.6.0-postgresql-prefixed-missing-inspect.stderr.txt"
+    },
+    {
+      "label": "3.6.0-postgresql-prefixed-missing-locate",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "locate",
+        "--evidence",
+        "/tmp/rs-pg-x62f449b/3.6.0-postgresql-prefixed-missing-evidence",
+        "--backups",
+        "/tmp/rs-pg-x62f449b/3.6.0-postgresql-prefixed-backup",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "3.6.0-postgresql-prefixed-missing-locate.stdout.txt",
+      "stderr": "3.6.0-postgresql-prefixed-missing-locate.stderr.txt"
+    },
+    {
+      "label": "3.6.0-postgresql-prefixed-flipped-scan",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "scan-export",
+        "--export",
+        "/tmp/rs-pg-x62f449b/3.6.0-postgresql-prefixed-flipped-input",
+        "--output",
+        "/tmp/rs-pg-x62f449b/3.6.0-postgresql-prefixed-flipped-evidence"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "3.6.0-postgresql-prefixed-flipped-scan.stdout.txt",
+      "stderr": "3.6.0-postgresql-prefixed-flipped-scan.stderr.txt"
+    },
+    {
+      "label": "3.6.0-postgresql-prefixed-flipped-inspect",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "inspect",
+        "/tmp/rs-pg-x62f449b/3.6.0-postgresql-prefixed-flipped-evidence/evidence.rl",
+        "--format",
+        "json"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "3.6.0-postgresql-prefixed-flipped-inspect.stdout.txt",
+      "stderr": "3.6.0-postgresql-prefixed-flipped-inspect.stderr.txt"
+    },
+    {
+      "label": "3.6.0-postgresql-prefixed-flipped-locate",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "locate",
+        "--evidence",
+        "/tmp/rs-pg-x62f449b/3.6.0-postgresql-prefixed-flipped-evidence",
+        "--backups",
+        "/tmp/rs-pg-x62f449b/3.6.0-postgresql-prefixed-backup",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "3.6.0-postgresql-prefixed-flipped-locate.stdout.txt",
+      "stderr": "3.6.0-postgresql-prefixed-flipped-locate.stderr.txt"
+    },
+    {
+      "label": "3.6.0-postgresql-prefixed-truncated-scan",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "scan-export",
+        "--export",
+        "/tmp/rs-pg-x62f449b/3.6.0-postgresql-prefixed-truncated-input",
+        "--output",
+        "/tmp/rs-pg-x62f449b/3.6.0-postgresql-prefixed-truncated-evidence"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "3.6.0-postgresql-prefixed-truncated-scan.stdout.txt",
+      "stderr": "3.6.0-postgresql-prefixed-truncated-scan.stderr.txt"
+    },
+    {
+      "label": "3.6.0-postgresql-prefixed-truncated-inspect",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "inspect",
+        "/tmp/rs-pg-x62f449b/3.6.0-postgresql-prefixed-truncated-evidence/evidence.rl",
+        "--format",
+        "json"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout": "3.6.0-postgresql-prefixed-truncated-inspect.stdout.txt",
+      "stderr": "3.6.0-postgresql-prefixed-truncated-inspect.stderr.txt"
+    },
+    {
+      "label": "3.6.0-postgresql-prefixed-truncated-locate",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.venv/bin/restoreset",
+        "locate",
+        "--evidence",
+        "/tmp/rs-pg-x62f449b/3.6.0-postgresql-prefixed-truncated-evidence",
+        "--backups",
+        "/tmp/rs-pg-x62f449b/3.6.0-postgresql-prefixed-backup",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "3.6.0-postgresql-prefixed-truncated-locate.stdout.txt",
+      "stderr": "3.6.0-postgresql-prefixed-truncated-locate.stderr.txt"
+    },
+    {
+      "label": "postgres-stop",
+      "argv": [
+        "/workspace/scratch/1e6ae47c5616/restoreset/.tools/postgres/bin/pg_ctl",
+        "-D",
+        "/tmp/rs-pg-x62f449b/cluster",
+        "-m",
+        "fast",
+        "-w",
+        "stop"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout": "postgres-stop.stdout.txt",
+      "stderr": "postgres-stop.stderr.txt"
+    }
+  ],
+  "exports": [
+    {
+      "directory": "2.20.15-sqlite-flat",
+      "version": "2.20.15",
+      "backend": "sqlite",
+      "layout": "flat",
+      "sha256": {
+        "2026-12-13 Backend document 2-thumbnail.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+        "2026-12-13 Backend document 3.txt": "41aedb98b8693261b5dc1f1be856887aae63da5318e563f1481f581a0270d07e",
+        "2026-12-13 Backend document 1.txt": "7c2228e8753f614f9253d5885cc60bbeca00abe36de4d0a07df0abb64e823447",
+        "2026-12-13 Backend document 4.txt": "81fedb3f50aeef939c6ed84d21622513d1d0b845d2576dfb8f6b14bbd930bd69",
+        "2026-12-13 Backend document 3-thumbnail.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+        "2026-12-13 Backend document 2.txt": "58f92f42977120bcdf83545dce7b03e5d0e07a4e77c188d486e17fe54c64cef8",
+        "2026-12-13 Backend document 1-thumbnail.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+        "2026-12-13 Backend document 4-thumbnail.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+        "manifest.json": "07ac0d50ff0cf708e4572f4efb10d9043fcfb44422f4c686ac8402091be0341d",
+        "metadata.json": "c80aa1f7290cfc663e09a95f20a339a7af20fc16846250f96c4e5319c3a477f9"
+      },
+      "documents": 4,
+      "checksum_algorithm": "md5"
+    },
+    {
+      "directory": "2.20.15-sqlite-prefixed",
+      "version": "2.20.15",
+      "backend": "sqlite",
+      "layout": "prefixed",
+      "sha256": {
+        "manifest.json": "873d19c9c5f24f991ee71e2a28d7fdee7fa037c75a27b80c17d5c0484db0caab",
+        "metadata.json": "c80aa1f7290cfc663e09a95f20a339a7af20fc16846250f96c4e5319c3a477f9",
+        "originals/2026-12-13 Backend document 3.txt": "41aedb98b8693261b5dc1f1be856887aae63da5318e563f1481f581a0270d07e",
+        "originals/2026-12-13 Backend document 1.txt": "7c2228e8753f614f9253d5885cc60bbeca00abe36de4d0a07df0abb64e823447",
+        "originals/2026-12-13 Backend document 4.txt": "81fedb3f50aeef939c6ed84d21622513d1d0b845d2576dfb8f6b14bbd930bd69",
+        "originals/2026-12-13 Backend document 2.txt": "58f92f42977120bcdf83545dce7b03e5d0e07a4e77c188d486e17fe54c64cef8",
+        "thumbnails/2026-12-13 Backend document 2-thumbnail.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+        "thumbnails/2026-12-13 Backend document 3-thumbnail.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+        "thumbnails/2026-12-13 Backend document 1-thumbnail.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+        "thumbnails/2026-12-13 Backend document 4-thumbnail.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a"
+      },
+      "documents": 4,
+      "checksum_algorithm": "md5"
+    },
+    {
+      "directory": "2.20.15-postgresql-flat",
+      "version": "2.20.15",
+      "backend": "postgresql",
+      "layout": "flat",
+      "sha256": {
+        "2026-12-13 Backend document 2-thumbnail.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+        "2026-12-13 Backend document 3.txt": "41aedb98b8693261b5dc1f1be856887aae63da5318e563f1481f581a0270d07e",
+        "2026-12-13 Backend document 1.txt": "7c2228e8753f614f9253d5885cc60bbeca00abe36de4d0a07df0abb64e823447",
+        "2026-12-13 Backend document 4.txt": "81fedb3f50aeef939c6ed84d21622513d1d0b845d2576dfb8f6b14bbd930bd69",
+        "2026-12-13 Backend document 3-thumbnail.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+        "2026-12-13 Backend document 2.txt": "58f92f42977120bcdf83545dce7b03e5d0e07a4e77c188d486e17fe54c64cef8",
+        "2026-12-13 Backend document 1-thumbnail.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+        "2026-12-13 Backend document 4-thumbnail.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+        "manifest.json": "305f5f464067a2bd17d019ba37850dc280564de3e097f9bebf078b2209e94448",
+        "metadata.json": "c80aa1f7290cfc663e09a95f20a339a7af20fc16846250f96c4e5319c3a477f9"
+      },
+      "documents": 4,
+      "checksum_algorithm": "md5"
+    },
+    {
+      "directory": "2.20.15-postgresql-prefixed",
+      "version": "2.20.15",
+      "backend": "postgresql",
+      "layout": "prefixed",
+      "sha256": {
+        "manifest.json": "8e2528e17341367e21abbff1c6b404918101272ed1f2bd1d081a02f42989ca99",
+        "metadata.json": "c80aa1f7290cfc663e09a95f20a339a7af20fc16846250f96c4e5319c3a477f9",
+        "originals/2026-12-13 Backend document 3.txt": "41aedb98b8693261b5dc1f1be856887aae63da5318e563f1481f581a0270d07e",
+        "originals/2026-12-13 Backend document 1.txt": "7c2228e8753f614f9253d5885cc60bbeca00abe36de4d0a07df0abb64e823447",
+        "originals/2026-12-13 Backend document 4.txt": "81fedb3f50aeef939c6ed84d21622513d1d0b845d2576dfb8f6b14bbd930bd69",
+        "originals/2026-12-13 Backend document 2.txt": "58f92f42977120bcdf83545dce7b03e5d0e07a4e77c188d486e17fe54c64cef8",
+        "thumbnails/2026-12-13 Backend document 2-thumbnail.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+        "thumbnails/2026-12-13 Backend document 3-thumbnail.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+        "thumbnails/2026-12-13 Backend document 1-thumbnail.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+        "thumbnails/2026-12-13 Backend document 4-thumbnail.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a"
+      },
+      "documents": 4,
+      "checksum_algorithm": "md5"
+    },
+    {
+      "directory": "3.6.0-sqlite-flat",
+      "version": "3.6.0",
+      "backend": "sqlite",
+      "layout": "flat",
+      "sha256": {
+        "2026-12-13 Backend document 2-thumbnail.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+        "2026-12-13 Backend document 3.txt": "41aedb98b8693261b5dc1f1be856887aae63da5318e563f1481f581a0270d07e",
+        "2026-12-13 Backend document 1.txt": "7c2228e8753f614f9253d5885cc60bbeca00abe36de4d0a07df0abb64e823447",
+        "2026-12-13 Backend document 4.txt": "81fedb3f50aeef939c6ed84d21622513d1d0b845d2576dfb8f6b14bbd930bd69",
+        "2026-12-13 Backend document 3-thumbnail.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+        "2026-12-13 Backend document 2.txt": "58f92f42977120bcdf83545dce7b03e5d0e07a4e77c188d486e17fe54c64cef8",
+        "2026-12-13 Backend document 1-thumbnail.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+        "2026-12-13 Backend document 4-thumbnail.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+        "manifest.json": "6b1f90bb9b18f4ad6871ef0cbb424ff6fc67a67a436e2162f1185cebc8199615",
+        "metadata.json": "29f29bbea8e735dc8b6abb94270b5f8ee677a3564edbc39bacdd2ee3063f01c3"
+      },
+      "documents": 4,
+      "checksum_algorithm": "sha256"
+    },
+    {
+      "directory": "3.6.0-sqlite-prefixed",
+      "version": "3.6.0",
+      "backend": "sqlite",
+      "layout": "prefixed",
+      "sha256": {
+        "manifest.json": "617e9e09a3b4d44be1d24be0ae5707190f823235eaaf9b72911ce0f61acdd13a",
+        "metadata.json": "29f29bbea8e735dc8b6abb94270b5f8ee677a3564edbc39bacdd2ee3063f01c3",
+        "originals/2026-12-13 Backend document 3.txt": "41aedb98b8693261b5dc1f1be856887aae63da5318e563f1481f581a0270d07e",
+        "originals/2026-12-13 Backend document 1.txt": "7c2228e8753f614f9253d5885cc60bbeca00abe36de4d0a07df0abb64e823447",
+        "originals/2026-12-13 Backend document 4.txt": "81fedb3f50aeef939c6ed84d21622513d1d0b845d2576dfb8f6b14bbd930bd69",
+        "originals/2026-12-13 Backend document 2.txt": "58f92f42977120bcdf83545dce7b03e5d0e07a4e77c188d486e17fe54c64cef8",
+        "thumbnails/2026-12-13 Backend document 2-thumbnail.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+        "thumbnails/2026-12-13 Backend document 3-thumbnail.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+        "thumbnails/2026-12-13 Backend document 1-thumbnail.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+        "thumbnails/2026-12-13 Backend document 4-thumbnail.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a"
+      },
+      "documents": 4,
+      "checksum_algorithm": "sha256"
+    },
+    {
+      "directory": "3.6.0-postgresql-flat",
+      "version": "3.6.0",
+      "backend": "postgresql",
+      "layout": "flat",
+      "sha256": {
+        "2026-12-13 Backend document 2-thumbnail.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+        "2026-12-13 Backend document 3.txt": "41aedb98b8693261b5dc1f1be856887aae63da5318e563f1481f581a0270d07e",
+        "2026-12-13 Backend document 1.txt": "7c2228e8753f614f9253d5885cc60bbeca00abe36de4d0a07df0abb64e823447",
+        "2026-12-13 Backend document 4.txt": "81fedb3f50aeef939c6ed84d21622513d1d0b845d2576dfb8f6b14bbd930bd69",
+        "2026-12-13 Backend document 3-thumbnail.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+        "2026-12-13 Backend document 2.txt": "58f92f42977120bcdf83545dce7b03e5d0e07a4e77c188d486e17fe54c64cef8",
+        "2026-12-13 Backend document 1-thumbnail.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+        "2026-12-13 Backend document 4-thumbnail.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+        "manifest.json": "e9c90d023a4f6034e01fd8caa400203fd111f58f47b172e5c504d5c147b0e75e",
+        "metadata.json": "29f29bbea8e735dc8b6abb94270b5f8ee677a3564edbc39bacdd2ee3063f01c3"
+      },
+      "documents": 4,
+      "checksum_algorithm": "sha256"
+    },
+    {
+      "directory": "3.6.0-postgresql-prefixed",
+      "version": "3.6.0",
+      "backend": "postgresql",
+      "layout": "prefixed",
+      "sha256": {
+        "manifest.json": "032379c4345cc431484d12421fc33bb2e120a8b89de0a612095e067b08b8e7ee",
+        "metadata.json": "29f29bbea8e735dc8b6abb94270b5f8ee677a3564edbc39bacdd2ee3063f01c3",
+        "originals/2026-12-13 Backend document 3.txt": "41aedb98b8693261b5dc1f1be856887aae63da5318e563f1481f581a0270d07e",
+        "originals/2026-12-13 Backend document 1.txt": "7c2228e8753f614f9253d5885cc60bbeca00abe36de4d0a07df0abb64e823447",
+        "originals/2026-12-13 Backend document 4.txt": "81fedb3f50aeef939c6ed84d21622513d1d0b845d2576dfb8f6b14bbd930bd69",
+        "originals/2026-12-13 Backend document 2.txt": "58f92f42977120bcdf83545dce7b03e5d0e07a4e77c188d486e17fe54c64cef8",
+        "thumbnails/2026-12-13 Backend document 2-thumbnail.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+        "thumbnails/2026-12-13 Backend document 3-thumbnail.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+        "thumbnails/2026-12-13 Backend document 1-thumbnail.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a",
+        "thumbnails/2026-12-13 Backend document 4-thumbnail.webp": "353e8b1599fe08d42a2ecea073293c3dc031ec16622cd8a46ae09cd9b9af963a"
+      },
+      "documents": 4,
+      "checksum_algorithm": "sha256"
+    }
+  ],
+  "cases": [
+    {
+      "export": "2.20.15-sqlite-flat",
+      "mutation": "matching",
+      "exit_code": 0,
+      "document_checks": 4,
+      "failing_document_ids": [],
+      "witnesses_checked": 4,
+      "matching_copy_records": 0,
+      "inputs_unchanged": true
+    },
+    {
+      "export": "2.20.15-sqlite-flat",
+      "mutation": "missing",
+      "exit_code": 1,
+      "document_checks": 4,
+      "failing_document_ids": [
+        "document:1"
+      ],
+      "witnesses_checked": 4,
+      "matching_copy_records": 1,
+      "inputs_unchanged": true
+    },
+    {
+      "export": "2.20.15-sqlite-flat",
+      "mutation": "flipped",
+      "exit_code": 1,
+      "document_checks": 4,
+      "failing_document_ids": [
+        "document:1"
+      ],
+      "witnesses_checked": 4,
+      "matching_copy_records": 1,
+      "inputs_unchanged": true
+    },
+    {
+      "export": "2.20.15-sqlite-flat",
+      "mutation": "truncated",
+      "exit_code": 1,
+      "document_checks": 4,
+      "failing_document_ids": [
+        "document:1"
+      ],
+      "witnesses_checked": 4,
+      "matching_copy_records": 1,
+      "inputs_unchanged": true
+    },
+    {
+      "export": "2.20.15-sqlite-prefixed",
+      "mutation": "matching",
+      "exit_code": 0,
+      "document_checks": 4,
+      "failing_document_ids": [],
+      "witnesses_checked": 4,
+      "matching_copy_records": 0,
+      "inputs_unchanged": true
+    },
+    {
+      "export": "2.20.15-sqlite-prefixed",
+      "mutation": "missing",
+      "exit_code": 1,
+      "document_checks": 4,
+      "failing_document_ids": [
+        "document:1"
+      ],
+      "witnesses_checked": 4,
+      "matching_copy_records": 1,
+      "inputs_unchanged": true
+    },
+    {
+      "export": "2.20.15-sqlite-prefixed",
+      "mutation": "flipped",
+      "exit_code": 1,
+      "document_checks": 4,
+      "failing_document_ids": [
+        "document:1"
+      ],
+      "witnesses_checked": 4,
+      "matching_copy_records": 1,
+      "inputs_unchanged": true
+    },
+    {
+      "export": "2.20.15-sqlite-prefixed",
+      "mutation": "truncated",
+      "exit_code": 1,
+      "document_checks": 4,
+      "failing_document_ids": [
+        "document:1"
+      ],
+      "witnesses_checked": 4,
+      "matching_copy_records": 1,
+      "inputs_unchanged": true
+    },
+    {
+      "export": "2.20.15-postgresql-flat",
+      "mutation": "matching",
+      "exit_code": 0,
+      "document_checks": 4,
+      "failing_document_ids": [],
+      "witnesses_checked": 4,
+      "matching_copy_records": 0,
+      "inputs_unchanged": true
+    },
+    {
+      "export": "2.20.15-postgresql-flat",
+      "mutation": "missing",
+      "exit_code": 1,
+      "document_checks": 4,
+      "failing_document_ids": [
+        "document:1"
+      ],
+      "witnesses_checked": 4,
+      "matching_copy_records": 1,
+      "inputs_unchanged": true
+    },
+    {
+      "export": "2.20.15-postgresql-flat",
+      "mutation": "flipped",
+      "exit_code": 1,
+      "document_checks": 4,
+      "failing_document_ids": [
+        "document:1"
+      ],
+      "witnesses_checked": 4,
+      "matching_copy_records": 1,
+      "inputs_unchanged": true
+    },
+    {
+      "export": "2.20.15-postgresql-flat",
+      "mutation": "truncated",
+      "exit_code": 1,
+      "document_checks": 4,
+      "failing_document_ids": [
+        "document:1"
+      ],
+      "witnesses_checked": 4,
+      "matching_copy_records": 1,
+      "inputs_unchanged": true
+    },
+    {
+      "export": "2.20.15-postgresql-prefixed",
+      "mutation": "matching",
+      "exit_code": 0,
+      "document_checks": 4,
+      "failing_document_ids": [],
+      "witnesses_checked": 4,
+      "matching_copy_records": 0,
+      "inputs_unchanged": true
+    },
+    {
+      "export": "2.20.15-postgresql-prefixed",
+      "mutation": "missing",
+      "exit_code": 1,
+      "document_checks": 4,
+      "failing_document_ids": [
+        "document:1"
+      ],
+      "witnesses_checked": 4,
+      "matching_copy_records": 1,
+      "inputs_unchanged": true
+    },
+    {
+      "export": "2.20.15-postgresql-prefixed",
+      "mutation": "flipped",
+      "exit_code": 1,
+      "document_checks": 4,
+      "failing_document_ids": [
+        "document:1"
+      ],
+      "witnesses_checked": 4,
+      "matching_copy_records": 1,
+      "inputs_unchanged": true
+    },
+    {
+      "export": "2.20.15-postgresql-prefixed",
+      "mutation": "truncated",
+      "exit_code": 1,
+      "document_checks": 4,
+      "failing_document_ids": [
+        "document:1"
+      ],
+      "witnesses_checked": 4,
+      "matching_copy_records": 1,
+      "inputs_unchanged": true
+    },
+    {
+      "export": "3.6.0-sqlite-flat",
+      "mutation": "matching",
+      "exit_code": 0,
+      "document_checks": 4,
+      "failing_document_ids": [],
+      "witnesses_checked": 4,
+      "matching_copy_records": 0,
+      "inputs_unchanged": true
+    },
+    {
+      "export": "3.6.0-sqlite-flat",
+      "mutation": "missing",
+      "exit_code": 1,
+      "document_checks": 4,
+      "failing_document_ids": [
+        "document:1"
+      ],
+      "witnesses_checked": 4,
+      "matching_copy_records": 1,
+      "inputs_unchanged": true
+    },
+    {
+      "export": "3.6.0-sqlite-flat",
+      "mutation": "flipped",
+      "exit_code": 1,
+      "document_checks": 4,
+      "failing_document_ids": [
+        "document:1"
+      ],
+      "witnesses_checked": 4,
+      "matching_copy_records": 1,
+      "inputs_unchanged": true
+    },
+    {
+      "export": "3.6.0-sqlite-flat",
+      "mutation": "truncated",
+      "exit_code": 1,
+      "document_checks": 4,
+      "failing_document_ids": [
+        "document:1"
+      ],
+      "witnesses_checked": 4,
+      "matching_copy_records": 1,
+      "inputs_unchanged": true
+    },
+    {
+      "export": "3.6.0-sqlite-prefixed",
+      "mutation": "matching",
+      "exit_code": 0,
+      "document_checks": 4,
+      "failing_document_ids": [],
+      "witnesses_checked": 4,
+      "matching_copy_records": 0,
+      "inputs_unchanged": true
+    },
+    {
+      "export": "3.6.0-sqlite-prefixed",
+      "mutation": "missing",
+      "exit_code": 1,
+      "document_checks": 4,
+      "failing_document_ids": [
+        "document:1"
+      ],
+      "witnesses_checked": 4,
+      "matching_copy_records": 1,
+      "inputs_unchanged": true
+    },
+    {
+      "export": "3.6.0-sqlite-prefixed",
+      "mutation": "flipped",
+      "exit_code": 1,
+      "document_checks": 4,
+      "failing_document_ids": [
+        "document:1"
+      ],
+      "witnesses_checked": 4,
+      "matching_copy_records": 1,
+      "inputs_unchanged": true
+    },
+    {
+      "export": "3.6.0-sqlite-prefixed",
+      "mutation": "truncated",
+      "exit_code": 1,
+      "document_checks": 4,
+      "failing_document_ids": [
+        "document:1"
+      ],
+      "witnesses_checked": 4,
+      "matching_copy_records": 1,
+      "inputs_unchanged": true
+    },
+    {
+      "export": "3.6.0-postgresql-flat",
+      "mutation": "matching",
+      "exit_code": 0,
+      "document_checks": 4,
+      "failing_document_ids": [],
+      "witnesses_checked": 4,
+      "matching_copy_records": 0,
+      "inputs_unchanged": true
+    },
+    {
+      "export": "3.6.0-postgresql-flat",
+      "mutation": "missing",
+      "exit_code": 1,
+      "document_checks": 4,
+      "failing_document_ids": [
+        "document:1"
+      ],
+      "witnesses_checked": 4,
+      "matching_copy_records": 1,
+      "inputs_unchanged": true
+    },
+    {
+      "export": "3.6.0-postgresql-flat",
+      "mutation": "flipped",
+      "exit_code": 1,
+      "document_checks": 4,
+      "failing_document_ids": [
+        "document:1"
+      ],
+      "witnesses_checked": 4,
+      "matching_copy_records": 1,
+      "inputs_unchanged": true
+    },
+    {
+      "export": "3.6.0-postgresql-flat",
+      "mutation": "truncated",
+      "exit_code": 1,
+      "document_checks": 4,
+      "failing_document_ids": [
+        "document:1"
+      ],
+      "witnesses_checked": 4,
+      "matching_copy_records": 1,
+      "inputs_unchanged": true
+    },
+    {
+      "export": "3.6.0-postgresql-prefixed",
+      "mutation": "matching",
+      "exit_code": 0,
+      "document_checks": 4,
+      "failing_document_ids": [],
+      "witnesses_checked": 4,
+      "matching_copy_records": 0,
+      "inputs_unchanged": true
+    },
+    {
+      "export": "3.6.0-postgresql-prefixed",
+      "mutation": "missing",
+      "exit_code": 1,
+      "document_checks": 4,
+      "failing_document_ids": [
+        "document:1"
+      ],
+      "witnesses_checked": 4,
+      "matching_copy_records": 1,
+      "inputs_unchanged": true
+    },
+    {
+      "export": "3.6.0-postgresql-prefixed",
+      "mutation": "flipped",
+      "exit_code": 1,
+      "document_checks": 4,
+      "failing_document_ids": [
+        "document:1"
+      ],
+      "witnesses_checked": 4,
+      "matching_copy_records": 1,
+      "inputs_unchanged": true
+    },
+    {
+      "export": "3.6.0-postgresql-prefixed",
+      "mutation": "truncated",
+      "exit_code": 1,
+      "document_checks": 4,
+      "failing_document_ids": [
+        "document:1"
+      ],
+      "witnesses_checked": 4,
+      "matching_copy_records": 1,
+      "inputs_unchanged": true
+    }
+  ],
+  "postgres_binary_version": "postgres (PostgreSQL) 16.11",
+  "upstream_tracked_diffs": {
+    "2.20.15": "",
+    "3.6.0": ""
+  }
+}
