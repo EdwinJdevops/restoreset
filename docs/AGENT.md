@@ -61,3 +61,5 @@ These fields and example values come from the linked command captures, produced 
 | `input_bytes` | integer: `624` | Bytes read while indexing the supplied originals |
 
 `selected` is null for unlocated or ambiguous results in [`native/test_release.py`](../native/test_release.py); that test also checks the literal `no good copy found` message.
+
+The source-only v3.6.0 export adapter returns the same inspection/locate fields with a 64-character SHA-256 in `checks[].expected`. The [actual PostgreSQL export inspection](../experiments/export_compatibility/backends-2026-12-13/3.6.0-postgresql-prefixed-missing-inspect.stdout.txt) and [matching-copy output](../experiments/export_compatibility/backends-2026-12-13/3.6.0-postgresql-prefixed-missing-locate.stdout.txt) show `comparison_basis="supplied SHA-256 matched to observed backup SHA-256"`; both candidate digests remain in `selected`. The [v3 tests](../native/test_export_backends.py) reject a 32-character checksum supplied under version `3.6.0` and retain `repair_authorized=false`.

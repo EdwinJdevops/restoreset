@@ -1,0 +1,2 @@
+Byte-scale capture: 124 document witnesses, 3 copy records and compressed stdout digests agree.
+Byte-scale capture: 1024 document witnesses, 3 copy records and compressed stdout digests agree.

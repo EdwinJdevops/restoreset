@@ -23,7 +23,7 @@ def prepare(directory, count, bytes_per_document=None):
         for number in range(1,count+1):
             name=f'document-{number:04}.txt';data=f'Synthetic scale input: document {number:04}.\n'.encode()
             if bytes_per_document is not None:
-                if bytes_per_document < len(data) or bytes_per_document > 64*1024*1024:
+                if bytes_per_document < 64 or bytes_per_document > 64*1024*1024:
                     raise ValueError('supply a document size from 64 bytes to 64 MiB')
                 data=(data*((bytes_per_document+len(data)-1)//len(data)))[:bytes_per_document]
             db.execute("INSERT INTO documents_document VALUES (?, ?, ?, 'unencrypted', NULL)",(number,name,hashlib.md5(data).hexdigest()))

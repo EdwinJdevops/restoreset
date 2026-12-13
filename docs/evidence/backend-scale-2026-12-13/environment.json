@@ -1,0 +1,12 @@
+{
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "postgres_source_url": "https://ftp.postgresql.org/pub/source/v16.11/postgresql-16.11.tar.bz2",
+  "postgres_source_sha256": "6deb08c23d03d77d8f8bd1c14049eeef64aef8968fd8891df2dfc0b42f178eac",
+  "postgres_version": "postgres (PostgreSQL) 16.11",
+  "upstream_commits": {
+    "paperless-v2": "05e48b23166df7c7afe6f329b460b0511a89496c",
+    "paperless-v3": "a678ab4ad0b1806044dbde9bab0c51f6ac9f8ad0"
+  },
+  "published_release_unchanged": "v0.1.1"
+}

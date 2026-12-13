@@ -1,0 +1,1 @@
+Backend captures: 8 unmodified exports, 32 cases, witness paths and matching-copy digests agree.

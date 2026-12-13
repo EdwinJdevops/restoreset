@@ -1,0 +1,129 @@
+{
+  "base_commit": "c04c13c53c0b2a88cfde67c58b08381e2e900356",
+  "records": [
+    {
+      "argv": [
+        "bash",
+        "scripts/check.sh"
+      ],
+      "environment": {
+        "RESTORESET_PYTHON": ".venv/bin/python"
+      },
+      "exit_code": 0,
+      "stdout": "full-check.stdout.txt",
+      "stderr": "full-check.stderr.txt"
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "scripts/cli_smoke.py"
+      ],
+      "exit_code": 0,
+      "stdout": "01.stdout.txt",
+      "stderr": "01.stderr.txt"
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "scripts/release_smoke.py",
+        "--output",
+        "/tmp/restoreset-20261213-signing"
+      ],
+      "exit_code": 0,
+      "stdout": "02.stdout.txt",
+      "stderr": "02.stderr.txt"
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "scripts/compatibility_smoke.py"
+      ],
+      "exit_code": 0,
+      "stdout": "03.stdout.txt",
+      "stderr": "03.stderr.txt"
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "experiments/export_compatibility/check_capture.py"
+      ],
+      "exit_code": 0,
+      "stdout": "04.stdout.txt",
+      "stderr": "04.stderr.txt"
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "experiments/export_compatibility/check_backends.py"
+      ],
+      "exit_code": 0,
+      "stdout": "05.stdout.txt",
+      "stderr": "05.stderr.txt"
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "experiments/scale/check_bytes.py"
+      ],
+      "exit_code": 0,
+      "stdout": "06.stdout.txt",
+      "stderr": "06.stderr.txt"
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "experiments/operator_trial/smoke.py"
+      ],
+      "exit_code": 0,
+      "stdout": "07.stdout.txt",
+      "stderr": "07.stderr.txt"
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "scripts/generate_demo_sample.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "08.stdout.txt",
+      "stderr": "08.stderr.txt"
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "scripts/generate_readme.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "09.stdout.txt",
+      "stderr": "09.stderr.txt"
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "scripts/copy_contract.py"
+      ],
+      "exit_code": 0,
+      "stdout": "10.stdout.txt",
+      "stderr": "10.stderr.txt"
+    }
+  ],
+  "source_sha256": {
+    "python/restoreset_cli/files.py": "a2e6b07b3f3dfc8f0e97721460ff6a88f89aab1aba00e3cd5ff68d0e19b8ca21",
+    "python/restoreset_cli/demo.py": "6c4a1f68be879cd3e44ec2887e0029791ba4d3b5d078964a640cf4f0031804a5",
+    "python/restoreset_cli/exporter.py": "301a4456ac86c639d69b9c367d43b72d59d313ec77fb95787fe165902676e2f1",
+    "python/restoreset_cli/evidence.py": "6bb9398bc829cfb1a5d5c232de78299f7112602eb6a3be4b4289e1af0158d2f0",
+    "python/restoreset_cli/certificates.py": "0d117957feabcc8d955bcf4e7177a23ec762dea43229d5afb37c3075946b23ed",
+    "python/restoreset_cli/cli.py": "993cbe2c7d0340933db83b0b6dd54d6eaa25ee607c6de543c7441e54e56f83e4",
+    "python/restoreset_cli/core.py": "7e5626567778aeb406315ab39e6cc38d693fd2c43b3df2d35d5c0fc6db653b1a",
+    "python/restoreset_cli/__init__.py": "0dff55cf20073dbc9400f6644a07265cfba783e4cf83df0e6801a9db25668246",
+    "python/restoreset_cli/collector.py": "11424584efb5e887b55df9e5b5969ae95d198cb4bdeed28972149d27276ba255",
+    "python/restoreset_cli/report.py": "923dad36c552cd8a14b4777a842c0a4360bdb7eb8b2756f90c51ae2d1e324c51",
+    "python/restoreset_cli/locate.py": "4a3771f65347e9d878d6c268f5614d6eac232419a022323a2fa23bb902f3977e",
+    "python/restoreset_cli/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "python/restoreset_cli/inventory.py": "7b74866ed25e25047923dc2b932604d65872ce88c3dac9e83cf6b9d897b7169c",
+    "experiments/scale/run.py": "ed9133cfea74ee357e17da7a198353f3d246d1075fedd9e8108f5a5b97020805",
+    "experiments/export_compatibility/run_backends.py": "9bc74cd582a014690d1c9caf1a066f0d2f6621bbec8ec32aa94d176f66e6f9f9",
+    "experiments/export_compatibility/backend_worker.py": "16f1aff7ad9dbbc980ae1d8f05def1cea770d6d93ed7f638e5cc794a3d8c3b08"
+  }
+}

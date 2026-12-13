@@ -45,6 +45,8 @@ jobs:
         run: python scripts/compatibility_smoke.py
       - name: Verify eight backend export captures
         run: python experiments/export_compatibility/check_backends.py
+      - name: Verify byte-scale capture digests and witnesses
+        run: python experiments/scale/check_bytes.py
       - name: Measure native document profiles
         run: python experiments/scale/run.py --output /tmp/restoreset-native-scale --sizes 124 512 1024
       - name: Measure 124 one-MiB originals
