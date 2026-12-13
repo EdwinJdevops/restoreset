@@ -126,7 +126,7 @@ jobs:
         run: |
           python -m pip wheel --no-deps . --wheel-dir /tmp/restoreset-drill-wheel
           python experiments/recovery_drill/download.py --output /tmp/restoreset-nist-corpus
-      - name: Break, repair staging and verify restarted application downloads
+      - name: Break, repair staging and verify fresh application downloads
         run: |
           python experiments/recovery_drill/run.py --upstream /tmp/paperless-v3 --wheel /tmp/restoreset-drill-wheel/restoreset_evidence-0.1.1-py3-none-any.whl --corpus /tmp/restoreset-nist-corpus --output /tmp/restoreset-recovery-drill
           python experiments/recovery_drill/check.py --directory /tmp/restoreset-recovery-drill

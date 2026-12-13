@@ -33,7 +33,7 @@ Failure classes: missing, byte-flipped, truncated
 In the **seven-case application experiment**, the independent newer recovery target was documents `1` and `2`; `old_db_old_media` served the expected bytes for document `1`, while document `2`, added after that snapshot, returned HTTP `404`.
 That snapshot passed its stored-reference checks and recovered one of its one stored originals, but only **one of the two newer-target originals** ([raw states, downloads and target](experiments/paperless_gate/runs/2026-12-07/results.json)).
 
-The [recovery drill](experiments/recovery_drill/README.md) ingests six published NIST PDFs (301 pages), breaks three originals, applies three matching-copy records to a staged export and verifies six source-matching HTTP downloads after a fresh Paperless import and server restart. Paperless v3.6.0's checker also detects all three faults; the drill retains partial-repair, missing-copy, omitted-target and thumbnail failures.
+The [recovery drill](experiments/recovery_drill/README.md) ingests six published NIST PDFs (301 pages), breaks three originals, applies three matching-copy records to a staged export and verifies six source-matching HTTP downloads after a fresh Paperless import and fresh HTTP process startup. Paperless v3.6.0's checker also detects all three faults; the drill retains partial-repair, missing-copy, omitted-target and thumbnail failures.
 
 ## How it works
 ```mermaid
