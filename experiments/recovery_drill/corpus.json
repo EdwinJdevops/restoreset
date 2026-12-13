@@ -1,0 +1,60 @@
+{
+  "kind": "public NIST FIPS PDFs; no customer production data",
+  "permission_url": "https://www.nist.gov/open/copyright-fair-use-and-licensing-statements-srd-data-software-and-technical-series-publications",
+  "documents": [
+    {
+      "id": "FIPS-180-4",
+      "filename": "NIST.FIPS.180-4.pdf",
+      "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf",
+      "sha256": "0455b406d89648d20cbde375561e19c245b9815e894164c2670772e3d54deb82",
+      "bytes": 833315,
+      "creator": "National Institute of Standards and Technology",
+      "citation": "National Institute of Standards and Technology, FIPS 180-4, https://doi.org/10.6028/NIST.FIPS.180-4 (accessed 2026-12-13). Republished courtesy of the National Institute of Standards and Technology."
+    },
+    {
+      "id": "FIPS-197-upd1",
+      "filename": "NIST.FIPS.197-upd1.pdf",
+      "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf",
+      "sha256": "62c86eb567f13edb8f71826e985da870b04ef6381634f303cdb16e84d47becd1",
+      "bytes": 1184436,
+      "creator": "National Institute of Standards and Technology",
+      "citation": "National Institute of Standards and Technology, FIPS 197-upd1, https://doi.org/10.6028/NIST.FIPS.197-upd1 (accessed 2026-12-13). Republished courtesy of the National Institute of Standards and Technology."
+    },
+    {
+      "id": "FIPS-202",
+      "filename": "NIST.FIPS.202.pdf",
+      "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf",
+      "sha256": "1592607831ff0908cc590632ce371c6c95e94025bb1a0c8ae90a4d0ec1ed025e",
+      "bytes": 1459683,
+      "creator": "National Institute of Standards and Technology",
+      "citation": "National Institute of Standards and Technology, FIPS 202, https://doi.org/10.6028/NIST.FIPS.202 (accessed 2026-12-13). Republished courtesy of the National Institute of Standards and Technology."
+    },
+    {
+      "id": "FIPS-203",
+      "filename": "NIST.FIPS.203.pdf",
+      "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf",
+      "sha256": "fe1f12f32a7e44ec9fdebbf400cda843a40b506dee676725234dc6f7923b6cac",
+      "bytes": 1252341,
+      "creator": "National Institute of Standards and Technology",
+      "citation": "National Institute of Standards and Technology, FIPS 203, https://doi.org/10.6028/NIST.FIPS.203 (accessed 2026-12-13). Republished courtesy of the National Institute of Standards and Technology."
+    },
+    {
+      "id": "FIPS-204",
+      "filename": "NIST.FIPS.204.pdf",
+      "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf",
+      "sha256": "57239b9f84c03227eda3ca0991204dc7764c79af9ce2e6824eda774918d46b6b",
+      "bytes": 3291746,
+      "creator": "National Institute of Standards and Technology",
+      "citation": "National Institute of Standards and Technology, FIPS 204, https://doi.org/10.6028/NIST.FIPS.204 (accessed 2026-12-13). Republished courtesy of the National Institute of Standards and Technology."
+    },
+    {
+      "id": "FIPS-205",
+      "filename": "NIST.FIPS.205.pdf",
+      "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf",
+      "sha256": "8ef34228276f3386d23cb0da8c14592b8cfb0db3358016bba64df7a004f8d13d",
+      "bytes": 1055752,
+      "creator": "National Institute of Standards and Technology",
+      "citation": "National Institute of Standards and Technology, FIPS 205, https://doi.org/10.6028/NIST.FIPS.205 (accessed 2026-12-13). Republished courtesy of the National Institute of Standards and Technology."
+    }
+  ]
+}
